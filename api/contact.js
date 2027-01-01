@@ -68,6 +68,40 @@ const CHECKLIST_HTML = `<div style="font-family:Inter,Arial,sans-serif;max-width
 <hr><p style="color:#5b6472;font-size:0.85rem">Maryan, Sipiteno, <a href="https://sipiteno.com/shopify-script-tag-checklist">sipiteno.com/shopify-script-tag-checklist</a>. You are getting this because you requested the checklist. Marketing reminders only if you ticked the optional box. <a href="https://sipiteno.com/api/unsubscribe?email={{EMAIL}}&amp;audience=20e999c8-10ce-443b-b96a-70761bbdb607&amp;from=Sipiteno">Unsubscribe in one click</a>.</p>
 </div>`;
 
+// Checklist lead form (/x402-api-check and the other 12-point checklist forms).
+const CHECKLIST_SERVICE = "lead-magnet-checklist-12pt";
+// Per-IP rate limit for checklist submissions only (in-memory, per instance;
+// same accepted tradeoff as api/_lib/preview-rate-limit.mjs).
+const LEAD_WINDOW_MS = 10 * 60 * 1000;
+const LEAD_CAP = 5;
+const LEAD_HITS = new Map();
+
+function clientIp(req) {
+  const h = (req && req.headers) || {};
+  return String(h["x-vercel-forwarded-for"] || h["x-real-ip"] || h["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+}
+
+function leadRateLimited(req) {
+  const ip = clientIp(req);
+  const now = Date.now();
+  if (LEAD_HITS.size > 5000) {
+    for (const [k, v] of LEAD_HITS) if (v.every((t) => now - t >= LEAD_WINDOW_MS)) LEAD_HITS.delete(k);
+  }
+  const arr = (LEAD_HITS.get(ip) || []).filter((t) => now - t < LEAD_WINDOW_MS);
+  arr.push(now);
+  LEAD_HITS.set(ip, arr);
+  return arr.length > LEAD_CAP;
+}
+
+function _resetLeadRateLimit() { LEAD_HITS.clear(); }
+// Exposed for tests without a named ESM export (api/ is CommonJS-scoped).
+handler._resetLeadRateLimit = _resetLeadRateLimit;
+
+// Never write a full email address to logs.
+function redactEmails(s) {
+  return String(s ?? "").replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]");
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -82,8 +116,27 @@ export default async function handler(req, res) {
   }
 
   let body = req.body;
+  // Plain HTML form POST (no JavaScript): the browser sends urlencoded fields.
+  const isFormPost = /application\/x-www-form-urlencoded/i.test(String((req.headers && req.headers["content-type"]) || ""));
   if (typeof body === "string") {
-    try { body = JSON.parse(body); } catch { body = null; }
+    if (isFormPost) {
+      body = Object.fromEntries(new URLSearchParams(body));
+    } else {
+      try { body = JSON.parse(body); } catch {
+        try { body = Object.fromEntries(new URLSearchParams(body)); } catch { body = null; }
+      }
+    }
+  }
+  if (isFormPost && body && typeof body === "object" && body.service === CHECKLIST_SERVICE) {
+    // Map the visible form fields onto the contact payload. The visitor URL is
+    // kept out of the message.
+    body = {
+      ...body,
+      fullName: body.fullName || "Checklist request",
+      companyName: body.companyName || String(body.site_url || "").trim() || "(checklist)",
+      message: body.message || "LEAD MAGNET: 12-point Agent-Ready checklist request. Automated nurture is off.",
+      marketing_consent: body.marketing_consent === "yes" || body.marketing_consent === "on" || body.marketing_consent === "true",
+    };
   }
   if (!body || typeof body !== "object") {
     res.status(400).json({ error: "Invalid payload" });
@@ -92,7 +145,19 @@ export default async function handler(req, res) {
 
   // Honeypot: bots fill it, humans never see it. Pretend success.
   if (typeof body.honeypot === "string" && body.honeypot.trim() !== "") {
+    if (isFormPost) {
+      res.status(200).setHeader("Content-Type", "text/html; charset=utf-8");
+      res.end("<!doctype html><meta charset=utf-8><title>Thanks</title><p>Thanks.</p>");
+      return;
+    }
     res.status(200).json({ ok: true });
+    return;
+  }
+
+  const isChecklistLead = String(body.service ?? "").trim() === CHECKLIST_SERVICE;
+  if (isChecklistLead && leadRateLimited(req)) {
+    res.setHeader("Retry-After", String(Math.ceil(LEAD_WINDOW_MS / 1000)));
+    res.status(429).json({ error: "Too many requests" });
     return;
   }
 
@@ -164,7 +229,7 @@ export default async function handler(req, res) {
     });
     if (!resp.ok) {
       const detail = await resp.text().catch(() => "");
-      console.error("Resend error", resp.status, detail.slice(0, 500));
+      console.error("Resend error", resp.status, redactEmails(detail).slice(0, 500));
       res.status(502).json({ error: "Email delivery failed" });
       return;
     }
@@ -184,7 +249,10 @@ export default async function handler(req, res) {
     // finally starts to exist.
     let requester_sent = false;
     let subscribed = false;
-    if (!isSample && (/playbook/i.test(String(service || "")) || /playbook/i.test(String(message || "")))) {
+    // Playbook delivery is keyed on the service field only. The free-text message
+    // (which can carry a visitor-supplied URL) never triggers a send to the
+    // visitor or a mailing-list add, and checklist requests never do either.
+    if (!isSample && !isChecklistLead && /playbook/i.test(String(service || ""))) {
       try {
         const r2 = await fetch("https://api.resend.com/emails", {
           method: "POST",
@@ -256,9 +324,15 @@ export default async function handler(req, res) {
         }
       }
     }
+    if (isFormPost && isChecklistLead) {
+      // No-JS submit: show the checklist page instead of raw JSON.
+      res.status(303).setHeader("Location", "/agent-ready-checklist");
+      res.end();
+      return;
+    }
     res.status(200).json({ ok: true, requester_sent, subscribed });
   } catch (err) {
-    console.error("Contact send failed", err);
+    console.error("Contact send failed", redactEmails(err && err.message ? err.message : err));
     res.status(502).json({ error: "Email delivery failed" });
   }
 }

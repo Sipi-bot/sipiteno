@@ -40,6 +40,8 @@ button:disabled{opacity:.6}
 .leadform form{display:block}
 .leadform .consent{font-size:.85rem;color:var(--mut);margin-top:10px}
 .leadform .consent input{margin-right:6px}
+.leadform .consent a{color:var(--brand)}
+.leadform .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -57,14 +59,17 @@ button:disabled{opacity:.6}
 <div class="kit" id="kit"></div>
 </div>
 <div class="leadform">
-<form data-lead-magnet>
-  <b>Want the fix guide?</b>
+<form data-lead-magnet data-consent-optional method="post" action="/api/contact">
+  <b>Want the 12-point agent-ready checklist?</b>
+  <input type="hidden" name="service" value="lead-magnet-checklist-12pt">
+  <div class="hp" aria-hidden="true"><label for="lead-hp">Leave this field empty</label><input type="text" id="lead-hp" name="honeypot" tabindex="-1" autocomplete="off"></div>
   <label for="lead-email">Work email</label>
-  <input type="email" id="lead-email" name="email" autocomplete="email" required>
+  <input type="email" id="lead-email" name="email" autocomplete="email" maxlength="320" required>
   <label for="lead-url">Endpoint or site URL (optional)</label>
-  <input type="text" id="lead-url" name="site_url">
-  <p class="consent"><label><input type="checkbox" name="consent"> Email me the 12-point agent-ready checklist and occasional x402 seller notes. Unsubscribe anytime.</label></p>
-  <button type="submit" style="margin-top:12px">Send me the checklist</button>
+  <input type="text" id="lead-url" name="site_url" maxlength="200">
+  <p class="consent"><label><input type="checkbox" name="marketing_consent" value="yes"> Optional: send me occasional x402 seller notes. Not required to get the checklist.</label></p>
+  <p class="consent">We use your email only to handle this request. See our <a href="/privacy">privacy policy</a>.</p>
+  <button type="submit" style="margin-top:12px">Get the checklist</button>
   <p class="small" data-lead-msg></p>
 </form>
 <p class="small" data-lead-done style="display:none">Checklist ready: <a href="/agent-ready-checklist">open the 12-point checklist</a>.</p>

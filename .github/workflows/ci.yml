@@ -91,6 +91,8 @@ jobs:
         run: node tests-x402/test-agentropolis-analogs.mjs
       - name: Coinbase deadline page tests
         run: node tests-x402/test-coinbase-deadline.mjs
+      - name: Lead form (#151) and weekly digest (#154) QA fix tests
+        run: node tests-x402/test-pr151-154-qa-fixes.mjs
       - name: Retired wallet guard tests
         run: node tests-x402/test-guard-old-payto.mjs
       - run: npm run build
