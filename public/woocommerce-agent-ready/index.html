@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WooCommerce AI Agent-Readiness Audit: Can AI Assistants Shop Your Store? | Sipiteno</title>
 <link rel="stylesheet" href="/ux.css">
-<meta name="description" content="14-point read-only audit of whether AI shopping agents can reach, find and buy from your WooCommerce store. Written report in 5 business days. EUR 149 one-time.">
+<meta name="description" content="14-point read-only audit of whether AI shopping agents can reach, find and buy from your WooCommerce store. Written report. EUR 149 one-time.">
 <link rel="canonical" href="https://sipiteno.com/woocommerce-agent-ready">
 <link rel="alternate" hreflang="en" href="https://sipiteno.com/woocommerce-agent-ready">
 <link rel="alternate" hreflang="en-US" href="https://sipiteno.com/woocommerce-agent-ready">
 <link rel="alternate" hreflang="x-default" href="https://sipiteno.com/woocommerce-agent-ready">
 <meta property="og:title" content="WooCommerce AI Agent-Readiness Audit | Sipiteno">
-<meta property="og:description" content="Can AI shopping agents reach, find and buy from your WooCommerce store? 14-point read-only audit with a written report in 5 business days. EUR 149.">
+<meta property="og:description" content="Can AI shopping agents reach, find and buy from your WooCommerce store? 14-point read-only audit with a written report. EUR 149.">
 <meta property="og:url" content="https://sipiteno.com/woocommerce-agent-ready">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <script src="/utm.js"></script>
 <script src="/posthog-static.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"WooCommerce AI Agent-Readiness Audit","description":"14-point read-only audit of whether AI shopping agents can reach, find and buy from your WooCommerce store, with a prioritized fix list. Written report in 5 business days.","offers":{"@type":"Offer","price":"149","priceCurrency":"EUR","url":"https://sipiteno.com/woocommerce-agent-ready","availability":"https://schema.org/InStock"},"brand":{"@type":"Brand","name":"Sipiteno"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast is the report?","acceptedAnswer":{"@type":"Answer","text":"Written report in 5 business days from order."}},{"@type":"Question","name":"What do you check?","acceptedAnswer":{"@type":"Answer","text":"14 points, read-only and from the outside: the /.well-known/ucp endpoint, the AI shopping switch, guest checkout, store policies, product types, HTTPS and coming-soon mode, product page basics for browser agents, product feed quality, agent-readable titles and descriptions for the top 20 SKUs, Schema.org markup, shipping zones, payment options, a competitor view, and a prioritized fix list."}},{"@type":"Question","name":"Is agent shopping common yet?","acceptedAnswer":{"@type":"Answer","text":"No. Orders placed by an agent are still rare. This audit is about being ready for AI shopping, not about a wave of orders."}}]}</script>
+<!-- Once the WooCommerce Stripe link approved by Maryan goes in, remove the noindex, the sitemap exclusion and the note that online checkout is not open. Restore Product offers only then, with Offer.url set to that link. -->
+<meta name="robots" content="noindex,nofollow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"WooCommerce AI Agent-Readiness Audit","description":"14-point read-only audit of whether AI shopping agents can reach, find and buy from your WooCommerce store, with a prioritized fix list. Written report.","brand":{"@type":"Brand","name":"Sipiteno"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do you check?","acceptedAnswer":{"@type":"Answer","text":"14 points, read-only and from the outside: the /.well-known/ucp endpoint, the AI shopping switch, guest checkout, store policies, product types, HTTPS and coming-soon mode, product page basics for browser agents, product feed quality, agent-readable titles and descriptions for your products, Schema.org markup, shipping zones, payment options, a competitor view, and a prioritized fix list."}},{"@type":"Question","name":"Is agent shopping common yet?","acceptedAnswer":{"@type":"Answer","text":"No. Orders placed by an agent are still rare. This audit is about being ready for AI shopping, not about a wave of orders."}}]}</script>
 <style>
 body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0a1220;color:#e2e8f0;line-height:1.6}
 main{max-width:760px;margin:0 auto;padding:48px 24px 96px}
@@ -54,20 +56,20 @@ b.g{color:#2deec0}
 <div class="card">
 <h2>What the 14-point audit covers</h2>
 <ol>
-<li>/.well-known/ucp returns 200 JSON with your store address. A 404 means the AI shopping switch is off or permalinks are set to Plain; a "checking your browser" page means a firewall is blocking agents.</li>
+<li>/.well-known/ucp returns 200 JSON with your store address. A 404 usually means the AI shopping switch is off, permalinks are set to Plain, or WooCommerce is older than 11.3. A "checking your browser" page means a firewall or browser check is answering before WooCommerce, which can stop agents from reaching the endpoint.</li>
 <li>Store predates WooCommerce 11.4: the AI shopping switch may still be off. Fix: WooCommerce &gt; Settings &gt; AI tools &gt; Allow AI assistants to shop your store, then reload the page to confirm it stayed on.</li>
-<li>Guest checkout: we check whether your store requires a customer account to check out. If it does and we cannot confirm a supported way for agents to use the buyer's linked account, we report FAIL: some AI agents cannot complete your checkout because it requires an account. Agents that support linked buyer accounts may still be able to check out. For WooCommerce specifically, the Agents Do Shopping guide says: "The checkout part is only available when guest checkout is on." You will find that setting in WooCommerce &gt; Settings &gt; Accounts &amp; Privacy.</li>
+<li>Guest checkout: we check whether your store requires a customer account to check out. If it does and we cannot confirm a supported way for agents to use the buyer's linked account, we report FAIL: some AI agents cannot complete your checkout because it requires an account. WooCommerce makes its UCP checkout routes available only when guest checkout is enabled. Agents that use your website like a person may behave differently. For WooCommerce specifically, the Agents Do Shopping guide says: "The checkout part is only available when guest checkout is on." You will find that setting in WooCommerce &gt; Settings &gt; Accounts &amp; Privacy.</li>
 <li>Store policies: your returns, shipping and FAQ pages are discoverable (selected under Store policies on the AI shopping screen).</li>
-<li>Product types: agents can add simple products and variations of variable products; we flag bundles, subscriptions and made-to-order items.</li>
+<li>Product types: through WooCommerce UCP, agents can add only simple products and variations of variable products; we flag bundles, subscriptions and made-to-order items.</li>
 <li>The store uses HTTPS and is not in "coming soon" mode.</li>
 <li>Product page basics for browser agents: the page loads, the price is visible, and add-to-cart works.</li>
 <li>Product feed quality: price, images, brand and GTIN.</li>
-<li>Product titles and descriptions rewritten as agent-readable facts (top 20 SKUs)</li>
+<li>Product titles and descriptions rewritten as agent-readable facts</li>
 <li>Schema.org markup spot-check for Google AI Mode</li>
 <li>Shipping destinations, costs and delivery estimates by zone</li>
 <li>Payment options, currency and Buy-now facts</li>
 <li>Competitor view: which stores agents recommend instead of you</li>
-<li>Prioritized fix list your team can ship in one afternoon</li>
+<li>Prioritized fix list, with recommended fixes in order of importance.</li>
 </ol>
 </div>
 
@@ -85,15 +87,15 @@ b.g{color:#2deec0}
 
 <div class="card">
 <p class="price">EUR 149</p>
-<p class="small">One-time. Written report in 5 business days from order. No subscription, no upsell.</p>
+<p class="small">One-time. Written report.</p>
 <p id="audit-guarantee"><b class="g">Guarantee: if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions.</b></p>
 <a class="cta" href="mailto:sales@sipiteno.com?subject=WooCommerce%20AI%20Agent-Readiness%20Audit%20(EUR%20149)">Email us to book the audit - EUR 149</a>
+<!-- Remove this note, the noindex meta tag and the sitemap exclusion once the WooCommerce Stripe link approved by Maryan goes in. -->
 <p class="small">Online checkout for the WooCommerce audit is not open yet; email us to book. The button above opens your email client - it is not a payment button.</p>
 </div>
 
 <div class="card">
 <h2>Questions</h2>
-<p><b class="g">How fast is the report?</b><br><span class="small">Written report in 5 business days from order.</span></p>
 <p><b class="g">What do you check?</b><br><span class="small">The 14 points listed above, read-only and from the outside - the /.well-known/ucp endpoint, the AI shopping switch, guest checkout, store policies, product types and feeds, Schema.org markup, shipping and payment facts, a competitor view, and a prioritized fix list.</span></p>
 <p><b class="g">Is agent shopping common yet?</b><br><span class="small">No. Orders placed by an agent are still rare. This audit is about being ready, not about a wave of orders.</span></p>
 </div>

@@ -56,6 +56,21 @@ done
 # query string on redirects unless the destination sets its own.
 test -f dist/shopify-agent-ready/index.html || fail "dist/shopify-agent-ready/index.html missing — offer landing not in public/ (Vite will not emit it)"
 test -f dist/woocommerce-agent-ready/index.html || fail "dist/woocommerce-agent-ready/index.html missing — WooCommerce offer landing not in public/ (Vite will not emit it)"
+# WooCommerce EUR 149 audit: keep out of production until Maryan approves a
+# WooCommerce-specific Stripe link. When that link goes in, remove the noindex,
+# the sitemap exclusion (scripts/generate-sitemap.mjs) and the note that online
+# checkout is not open.
+node --input-type=module -e '
+import { readFileSync } from "node:fs";
+const html = readFileSync("dist/woocommerce-agent-ready/index.html", "utf8").replace(/<!--[\s\S]*?-->/g, "");
+const ctas = [...html.matchAll(/<a\b[^>]*>/gi)].map(m => m[0]).filter(tag =>
+  [...tag.matchAll(/\sclass\s*=\s*(?:"([^"]*)"|([^"\s>]+))/gi)].some(m => (m[1] ?? m[2]).split(/\s+/).includes("cta")));
+const valid = ctas.length > 0 && ctas.every(tag => {
+  const href = tag.match(/\shref\s*=\s*"([^"]*)"/i);
+  return href && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+(?:[?#][^\s]*)?$/.test(href[1]);
+});
+if (!valid) process.exit(1);
+' || fail "dist/woocommerce-agent-ready/index.html: the WooCommerce audit main CTA is not a https://buy.stripe.com/ link. Do not deploy this page until Maryan approves a WooCommerce-specific Stripe link; then replace the email placeholder with that link and remove the noindex, the sitemap exclusion and the 'checkout not open' note."
 test -f dist/sprint/index.html || fail "dist/sprint/index.html missing — flagship sprint page not in public/"
 test -f dist/agent-ready-checklist/index.html || fail "dist/agent-ready-checklist/index.html missing"
 test -f dist/utm.js || fail "dist/utm.js missing"
