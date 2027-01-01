@@ -284,6 +284,32 @@ function evalVenue(venue, results, v, now) {
   const sysFeed = results.find((r) => r.feed.kind === "kraken-system");
   const sp = statuspageFeeds.length ? statuspageFeeds[0].data : null;
 
+  // For Kraken trades, the machine-readable SystemStatus API is authoritative
+  // for venue-wide trading state. Invalid or stale data fails closed.
+  let krakenTradeOnline = false;
+  if (venue === "kraken" && v.action === "trade") {
+    const data = sysFeed && sysFeed.data;
+    const result = data && typeof data === "object" && !Array.isArray(data) ? data.result : null;
+    const malformed = !result || typeof result !== "object" || Array.isArray(result)
+      || typeof result.status !== "string"
+      || typeof result.timestamp !== "string" || !Number.isFinite(Date.parse(result.timestamp))
+      || (data.error != null && (!Array.isArray(data.error) || data.error.length > 0));
+    let problem = null;
+    if (malformed) problem = "Kraken SystemStatus response is malformed; venue status is unknown";
+    else if (!KRAKEN_SYS_PHASES.includes(result.status.toLowerCase())) problem = "Kraken SystemStatus reports an unrecognized status; venue status is unknown";
+    else {
+      const ts = Date.parse(result.timestamp);
+      if (now - ts > HARD_MS || ts - now > HARD_MS || (Number.isFinite(sysFeed.at) && now - sysFeed.at >= HARD_MS)) {
+        problem = "Kraken SystemStatus is stale; venue status is unknown";
+      }
+    }
+    if (problem) {
+      reasons.push({ code: "kraken_system_status_unknown", message: problem, source_url: sysFeed ? sysFeed.url : VENUE_SOURCES.kraken.feeds[1].url });
+      return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: [], next_maintenance: null, schedule_coverage: "structured", sources };
+    }
+    krakenTradeOnline = result.status.toLowerCase() === "online";
+  }
+
   if (sp) {
     const feed = statuspageFeeds[0].feed;
     const sourceUrl = feed.url;
@@ -362,6 +388,10 @@ function evalVenue(venue, results, v, now) {
         return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
       }
       const sev = windowSeverity(impact);
+      if (venue === "kraken" && v.action === "trade" && ["components", "component_ids"].some((k) => w[k] != null && !Array.isArray(w[k]))) {
+        reasons.push({ code: "unclassified_component", message: "window '" + String((w && w.name) || "") + "' has a malformed component list; venue status is unknown", source_url: sourceUrl });
+        return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
+      }
       const listed = listedComponents(w, byId);
       if (listed.some((c) => !c)) {
         reasons.push({ code: "unclassified_component", message: "window '" + String((w && w.name) || "") + "' lists a component that cannot be classified; venue status is unknown", source_url: sourceUrl });
@@ -387,6 +417,23 @@ function evalVenue(venue, results, v, now) {
       }
 
       // No components: venue-wide. Otherwise block when any listed component is relevant.
+      if (krakenTradeOnline && listed.length === 0) {
+        const tradingOperational = components.every((c) => {
+          if (c.status === "operational") return true;
+          // Asset-specific funding components follow the existing asset rules.
+          if (componentKind(c, components) === "asset" && componentSeverity(c.status) < 3) return true;
+          return false;
+        });
+        if (tradingOperational) {
+          warnings.push({
+            code: "kraken_online_unscoped_window",
+            message: "window '" + String(w.name || "") + "' lists no components; Kraken SystemStatus is online and relevant trading components are operational. Kraken SystemStatus (api.kraken.com/0/public/SystemStatus) is authoritative for venue-wide trading state",
+            source_url: sourceUrl,
+          });
+          activeWindows.push(windowRecord(w, true, sourceUrl));
+          continue;
+        }
+      }
       let relevant = listed.length === 0;
       if (!relevant) {
         relevant = listed.some((c, i) => {

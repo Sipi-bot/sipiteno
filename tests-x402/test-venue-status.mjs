@@ -190,7 +190,7 @@ resetVenueStatusCache();
 resetVenueStatusCache();
 {
   const kr = summary({ incidents: [{ name: "BTC Funding delays for Selected Assets", status: "in_progress", impact: "maintenance", components: ["fund1"], incident_updates: [{ body: "Funding delays.", created_at: "2026-12-31T00:00:00Z" }] }], components: [{ id: "fund1", name: "Bitcoin (BTC) - Bitcoin", status: "operational" }] });
-  const map = { [KRAKEN_SP]: kr, [KRAKEN_SYS]: { result: { status: "online" } } };
+  const map = { [KRAKEN_SP]: kr, [KRAKEN_SYS]: { error: [], result: { status: "online", timestamp: new Date(T0).toISOString() } } };
   const trade = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch(map) });
   ok("kraken asset-specific incident does not block trade", trade.result.decision !== "block" && trade.result.can_act === true);
   const dep = await runTool({ venues: "kraken", action: "deposit" }, { fetch: mkFetch(map) });
@@ -203,7 +203,7 @@ resetVenueStatusCache();
   const sysDown = await runTool({ venues: "kraken", action: "trade", asset: "BTC" }, { fetch: mkFetch(map) });
   ok("kraken block cites sources", sysDown.result.venues[0].sources.length === 2 && sysDown.result.venues[0].sources.every((s) => s.ok));
   // SystemStatus maintenance => block even with clean statuspage
-  const sysMaint = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: summary(), [KRAKEN_SYS]: { result: { status: "maintenance" } } }) });
+  const sysMaint = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: summary(), [KRAKEN_SYS]: { error: [], result: { status: "maintenance", timestamp: new Date(T0).toISOString() } } }) });
   ok("kraken SystemStatus maintenance => block", sysMaint.result.decision === "block");
   // cancel_only allows cancel
   const cancelOnly = await runTool({ venues: "kraken", action: "cancel" }, { fetch: mkFetch({ [KRAKEN_SP]: summary(), [KRAKEN_SYS]: { result: { status: "cancel_only" } } }) });
@@ -252,7 +252,7 @@ resetVenueStatusCache();
   const allOut = await runTool({ venues: "coinbase,kraken", mode: "all" }, { fetch: f });
   ok("mode all with unknown => 502 uncharged", allOut.ok === false && allOut.status === 502 && allOut.error === "venue_status_unknown");
   // all known and blocked => ok:true decision block (determinate answer)
-  const f2 = mkFetch({ [COINBASE_URL]: summary({ page: { status: { indicator: "critical" }, updated_at: "x", url: "u" } }), [KRAKEN_SP]: summary({ page: { status: { indicator: "major" }, updated_at: "x", url: "u" } }), [KRAKEN_SYS]: { result: { status: "online" } } });
+  const f2 = mkFetch({ [COINBASE_URL]: summary({ page: { status: { indicator: "critical" }, updated_at: "x", url: "u" } }), [KRAKEN_SP]: summary({ page: { status: { indicator: "major" }, updated_at: "x", url: "u" } }), [KRAKEN_SYS]: { error: [], result: { status: "online", timestamp: new Date(T0).toISOString() } } });
   const blocked = await runTool({ venues: "coinbase,kraken", mode: "any" }, { fetch: f2 });
   ok("mode any all blocked => ok:true block", blocked.ok === true && blocked.result.decision === "block" && blocked.result.can_act === false);
 }
@@ -374,7 +374,7 @@ resetVenueStatusCache();
     ],
     incidents: [{ name: "Gno.land (GNOT) Funding Delays", status: "identified", impact: "minor", components: [{ id: "gnot", name: "Gno.land (GNOT)", status: "degraded_performance" }] }],
   });
-  const kr = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ "status.kraken.com": krakenReal, "api.kraken.com": { error: [], result: { status: "online", timestamp: "2027-01-01T12:18:56Z" } } }) });
+  const kr = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ "status.kraken.com": krakenReal, "api.kraken.com": { error: [], result: { status: "online", timestamp: "2027-01-01T00:00:00Z" } } }) });
   ok("kraken asset funding degradation does not block trade", kr.ok === true && kr.result.decision !== "block" && kr.result.can_act === true);
 
   const missingIndicator = await runTool({ venues: "base" }, { fetch: mkFetch({ "status.base.org": { page: { url: "https://status.base.org" }, components: [], incidents: [], scheduled_maintenances: [] } }) });
@@ -391,8 +391,9 @@ resetVenueStatusCache();
   ok("kraken system fixture online", krakenSystem.result && krakenSystem.result.status === "online");
   const liveNow = Date.parse("2027-01-01T13:13:42Z");
   const kr = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: krakenSummary, [KRAKEN_SYS]: krakenSystem }), now: liveNow });
-  ok("real kraken summary + online SystemStatus => trade allow", kr.ok === true && kr.result.decision === "allow" && kr.result.venues[0].decision === "allow" && kr.result.can_act === true);
-  ok("real kraken trade is not a warning-only substitute", kr.result.decision === "allow");
+  ok("real kraken summary + online SystemStatus => trade allow_with_warning", kr.ok === true && kr.result.decision === "allow_with_warning" && kr.result.venues[0].decision === "allow_with_warning" && kr.result.can_act === true);
+  ok("real kraken online phase is normal or degraded", ["normal", "degraded"].includes(kr.result && kr.result.venues[0].phase));
+  ok("real kraken reasons name each unscoped active window", ["Unified WebSocket API now available for Derivatives", "Notice of scheduled asset delistings - August 2026", "Trading and Deposit Restrictions for Selected Assets in the EEA"].every((name) => kr.result && kr.result.venues[0].reasons.some((r) => r.code === "kraken_online_unscoped_window" && r.message.includes(name))));
 }
 
 resetVenueStatusCache();
@@ -485,15 +486,20 @@ resetVenueStatusCache();
 resetVenueStatusCache();
 {
   const allAssets = summary({ scheduled_maintenances: [{ name: "Maintenance affecting all assets", status: "in_progress", impact: "maintenance", components: [], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
-  const out = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: allAssets, [KRAKEN_SYS]: { result: { status: "online" } } }) });
-  ok("kraken in-progress all assets with no components => block", out.ok === true && out.result.decision === "block" && out.result.venues[0].decision === "block");
+  const out = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: allAssets, [KRAKEN_SYS]: { error: [], result: { status: "online", timestamp: new Date(T0).toISOString() } } }) });
+  ok("kraken in-progress all assets with no components + online => allow_with_warning", out.ok === true && out.result.decision === "allow_with_warning" && out.result.venues[0].decision === "allow_with_warning" && out.result.can_act === true);
+  ok("kraken all assets warning names the window", Boolean(out.result && out.result.venues[0].reasons.some((r) => r.message.includes("Maintenance affecting all assets") && r.code === "kraken_online_unscoped_window")));
+  for (const [venue, url, action] of [["coinbase", COINBASE_URL, "trade"], ["base", "status.base.org", "trade"], ["stripe", STRIPE_URL, "payment"]]) {
+    const nonKraken = await runTool({ venues: venue, action }, { fetch: mkFetch({ [url]: allAssets }) });
+    ok(venue + " in-progress all assets with no components => block", nonKraken.ok === true && nonKraken.result.decision === "block" && nonKraken.result.venues[0].can_act === false);
+  }
 
   const halted = summary({ scheduled_maintenances: [{ name: "Asset trading halted for maintenance", status: "in_progress", impact: "maintenance", components: [{ id: "c1", name: "Exchange", status: "under_maintenance" }], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
-  const out2 = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: halted, [KRAKEN_SYS]: { result: { status: "online" } } }) });
+  const out2 = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: halted, [KRAKEN_SYS]: { error: [], result: { status: "online", timestamp: new Date(T0).toISOString() } } }) });
   ok("kraken Asset trading halted on Exchange => block", out2.ok === true && out2.result.decision === "block");
 
   const announcement = summary({ scheduled_maintenances: [{ name: "Maintenance announcement", status: "in_progress", impact: "maintenance", components: [{ id: "c1", name: "Exchange", status: "under_maintenance" }], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
-  const out3 = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: announcement, [KRAKEN_SYS]: { result: { status: "online" } } }) });
+  const out3 = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: announcement, [KRAKEN_SYS]: { error: [], result: { status: "online", timestamp: new Date(T0).toISOString() } } }) });
   ok("kraken in-progress Maintenance announcement on Exchange => block", out3.ok === true && out3.result.decision === "block");
 
   const stripe = summary({ components: [{ id: "s1", name: "Stripe API", status: "operational" }], scheduled_maintenances: [{ name: "Payment maintenance", status: "in_progress", impact: "maintenance", components: [], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
@@ -544,6 +550,94 @@ resetVenueStatusCache();
   ok("mode param states mode=any charging", /charged when at least one venue is usable/.test(venueStatusTool.params.mode.description) && /never charged when none is usable/.test(venueStatusTool.params.mode.description));
   const openapi = readFileSync(new URL("../public/openapi.json", import.meta.url), "utf8");
   ok("openapi states mode=any charging", openapi.includes("mode=any is charged when at least one venue is usable") && openapi.includes("never charged when none is usable"));
+}
+
+// --- Kraken trade: SystemStatus is authoritative for venue-wide state ---------
+resetVenueStatusCache();
+{
+  const fixture = JSON.parse(readFileSync(new URL("./fixtures/kraken-summary.json", import.meta.url), "utf8"));
+  const systemFixture = JSON.parse(readFileSync(new URL("./fixtures/kraken-system-status.json", import.meta.url), "utf8"));
+  const fixtureNow = Date.parse("2027-01-01T13:13:42Z");
+  const sys = (status, at = fixtureNow) => ({ error: [], result: { status, timestamp: new Date(at).toISOString() } });
+  const run = (summaryData, systemData, query = {}) => runTool({ venues: "kraken", action: "trade", ...query }, { fetch: mkFetch({ [KRAKEN_SP]: summaryData, [KRAKEN_SYS]: systemData }), now: fixtureNow });
+  const decisionOf = (out) => {
+    const body = out && (out.result || out.body);
+    return body && body.venues && body.venues[0] ? body.venues[0].decision : null;
+  };
+
+  for (const status of ["maintenance", "cancel_only", "post_only"]) {
+    const out = await run(fixture, sys(status));
+    ok("real kraken fixture + " + status + " => trade block", out.ok === true && decisionOf(out) === "block" && out.result.can_act === false);
+    ok("real kraken fixture + " + status + " keeps reason text", Boolean(out.result && out.result.venues[0].reasons.some((r) => r.code === "kraken_system_status" && r.message === "Kraken SystemStatus reports " + status)));
+  }
+  const unreachable = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: fixture }, [KRAKEN_SYS]), now: fixtureNow });
+  ok("real kraken fixture + unreachable SystemStatus => unknown 502", unreachable.ok === false && unreachable.status === 502 && decisionOf(unreachable) === "unknown");
+
+  for (const componentStatus of ["degraded_performance", "under_maintenance"]) {
+    const copy = structuredClone(fixture);
+    const trading = copy.components.find((c) => c.name === "Prop Trading");
+    trading.status = componentStatus;
+    const out = await run(copy, systemFixture);
+    ok("kraken online + trading component " + componentStatus + " => block", out.ok === true && decisionOf(out) === "block");
+  }
+
+  const listed = structuredClone(fixture);
+  const spot = listed.components.find((c) => c.name === "Prop Trading");
+  listed.scheduled_maintenances.push({ name: "Component maintenance", status: "in_progress", impact: "maintenance", components: [spot], scheduled_for: "2027-01-01T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] });
+  const listedOut = await run(listed, systemFixture, { degraded_policy: "warn" });
+  ok("kraken online + component-listed trading window => block", listedOut.ok === true && decisionOf(listedOut) === "block");
+
+  for (const action of ["deposit", "withdraw", "cancel"]) {
+    const out = await run(fixture, systemFixture, { action });
+    ok("kraken " + action + " unscoped windows still block", out.ok === true && decisionOf(out) === "block");
+  }
+
+  const unknownImpact = structuredClone(fixture);
+  unknownImpact.scheduled_maintenances[0].impact = "mystery";
+  const unknownImpactOut = await run(unknownImpact, systemFixture);
+  ok("kraken online does not ignore unknown impact", decisionOf(unknownImpactOut) === "unknown");
+
+  async function paid(systemForNow) {
+    resetVenueStatusCache();
+    const calls = [];
+    const payFetch = async (url) => {
+      const u = String(url);
+      calls.push(u);
+      if (u.endsWith("/verify")) return new Response(JSON.stringify({ isValid: true, payer: "0xpayer" }));
+      if (u.endsWith("/settle")) return new Response(JSON.stringify({ success: true, transaction: "0xtx", payer: "0xpayer" }));
+      if (u.includes("status.kraken.com")) {
+        const copy = structuredClone(fixture);
+        // Keep one component-less window active under the paid handler's real clock.
+        copy.scheduled_maintenances = [{ name: "Paid unscoped window", status: "in_progress", impact: "maintenance", components: [], scheduled_for: new Date(Date.now() - 3600e3).toISOString(), scheduled_until: new Date(Date.now() + 3600e3).toISOString(), incident_updates: [] }];
+        return new Response(JSON.stringify(copy), { status: 200 });
+      }
+      if (u.includes("api.kraken.com")) {
+        const value = systemForNow();
+        if (value === undefined) throw new Error("connect ECONNREFUSED");
+        return new Response(JSON.stringify(value), { status: 200 });
+      }
+      return new Response("{}", { status: 200 });
+    };
+    const res = mkRes();
+    await servePaid(venueStatusTool, { method: "GET", headers: { "payment-signature": paymentHeader() }, query: { venues: "kraken", action: "trade" }, url: "/api/x402/venue-status" }, res, { fetch: payFetch, env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT } });
+    return { res, settled: calls.filter((u) => u.endsWith("/settle")).length };
+  }
+
+  const paidOnline = await paid(() => sys("online", Date.now()));
+  ok("paid kraken online warning settles", paidOnline.res.code === 200 && paidOnline.settled === 1 && JSON.stringify(paidOnline.res.body).includes("allow_with_warning"));
+
+  const badSystems = [
+    ["unreachable", () => undefined],
+    ["unknown value", () => sys("mystery", Date.now())],
+    ["stale", () => sys("online", Date.now() - 10 * 60e3)],
+    ["malformed", () => ({ error: [], result: [] })],
+    ["missing timestamp", () => ({ error: [], result: { status: "online" } })],
+    ["error response", () => ({ error: ["EGeneral:Internal error"], result: { status: "online", timestamp: new Date().toISOString() } })],
+  ];
+  for (const [name, make] of badSystems) {
+    const out = await paid(make);
+    ok("paid kraken SystemStatus " + name + " => unknown, no charge", out.res.code === 502 && out.res.body && out.res.body.charged === false && out.settled === 0);
+  }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
