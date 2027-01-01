@@ -94,8 +94,8 @@ export const FACILITATOR_URLS = {
 };
 
 // Base (eip155:8453) defaults to PayAI. CDP is opt-in via X402_BASE_FACILITATOR=cdp
-// and still requires CDP API keys. tool.facilitator === "payai" always pins PayAI
-// (source-search: CDP rejected those payloads on 2026-12-08).
+// and still requires CDP API keys. tool.facilitator === "payai" pins PayAI.
+// tool.facilitator === "cdp" pins CDP, except during the maintenance window.
 // Coinbase maintenance buffer (Maryan yes, card t4421s26672, 1 Jan 2027): Base
 // (eip155:8453) verify/settle goes through PayAI from START (inclusive) to END
 // (exclusive), and follows the normal flag/keys choice at every other time.
@@ -121,6 +121,7 @@ export function basePayaiWindowActive(env = {}, now = Date.now()) {
 export function resolveBaseFacilitator(env = {}, tool = {}, now = Date.now()) {
   if (tool && tool.facilitator === "payai") return "payai";
   if (basePayaiWindowActive(env, now)) return "payai";
+  if (tool && tool.facilitator === "cdp") return "cdp";
   const flag = String((env && env.X402_BASE_FACILITATOR) || "payai").trim().toLowerCase();
   if (flag !== "cdp") return "payai";
   const keyId = String((env && env.CDP_API_KEY_ID) || "").trim();
@@ -1170,6 +1171,9 @@ export async function servePaid(tool, req, res, deps = {}) {
     }
   }
 
+  if (tool.facilitator === "cdp" && payRequirements.network === BASE_CHAIN && USE_CDP && (!CDP_KEY_ID || !CDP_KEY_SECRET)) {
+    return res.status(503).json({ error: "facilitator_unavailable", charged: false, note: "CDP facilitator is not configured; no payment was taken." });
+  }
   const verified = await facilitator("verify", payRequirements);
   if (!verified.isValid) {
     return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {

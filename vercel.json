@@ -109,6 +109,10 @@
       "destination": "/deadline/shopify-knowledge-base-jan-15-2027/index.html"
     },
     {
+      "source": "/deadline/coinbase-agentic-wallet-jan-15-2027",
+      "destination": "/deadline/coinbase-agentic-wallet-jan-15-2027/index.html"
+    },
+    {
       "source": "/agent-store-checklist",
       "destination": "/agent-store-checklist.html"
     },
@@ -969,6 +973,57 @@
         {
           "key": "Cross-Origin-Resource-Policy",
           "value": "cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/deadline/coinbase-agentic-wallet-jan-15-2027",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/deadline/coinbase-agentic-wallet-jan-15-2027/index",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/deadline/coinbase-agentic-wallet-jan-15-2027/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
         }
       ]
     }

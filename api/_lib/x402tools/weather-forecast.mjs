@@ -1,3 +1,4 @@
+import { providerReader } from "./provider-retry.mjs";
 // Weather Forecast: 7-day city forecast worldwide, keyless Open-Meteo (geocoding + daily).
 // Charged only when a city resolved and the forecast returned.
 
@@ -12,7 +13,7 @@ export const weatherForecastTool = {
   serviceName: "Sipiteno Weather Forecast",
   tags: ["weather", "forecast", "7-day", "city", "worldwide", "travel", "agents"],
   description:
-    "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.005 USDC on Base.",
+    "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when the city resolves and a complete forecast is returned. $0.005 USDC on Base.",
   params: {
     city: { description: "City name, e.g. 'Kyiv', 'Lisbon', 'New York'" },
     days: { description: "1-7 forecast days, default 7" },
@@ -88,7 +89,7 @@ export const weatherForecastTool = {
         }
       ],
       "source": "Open-Meteo",
-      "note": "notable lists thunderstorms, heavy rain or snow, extreme heat or cold and strong wind if any appear in the window. Charged on resolution."
+      "note": "notable lists thunderstorms, heavy rain or snow, extreme heat or cold and strong wind if any appear in the window. Charged only when a complete forecast is returned."
     },
   validate(q) {
     const city = String(q.city ?? "").trim();
@@ -97,20 +98,39 @@ export const weatherForecastTool = {
     return { ok: true, value: { city, days } };
   },
   async run(v, { fetch: fetchImpl } = {}) {
+    const doFetch = fetchImpl || globalThis.fetch;
+    const reader = providerReader(doFetch, { fallbackMs: 300 });
+    const getJson = async (url, label) => {
+      const out = await reader(url);
+      if (out.ok) return out;
+      return { ok: false, error: label + "_" + (out.kind === "http" ? out.status : "unreachable") };
+    };
+
     if (!v || typeof v !== "object" || typeof v.days !== "number") {
       const c = this.validate(v && typeof v === "object" ? v : {});
       if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
       v = c.value;
     }
     const { city, days } = v;
-    const gres = await fetchImpl(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, { signal: AbortSignal.timeout(5000) });
-    if (!gres.ok) throw new Error(`geocoding_${gres.status}`);
-    const gd = await gres.json();
+    const g = await getJson("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json", "geocoding");
+    if (!g.ok) return { ok: false, status: 502, error: g.error, note: "no payment was taken" };
+    const gd = g.data;
+    if (!gd || typeof gd !== "object" || Array.isArray(gd) || (gd.results != null && !Array.isArray(gd.results))) return { ok: false, status: 502, error: "geocoding_invalid", note: "no payment was taken" };
     const hit = (gd.results || [])[0];
     if (!hit) return { ok: false, status: 404, error: "city_not_found", note: "no payment was taken", hint: "try a simpler city name" };
-    const fres = await fetchImpl(`https://api.open-meteo.com/v1/forecast?latitude=${hit.latitude}&longitude=${hit.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&forecast_days=${days}&timezone=auto`, { signal: AbortSignal.timeout(5000) });
-    if (!fres.ok) throw new Error(`openmeteo_${fres.status}`);
-    const fd = await fres.json();
+    if (!Number.isFinite(hit.latitude) || !Number.isFinite(hit.longitude) || Math.abs(hit.latitude) > 90 || Math.abs(hit.longitude) > 180 || typeof hit.name !== "string" || !hit.name.trim()) return { ok: false, status: 502, error: "geocoding_invalid", note: "no payment was taken" };
+    const f = await getJson("https://api.open-meteo.com/v1/forecast?latitude=" + hit.latitude + "&longitude=" + hit.longitude + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&forecast_days=" + days + "&timezone=auto", "openmeteo");
+    if (!f.ok) return { ok: false, status: 502, error: f.error, note: "no payment was taken" };
+    const fd = f.data;
+    if (!fd || !fd.daily || !Array.isArray(fd.daily.time) || fd.daily.time.length === 0) return { ok: false, status: 502, error: "openmeteo_empty", note: "no payment was taken" };
+    const daily = fd.daily;
+    const fields = ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "weather_code"];
+    const complete = daily.time.length === days
+      && daily.time.every(t => typeof t === "string" && /^\d{4}-\d{2}-\d{2}$/.test(t) && Number.isFinite(Date.parse(t)))
+      && new Set(daily.time).size === days
+      && fields.every(k => Array.isArray(daily[k]) && daily[k].length === days && daily[k].every(x => typeof x === "number" && Number.isFinite(x)));
+    if (!complete) return { ok: false, status: 502, error: "openmeteo_incomplete", note: "no payment was taken" };
+    if (daily.temperature_2m_max.some((x, i) => x < daily.temperature_2m_min[i]) || daily.precipitation_sum.some(x => x < 0) || daily.wind_speed_10m_max.some(x => x < 0)) return { ok: false, status: 502, error: "openmeteo_incomplete", note: "no payment was taken" };
     const d = fd.daily || {};
     const rows = (d.time || []).map((t, i) => {
       const code = d.weather_code?.[i];
@@ -141,7 +161,7 @@ export const weatherForecastTool = {
         notable: notable.length ? notable : null,
         days: rows,
         source: "Open-Meteo",
-        note: "notable lists thunderstorms, heavy rain or snow, extreme heat or cold and strong wind if any appear in the window. Charged on resolution.",
+        note: "notable lists thunderstorms, heavy rain or snow, extreme heat or cold and strong wind if any appear in the window. Charged only when a complete forecast is returned.",
       },
     };
   },

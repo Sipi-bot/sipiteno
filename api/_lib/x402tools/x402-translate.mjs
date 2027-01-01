@@ -1,3 +1,4 @@
+import { providerReader } from "./provider-retry.mjs";
 // x402-translate: machine translation via the MyMemory
 // memory-Crowd API, keyless. Agents hit "translate" demand
 // constantly and most x402 offerings stop at utilities. We
@@ -37,20 +38,33 @@ export const translateTool = {
     if (!/^[a-z]{2}(-[a-z]{2})?\|[a-z]{2}(-[a-z]{2})?$/.test(lp)) return { ok: false, error: "bad_langpair", hint: "use en|uk format" };
     return { ok: true, value: { text, langpair: lp } };
   },
-  async run(v) {
-    let raw;
-    try {
-      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(v.text)}&langpair=${v.langpair}`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return { ok: false, status: 502, error: "provider_http_" + res.status };
-      raw = await res.json();
-    } catch (e) { return { ok: false, status: 502, error: "provider_unreachable" }; }
-    if (raw.responseStatus !== 200 || !raw.responseData) return { ok: false, status: 502, error: "provider_error", details: String(raw.responseDetails || "provider_error").slice(0, 80) };
+  async run(v, { fetch: fetchImpl } = {}) {
+    const doFetch = fetchImpl || fetch;
+    // MyMemory anonymous quota is per source IP. Production returned provider_http_429
+    // on 2027-01-01. de= is the documented contact that raises the anonymous quota.
+    // Retry once on 429/5xx/network error. Failures stay ok:false so settlement is skipped.
+    const contact = "sales@sipiteno.com";
+    const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(v.text) + "&langpair=" + v.langpair + "&de=" + encodeURIComponent(contact);
+    const get = providerReader(doFetch, { fallbackMs: 400 });
+    const fetched = await get(url, { "User-Agent": "Mozilla/5.0" });
+    if (!fetched.ok) return { ok: false, status: 502, error: fetched.kind === "http" ? "provider_http_" + fetched.status : "provider_unreachable", note: "no payment was taken" };
+    const raw = fetched.data;
+    if (!raw || typeof raw !== "object") return { ok: false, status: 502, error: "provider_error", note: "no payment was taken" };
+    if (raw.quotaFinished === true) return { ok: false, status: 502, error: "provider_quota", note: "no payment was taken" };
+    const translated = raw.responseData && raw.responseData.translatedText;
+    const quotaWarning = /MYMEMORY\s+WARNING|YOU USED ALL AVAILABLE FREE TRANSLATIONS/i;
+    const warnings = [translated, raw.responseDetails].filter(x => typeof x === "string");
+    if (warnings.some(x => /MYMEMORY\s+WARNING/i.test(x)) || (typeof translated === "string" && quotaWarning.test(translated) && !quotaWarning.test(v.text))) {
+      return { ok: false, status: 502, error: "provider_quota", note: "no payment was taken" };
+    }
+    if (typeof translated !== "string" || !translated.trim()) return { ok: false, status: 502, error: "provider_error", details: String(raw.responseDetails || "provider_error").slice(0, 80), note: "no payment was taken" };
+    if (Number(raw.responseStatus) !== 200 || !raw.responseData || !raw.responseData.translatedText) return { ok: false, status: 502, error: "provider_error", details: String(raw.responseDetails || "provider_error").slice(0, 80), note: "no payment was taken" };
     return {
       ok: true,
       result: {
         translated: raw.responseData.translatedText,
-        quality: raw.responseData.match ? Math.round(Number(raw.responseData.match) * 100) : null,
-        match_source: (raw.matches || [])[0]?.source || null,
+        quality: raw.responseData.match && Number.isFinite(Number(raw.responseData.match)) ? Math.round(Number(raw.responseData.match) * 100) : null,
+        match_source: Array.isArray(raw.matches) ? (raw.matches[0]?.source || null) : null,
         langpair: v.langpair,
       },
     };
