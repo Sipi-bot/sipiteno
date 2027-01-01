@@ -6,6 +6,7 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
+import { isRealResult } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
@@ -71,10 +72,17 @@ export function cdpJwt(keyId, keySecret, method, host, path) {
   return signingInput + "." + b64url(sig);
 }
 
-// A check counts as a real result only if the backend answered and reached the store for at least one question.
-export function isRealResult(result) {
-  if (!result || typeof result !== "object" || !Array.isArray(result.questions) || result.questions.length === 0) return false;
-  return result.questions.some((q) => q && typeof q === "object" && q.verdict && q.verdict !== "error");
+export { isRealResult };
+
+function unreachableBody(result, domain) {
+  return {
+    error: "store_unreachable",
+    charged: false,
+    note: "the store's AI agent endpoint (/api/mcp) could not be reached, so no payment was taken",
+    domain: result.domain || domain,
+    checked_at: result.checked_at || null,
+    details: result.questions.map((q) => ({ key: q?.key, answer: q?.answer })),
+  };
 }
 
 export default async function handler(req, res, deps = {}) {
@@ -316,6 +324,11 @@ export default async function handler(req, res, deps = {}) {
       await record(502, { billed: "tempo-unpaid", payer: null });
       return res.status(502).json({ error: "store_check_unavailable", charged: false, rail: "tempo:4217", note: "no payment was taken: settlement happens only after a successful response; please retry", backend_status: backendStatus || null });
     }
+    if (!isRealResult(result)) {
+      await record(424, { billed: "tempo-unpaid", payer: null });
+      return res.status(424).json(unreachableBody(result, domain));
+    }
+
     const tempoPaid = await verifyTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
     if (!tempoPaid || !tempoPaid.ok) {
       await record(402, { billed: "tempo-invalid", payer: null });
@@ -417,14 +430,7 @@ export default async function handler(req, res, deps = {}) {
   }
   if (!isRealResult(result)) {
     await record(424, { billed: "paid", payer: verified.payer });
-    return res.status(424).json({
-      error: "store_unreachable",
-      charged: false,
-      note: "the store's AI agent endpoint (/api/mcp) could not be reached, so no payment was taken",
-      domain: result.domain || domain,
-      checked_at: result.checked_at || null,
-      details: result.questions.map((q) => ({ key: q.key, answer: q.answer })),
-    });
+    return res.status(424).json(unreachableBody(result, domain));
   }
 
   const settled = await facilitator("settle", payRequirements);
