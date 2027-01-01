@@ -69,6 +69,7 @@ test -f dist/seller-watch/index.html || fail "dist/seller-watch/index.html missi
 test -f dist/agency-index/index.html || fail "dist/agency-index/index.html missing"
 test -f dist/deadline/shopify-knowledge-base-jan-15-2027/index.html || fail "dist/deadline/shopify-knowledge-base-jan-15-2027/index.html missing"
 test -f dist/deadline/coinbase-agentic-wallet-jan-15-2027/index.html || fail "dist/deadline/coinbase-agentic-wallet-jan-15-2027/index.html missing"
+test -f dist/deadline/coinbase-agentic-wallet-jan-15-2027/after.html || fail "dist/deadline/coinbase-agentic-wallet-jan-15-2027/after.html missing"
 node --input-type=module -e '
 import { readFileSync } from "node:fs";
 const v = JSON.parse(readFileSync("vercel.json", "utf8"));

@@ -83,6 +83,8 @@ jobs:
         run: node tests-x402/test-price-sync-credits-bundles.mjs
       - name: Agentropolis analog endpoints tests
         run: node tests-x402/test-agentropolis-analogs.mjs
+      - name: Coinbase deadline page tests
+        run: node tests-x402/test-coinbase-deadline.mjs
       - name: Retired wallet guard tests
         run: node tests-x402/test-guard-old-payto.mjs
       - run: npm run build

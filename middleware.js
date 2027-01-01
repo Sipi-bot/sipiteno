@@ -15,8 +15,12 @@ import { mdLinksTool } from "./api/_lib/x402tools/x402-md-links.mjs";
 
 export const config = {
   runtime: "nodejs",
-  matcher: ["/openapi.json", "/openapi-index.json", "/.well-known/x402", "/api/x402/:slug"],
+  matcher: ["/openapi.json", "/openapi-index.json", "/.well-known/x402", "/api/x402/:slug", "/deadline/coinbase-agentic-wallet-jan-15-2027", "/deadline/coinbase-agentic-wallet-jan-15-2027/", "/deadline/coinbase-agentic-wallet-jan-15-2027/index", "/deadline/coinbase-agentic-wallet-jan-15-2027/index.html"],
 };
+
+const COINBASE_PAGE = "/deadline/coinbase-agentic-wallet-jan-15-2027";
+const COINBASE_PAGES = new Set([COINBASE_PAGE, COINBASE_PAGE + "/", COINBASE_PAGE + "/index", COINBASE_PAGE + "/index.html"]);
+const COINBASE_DEADLINE = Date.parse("2027-01-15T17:00:00Z");
 
 const POST_TOOLS = {
   "injection-screen": injectionScreenTool,
@@ -98,6 +102,20 @@ function unpaid402(tool, request) {
 
 export default async function middleware(request) {
   const url = new URL(request.url);
+
+  if (COINBASE_PAGES.has(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+    const headers = {
+      "cache-control": "no-store, max-age=0",
+      "cdn-cache-control": "no-store",
+      "vercel-cdn-cache-control": "no-store",
+    };
+    if (Date.now() >= COINBASE_DEADLINE) {
+      headers["x-middleware-rewrite"] = new URL(COINBASE_PAGE + "/after.html", request.url).href;
+    } else {
+      headers["x-middleware-next"] = "1";
+    }
+    return new Response(null, { headers });
+  }
   const host = (request.headers.get("host") || url.host).toLowerCase();
   if (host === "checks.sipiteno.com" && (url.pathname === "/openapi.json" || url.pathname === "/openapi-index.json" || url.pathname === "/.well-known/x402")) {
     const file = url.pathname === "/openapi.json"
