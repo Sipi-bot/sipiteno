@@ -59,7 +59,9 @@ b.g{color:#2deec0}
 <li>Shipping cutoff and processing times as agent-quotable facts</li>
 <li>Return window, exchanges and restocking terms with real numbers
 <ul>
-<li>Ask MCP (Shopify UCP): ask_business is offered at /api/ucp/mcp for an agent profile with dev.ucp.common.ask, and its answers to 3 real buyer questions (shipping, returns, payment) match your published policies. The old policies/FAQs tool is maintained only until 15 Jan 2027.</li>
+<li>Ask MCP (Shopify UCP): ask_business is offered at /api/ucp/mcp for an agent profile with dev.ucp.common.ask, and its answers to 3 real buyer questions (shipping, returns, payment) match your published policies. The old policies/FAQs tool is maintained only until 15 Jan 2027.
+<p class="small" role="note"><strong>NOTE:</strong> If your UCP profile declares the webmcp transport, we report it as declared, not verifiable yet (the WebMCP binding is not in UCP 2027-01-07); it never counts toward the Ask MCP pass.</p>
+</li>
 </ul>
 </li>
 <li>Shipping destinations, costs and delivery estimates by zone</li>
