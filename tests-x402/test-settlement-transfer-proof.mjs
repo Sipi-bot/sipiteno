@@ -76,7 +76,14 @@ async function mockFetch(url, opts = {}) {
       });
       if (st.http500 && "body" in st) return json(st.body, 500);
       if (st.fail) return json({ error: "storage unavailable" }, 500);
+      st.inserts = (st.inserts || 0) + 1;
+      if (st.failAfter && st.inserts > st.failAfter) return json({ error: "storage unavailable" }, 500);
+      if (body[0] === "DEL") {
+        st.used.delete(body[1]);
+        return json({ result: 1 });
+      }
       assert.equal(body[0], "SET");
+      if (body[3] === "XX") return json({ result: "OK" });
       assert.equal(body[3], "NX");
       const key = body[1];
       if (st.used.has(key)) return json({ result: null });
@@ -103,7 +110,13 @@ async function mockFetch(url, opts = {}) {
       });
       return json([{ ok: 1 }]);
     }
+    if (body.p_query.startsWith("DELETE FROM public.billing_events")) {
+      st.used.delete(body.p_params[0]);
+      return json([]);
+    }
     assert.match(body.p_query, /INSERT INTO public.billing_events/);
+    st.inserts = (st.inserts || 0) + 1;
+    if (st.failAfter && st.inserts > st.failAfter) return json({ code: "unavailable" }, 500);
     if (st.hang) return new Promise((_, reject) => {
         const timer = realSetTimeout(() => reject(new Error("test storage timeout")), 3500);
         timer.unref();
@@ -548,16 +561,22 @@ for (const gate of ["http", "store", "research"]) {
       const storage = newStorage(kind);
       const invalidFirst = await call(gate, "none", { storage });
       assertWithheld(invalidFirst.res);
-      assert.equal(storage.used.size, 0);
+      // The nonce is reserved before settle, so a settled payment whose receipt
+      // does not prove the transfer keeps its reservation.
+      assert.equal(storage.used.size, 1);
+      storage.used.clear();
       const first = await call(gate, "correct", { storage });
       assert.equal(first.res.code, 200, JSON.stringify(first.res.body));
-      assert.equal(storage.used.size, 1);
+      assert.equal(storage.used.size, 2);
       const repeated = await call(gate, "correct", { storage });
-      assertWithheld(repeated.res);
+      assert.equal(repeated.res.code, 503, JSON.stringify(repeated.res.body));
+      assert.equal(repeated.res.body.charged, false);
       assert.equal(repeated.res.body.detail, "transaction_already_used");
+      assert.equal(settlements, 0);
       const other = gate === "http" ? "research" : "http";
       const cross = await call(other, "correct", { storage, alias: "txHash", tx: "0x" + "A".repeat(64) });
-      assertWithheld(cross.res);
+      assert.equal(cross.res.code, 503, JSON.stringify(cross.res.body));
+      assert.equal(cross.res.body.charged, false);
       assert.equal(cross.res.body.detail, "transaction_already_used");
     });
 
@@ -565,8 +584,10 @@ for (const gate of ["http", "store", "research"]) {
       const storage = newStorage(kind);
       storage.fail = true;
       const { res } = await call(gate, "correct", { storage });
-      assertWithheld(res);
+      assert.equal(res.code, 503, JSON.stringify(res.body));
+      assert.equal(res.body.charged, false, JSON.stringify(res.body));
       assert.equal(res.body.detail, "replay_store_unavailable");
+      assert.equal(settlements, 0);
     });
   }
 }
@@ -578,7 +599,7 @@ await check("MCP: rejects a replayed transaction", async () => {
   const repeated = await call("mcp", "correct", { storage });
   assert.equal(repeated.mcp.isError, true);
   assert.equal(repeated.mcp.structuredContent.http_status, 503);
-  assert.equal(repeated.mcp.structuredContent.charged, "unknown");
+  assert.equal(repeated.mcp.structuredContent.charged, false);
   assert.equal(repeated.mcp._meta, undefined);
 });
 
@@ -619,7 +640,9 @@ await check("research: hanging storage and logging still return 503", async () =
   storage.logHang = true;
   const start = realNow();
   const { res } = await call("research", "correct", { storage, elapsed: 25500 });
-  assertWithheld(res);
+  assert.equal(res.code, 503, JSON.stringify(res.body));
+  assert.equal(res.body.charged, false, JSON.stringify(res.body));
+  assert.equal(settlements, 0);
   assert.ok(realNow() - start < 4000, String(realNow() - start));
 });
 
@@ -709,9 +732,13 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
     if (isMcp) {
       assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
       assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
-      assert.equal(out.mcp.structuredContent.charged, "unknown");
+      assert.equal(out.mcp.structuredContent.charged, detail === "transaction_already_used" || detail === "replay_store_unavailable" ? false : "unknown");
       assert.equal(out.mcp.structuredContent.detail, detail, JSON.stringify(out.mcp));
       assert.equal(out.mcp._meta, undefined);
+    } else if (detail === "replay_store_unavailable" || detail === "transaction_already_used") {
+      assert.equal(out.res.code, 503, JSON.stringify(out.res.body));
+      assert.equal(out.res.body.charged, false, JSON.stringify(out.res.body));
+      assert.equal(out.res.body.detail, detail, JSON.stringify(out.res.body));
     } else {
       assertWithheld(out.res);
       assert.equal(out.res.body.detail, detail, JSON.stringify(out.res.body));
@@ -828,18 +855,15 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
     }
   }
 
-  await check(gate + ": runtime store failure after settle still fails closed", async () => {
+  await check(gate + ": runtime store failure refuses before settle", async () => {
     const storage = newStorage("postgres");
     storage.fail = true;
     const out = await call(gate, "correct", { storage });
-    assert.equal(settlements, 1);
+    assert.equal(settlements, 0);
+    assertNotCharged(out, gate);
     if (gate === "mcp" || gate === "mcp-store") {
-      assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
-      assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
-      assert.equal(out.mcp.structuredContent.charged, "unknown");
       assert.equal(out.mcp.structuredContent.detail, "replay_store_unavailable");
     } else {
-      assertWithheld(out.res);
       assert.equal(out.res.body.detail, "replay_store_unavailable", JSON.stringify(out.res.body));
     }
   });
@@ -879,11 +903,12 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
     await check(gate + ": " + vercel + " replay store ping " + ping + " refuses before verify and settle", async () => {
       await withVercel(vercel, async () => {
         const storage = newStorage("postgres");
-        storage.ping = ping;
+        storage.fail = true;
+        if (ping === "timeout") { storage.fail = false; storage.hang = true; }
         const started = realNow();
         const out = await call(gate, "correct", { storage, env: vercelEnv(vercel) });
         assertNotCharged(out, gate);
-        assert.equal(storage.pings, 1);
+        assert.equal(storage.pings || 0, 0);
         assert.equal(storage.used.size, 0);
         if (ping === "timeout") {
           const elapsed = realNow() - started;
@@ -898,10 +923,10 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
       for (const kind of ["postgres", "kv"]) {
         const storage = newStorage(kind);
         const out = await call(gate, "correct", { storage, env: vercelEnv("production") });
-        assert.equal(storage.pings, 1, kind);
+        assert.ok((storage.used.size >= 1), kind);
         assert.equal(verifications, 1, kind);
         assert.equal(settlements, 1, kind);
-        assert.equal(storage.used.size, 1, kind);
+        assert.equal(storage.used.size, 2, kind);
         if (isMcp) assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
         else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
       }
@@ -913,16 +938,8 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
       const storage = newStorage("postgres");
       storage.fail = true;
       const out = await call(gate, "correct", { storage, env: vercelEnv("production") });
-      assert.equal(storage.pings, 1);
-      assert.equal(settlements, 1);
-      if (isMcp) {
-        assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
-        assert.equal(out.mcp.structuredContent.charged, "unknown");
-        assert.equal(out.mcp.structuredContent.detail, "replay_store_unavailable");
-      } else {
-        assertWithheld(out.res);
-        assert.equal(out.res.body.detail, "replay_store_unavailable");
-      }
+      assert.equal(settlements, 0);
+      assertNotCharged(out, gate);
     });
   });
 }
@@ -930,10 +947,10 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
 await check("KV replay store ping failure refuses before verify and settle", async () => {
   await withVercel("preview", async () => {
     const storage = newStorage("kv");
-    storage.ping = 522;
+    storage.fail = true;
     const out = await call("http", "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "preview" } });
     assertNotCharged(out, "http");
-    assert.equal(storage.pings, 1);
+    assert.equal(storage.pings || 0, 0);
   });
 });
 
@@ -941,10 +958,11 @@ for (const ping of ["throw", "invalid"]) {
   await check("replay store ping " + ping + " refuses before verify and settle", async () => {
     await withVercel("production", async () => {
       const storage = newStorage("postgres");
-      storage.ping = ping;
+      storage.fail = true;
+        if (ping === "timeout") { storage.fail = false; storage.hang = true; }
       const out = await call("http", "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
       assertNotCharged(out, "http");
-      assert.equal(storage.pings, 1);
+      assert.equal(storage.pings || 0, 0);
     });
   });
 }
@@ -956,6 +974,159 @@ await check("local with a configured store does not add a health ping", async ()
     assert.equal(storage.pings || 0, 0);
     assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
   });
+});
+
+
+const { default: mcpLite } = await import("../api/mcp-lite.mjs");
+
+async function callLite(storage, envExtra = {}) {
+  current = { scenario: "correct", options: {}, fast: true, waits: [], storage };
+  settlements = 0;
+  verifications = 0;
+  const saved = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = "production";
+  Object.assign(process.env, storageEnv(storage));
+  const res = response();
+  try {
+    await mcpLite({
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      query: {},
+      body: {
+        jsonrpc: "2.0", id: 1, method: "tools/call",
+        params: { name: "iban_check", arguments: { iban: "GB29NWBK60161331926819" }, _meta: { "x402/payment": payment() } },
+      },
+    }, res, { fetch: mockFetch, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production", ...storageEnv(storage), ...envExtra }, lookup });
+  } finally {
+    if (saved === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = saved;
+    for (const key of Object.keys(storageEnv(storage))) delete process.env[key];
+  }
+  return res;
+}
+
+for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
+  for (const kind of ["postgres", "kv"]) {
+    for (const mode of ["fail", "500", "hang"]) {
+      await check(gate + ": " + kind + " reserve " + mode + " refuses before settle", async () => {
+        await withVercel("production", async () => {
+          const storage = newStorage(kind);
+          if (mode === "hang") storage.hang = true;
+          else if (mode === "500") { storage.http500 = true; storage.body = {}; storage.fail = kind === "postgres"; }
+          else storage.fail = true;
+          if (mode === "500" && kind === "postgres") storage.fail = true;
+          const started = realNow();
+          const out = await call(gate, "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
+          assertNotCharged(out, gate);
+          assert.equal(settlements, 0, kind + " " + mode);
+          assert.equal(verifications, 0, kind + " " + mode);
+          if (mode === "hang") assert.ok(realNow() - started < 3000, "hang elapsed " + (realNow() - started));
+        });
+      });
+    }
+
+    await check(gate + ": " + kind + " post-settle tx claim failure still delivers", async () => {
+      await withVercel("production", async () => {
+        const storage = newStorage(kind);
+        storage.failAfter = 1;
+        const out = await call(gate, "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
+        assert.equal(settlements, 1, JSON.stringify(out.res && out.res.body || out.mcp));
+        if (gate === "mcp" || gate === "mcp-store") assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
+        else {
+          assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+          assert.ok(JSON.stringify(out.res.body).includes("paid-content") || gate === "store" || gate === "research");
+        }
+      });
+    });
+  }
+}
+
+for (const kind of ["postgres", "kv"]) {
+  await check("mcp-lite: " + kind + " reserve failure refuses before settle", async () => {
+    const storage = newStorage(kind);
+    storage.fail = true;
+    const res = await callLite(storage);
+    const content = res.body && res.body.result && res.body.result.structuredContent;
+    assert.equal(settlements, 0, JSON.stringify(res.body));
+    assert.equal(content && content.charged, false, JSON.stringify(res.body));
+    assert.equal(content && content.detail, "replay_store_unavailable", JSON.stringify(res.body));
+  });
+  await check("mcp-lite: " + kind + " healthy reserve delivers", async () => {
+    const storage = newStorage(kind);
+    const res = await callLite(storage);
+    assert.equal(settlements, 1, JSON.stringify(res.body));
+    assert.equal(res.body?.result?.isError, undefined, JSON.stringify(res.body));
+  });
+}
+
+for (const gate of ["http", "mcp", "store", "mcp-store"]) {
+  for (const network of ["eip155:56", "eip155:42220"]) {
+    await check(gate + ": " + network + " reserve failure refuses before settle", async () => {
+      await withVercel("production", async () => {
+        const storage = newStorage("postgres");
+        storage.fail = true;
+        const out = await call(gate, "correct", { storage, network, permit2: network === "eip155:56", env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
+        assertNotCharged(out, gate);
+        assert.equal(settlements, 0);
+      });
+    });
+  }
+}
+
+await check("Vercel with unset VERCEL_ENV and no store fails closed", async () => {
+  const savedEnv = process.env.VERCEL_ENV;
+  const savedVercel = process.env.VERCEL;
+  delete process.env.VERCEL_ENV;
+  process.env.VERCEL = "1";
+  try {
+    const out = await call("http", "correct", { env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL: "1" } });
+    assertNotCharged(out, "http");
+    assert.equal(settlements, 0);
+  } finally {
+    if (savedEnv === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = savedEnv;
+    if (savedVercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = savedVercel;
+  }
+});
+
+await check("Vercel with custom VERCEL_ENV and no store fails closed", async () => {
+  const savedEnv = process.env.VERCEL_ENV;
+  const savedVercel = process.env.VERCEL;
+  process.env.VERCEL_ENV = "custom-staging";
+  process.env.VERCEL = "1";
+  try {
+    const out = await call("http", "correct", { env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL: "1", VERCEL_ENV: "custom-staging" } });
+    assertNotCharged(out, "http");
+    assert.equal(settlements, 0);
+  } finally {
+    if (savedEnv === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = savedEnv;
+    if (savedVercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = savedVercel;
+  }
+});
+
+await check("explicit development may fail open without a store", async () => {
+  await withVercel("development", async () => {
+    const out = await call("http", "correct", { env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "development" } });
+    assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+  });
+});
+
+await check("reserve timeout aborts the store fetch", async () => {
+  const { reserveReplaySlot } = await import("../api/_lib/settlement-transfer-proof.mjs");
+  let aborted = false;
+  const fetchImpl = (url, opts = {}) => new Promise((resolve, reject) => {
+    const timer = realSetTimeout(() => resolve(json([{ event_id: "late" }])), 4000);
+    if (opts.signal) opts.signal.addEventListener("abort", () => { aborted = true; clearTimeout(timer); reject(Object.assign(new Error("aborted"), { name: "AbortError" })); });
+  });
+  const started = realNow();
+  const result = await reserveReplaySlot({
+    payload: payment(),
+    requirements: { network: "eip155:8453" },
+    env: { VERCEL_ENV: "production", SOS_SUPABASE_URL: "https://db.test", SOS_SUPABASE_KEY: "k", SOS_DB_KEY: "d" },
+    fetch: fetchImpl,
+  });
+  assert.equal(result.state, "unavailable");
+  assert.ok(realNow() - started < 3000);
+  assert.equal(aborted, true);
 });
 
 console.log("settlement transfer proof: " + passed + " passed, " + failed + " failed");

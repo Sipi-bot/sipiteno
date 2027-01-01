@@ -3,7 +3,7 @@
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
 import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
-import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed } from "./_lib/settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
@@ -211,13 +211,18 @@ export default async function handler(req, res) {
     return { ...parsed, facilitatorHttpStatus: r.status };
   }
 
-  // Research List settles on Base only. Refuse before verify/settle when a deployment needs a replay store and it is missing or unreachable.
-  if (await replayStoreUnavailable(process.env, fetch)) {
+  // Research List settles on Base only. Reserve the signed payment before verify/settle.
+  const reservation = await reserveReplaySlot({ payload, requirements, env: process.env, fetch });
+  if (reservation.state === "unavailable") {
     return sendReplayStoreUnavailable(res);
+  }
+  if (reservation.state === "already_used") {
+    return sendReplayAlreadyUsed(res);
   }
 
   const verified = await facilitator("verify");
   if (!verified.isValid) {
+    await releaseReplaySlot(reservation, process.env, fetch);
     return res.status(402).json({ error: verified.invalidReason || verified.transportError || "payment_verification_failed" });
   }
   // Settlement may already have happened if this request fails: never invite a new payment.
@@ -228,6 +233,7 @@ export default async function handler(req, res) {
     settled = { transportError: "facilitator_unavailable" };
   }
   if (settled.success !== true) {
+    await releaseReplaySlot(reservation, process.env, fetch);
     if (settleOutcomeUncertain(settled)) {
       res.setHeader("Retry-After", "60");
       return res.status(503).json({
@@ -244,7 +250,7 @@ export default async function handler(req, res) {
     return res.status(402).json({ error: settled.errorReason || settled.transportError || "payment_settlement_failed" });
   }
 
-  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements, fetch, env: process.env, startedAt: requestStartedAt });
+  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements, fetch, env: process.env, startedAt: requestStartedAt, reservation });
   if (!proof.ok) {
     await recordSettlementProofFailure(() => logCall({
       route: "/api/research-list",
@@ -280,5 +286,6 @@ export default async function handler(req, res) {
     endpoint: "/api/research-list", network: BASE_CHAIN, billed: "paid",
     amountUsd: String(PRICE_USD), txHash: tx,
   });
+  await markReplayDelivered(reservation, process.env, fetch);
   return res.status(200).json(paidBody);
 }
