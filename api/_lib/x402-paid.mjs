@@ -1273,6 +1273,13 @@ export async function servePaid(tool, req, res, deps = {}) {
     // upstream work; the buyer must request a fresh challenge.
     if (stripeChId) {
       const stripeRes = await reserveMppChallenge(stripeChId, env, deps);
+      // QA r2 (P2.4): fail closed when the replay store is down - 503 charged:false
+      // BEFORE tool.run() or settlement; never a memory-fallback reservation.
+      if (stripeRes.down) {
+        await record(503, { billed: "billing-store-unavailable", payer: null });
+        res.setHeader("Retry-After", "60");
+        return res.status(503).json({ ok: false, error: "billing_store_unavailable", charged: false, rail: "stripe-mpp", note: "no payment was taken; the store that prevents duplicate deliveries is unavailable, so the tool was not run; retry later" });
+      }
       if (stripeRes.already) {
         mppRecordFailure(req, stripeRateKey);
         if (mppFailureLimited(req, stripeRateKey)) {
@@ -1349,6 +1356,13 @@ export async function servePaid(tool, req, res, deps = {}) {
     // counts as a failure and is refused with no upstream work.
     if (tempoChId) {
       const tempoRes = await reserveMppChallenge(tempoChId, env, deps);
+      // QA r2 (P2.4): fail closed when the replay store is down - 503 charged:false
+      // BEFORE tool.run() or settlement; never a memory-fallback reservation.
+      if (tempoRes.down) {
+        await record(503, { billed: "billing-store-unavailable", payer: null });
+        res.setHeader("Retry-After", "60");
+        return res.status(503).json({ ok: false, error: "billing_store_unavailable", charged: false, rail: "tempo", note: "no payment was taken; the store that prevents duplicate deliveries is unavailable, so the tool was not run; retry later" });
+      }
       if (tempoRes.already) {
         mppRecordFailure(req, tempoRateKey);
         if (mppFailureLimited(req, tempoRateKey)) {

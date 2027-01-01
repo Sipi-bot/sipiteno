@@ -255,7 +255,9 @@ async function kvCall(creds, fetchImpl, command) {
   return json ? json.result : null;
 }
 
-function createKvStore(env, fetchImpl = fetch) {
+// Exported for the XRPL refusal log (P2.5): when the primary Postgres store is
+// down, the refusal trail falls back to KV/Upstash if configured.
+export function createKvStore(env, fetchImpl = fetch) {
   const creds = kvCreds(env);
   const k = (suffix) => "sipi:bill:" + suffix;
   const parse = (raw) => {

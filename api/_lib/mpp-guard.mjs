@@ -141,7 +141,11 @@ function storeCall(env, deps, run) {
   const now = Date.now();
   if (now < breaker.openUntil) return Promise.resolve({ down: true });
   const store = billingStoreFor(env, deps);
-  if (!store) return Promise.resolve({ down: true });
+  // QA r2 (P2.4): a MISSING store is reported separately from a store error or
+  // timeout. Callers keep the bounded memory fallback for a missing store in
+  // local/test only; in production/preview (and for any store error/timeout)
+  // they must fail closed.
+  if (!store) return Promise.resolve({ down: true, missing: true });
   let timer;
   const timeout = new Promise((resolve) => {
     timer = setTimeout(() => { noteStoreFailure(); resolve({ down: true, timedOut: true }); }, STORE_TIMEOUT_MS);
@@ -158,10 +162,21 @@ function storeCall(env, deps, run) {
   ]).finally(() => clearTimeout(timer));
 }
 
+// True when the deployment must fail closed with no replay store at all
+// (production/preview Vercel). Local/test environments keep the bounded
+// in-isolate memory fallback when no store is configured.
+function storeFailClosedRequired(env = process.env) {
+  const vercel = env && env.VERCEL_ENV;
+  return vercel === "production" || vercel === "preview";
+}
+
 // Reserve (or burn) a challenge id. Returns { already: true } when it was
-// reserved before, { reserved: true } on first claim. Always mirrored to local
-// memory first, so a down store degrades to per-isolate single-use instead of
-// hanging or throwing.
+// reserved before, { reserved: true } on first claim, or { down: true } when
+// the replay store failed/timed out (always) or is missing in production/
+// preview. Callers must fail closed on { down } - a store error or timeout
+// NEVER yields a successful reservation via the memory fallback. The memory
+// fallback applies only when no store is configured in a local/test
+// environment, where per-isolate single-use is an acceptable bound.
 export async function reserveMppChallenge(challengeId, env = process.env, deps = {}) {
   const id = String(challengeId || "").trim();
   if (!id) return { reserved: true }; // nothing to reserve (e.g. forged credential)
@@ -172,6 +187,10 @@ export async function reserveMppChallenge(challengeId, env = process.env, deps =
   memReserved.set(key, now);
   const out = await storeCall(env, deps, (store) => store.rememberEvent(key));
   if (!out.down && out.res === false) return { already: true };
+  if (out.down && (!out.missing || storeFailClosedRequired(env))) {
+    memReserved.delete(key); // no successful reservation from a down store
+    return { down: true };
+  }
   return { reserved: true };
 }
 
@@ -234,6 +253,17 @@ export async function claimXrplTx(txHash, env = process.env, deps = {}) {
   const out = await storeCall(env, deps, (store) => store.rememberEvent("xrpl-tx:" + hash));
   if (out.down) return { unavailable: true, hash };
   return { claimed: Boolean(out.res), hash };
+}
+
+// Single-use claim of an XRPL nonce (P1-1): claimed together with the tx hash
+// BEFORE tool.run(). Same semantics as claimXrplTx: never falls back to memory;
+// { unavailable: true } on a missing store, breaker or error/timeout.
+export async function claimXrplNonce(jti, env = process.env, deps = {}) {
+  const id = String(jti || "").trim();
+  if (!/^[0-9a-f]{24}$/.test(id)) return { unavailable: true, id };
+  const out = await storeCall(env, deps, (store) => store.rememberEvent("xrpl-nonce:" + id));
+  if (out.down) return { unavailable: true, id };
+  return { claimed: Boolean(out.res), id };
 }
 
 // Test-only reset of the in-memory state and the breaker (billing stores are
