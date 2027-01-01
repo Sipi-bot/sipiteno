@@ -223,7 +223,7 @@
 - [Woocommerce Ucp Checklist](https://sipiteno.com/woocommerce-ucp-checklist)
 - [X402 Agent Spending Limits](https://sipiteno.com/x402-agent-spending-limits)
 - [X402 Agent Trust Checklist](https://sipiteno.com/x402-agent-trust-checklist)
-- [X402 Api Check](https://sipiteno.com/x402-api-check)
+- [X402 Api Check](https://sipiteno.com/x402-api-check) - free 402-terms check for any URL; optional HEAD and %2F unpaid-access probes run only when the caller proves domain control by publishing a chosen token at https://<host>/.well-known/x402-api-check-ownership.txt and passing it as ownership_token
 - [X402 Api Pricing](https://sipiteno.com/x402-api-pricing)
 - [X402 Catalog](https://sipiteno.com/x402-catalog)
 - [X402 Category Saturation](https://sipiteno.com/x402-category-saturation)
