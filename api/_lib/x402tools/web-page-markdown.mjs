@@ -2,6 +2,7 @@
 // Analog of MrScraper ($0.001) & Hugen Content Intelligence ($0.01-$0.02) at $0.001 USDC. SSRF-guarded, fail-closed ($0 charged on errors).
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 import { UA, UPSTREAM_TIMEOUT_MS } from "./common.mjs";
+import { botWall, genericBlockPage } from "./page-read.mjs";
 
 const MAX_BYTES = 1_500_000;
 
@@ -202,7 +203,18 @@ export const webPageMarkdownTool = {
       }
     }
 
+    const isHtml = !contentType.includes("text/plain") && !contentType.includes("application/json");
+    if (isHtml) {
+      const wall = botWall(res.status, rawText, res.headers);
+      if (wall.length) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block/challenge page instead of content, so no payment was taken", details: wall };
+    }
     const markdownFull = contentType.includes("text/plain") ? rawText.trim() : htmlToMarkdown(rawText, current);
+    const bodyMatch = isHtml ? rawText.match(/<body[^>]*>([\s\S]*)<\/body>/i) : null;
+    const bodyContent = isHtml
+      ? htmlToMarkdown(bodyMatch ? bodyMatch[1] : rawText.replace(/<head[^>]*>[\s\S]*?<\/head>/i, ""), current)
+      : markdownFull;
+    if (!bodyContent.trim()) return { ok: false, status: 424, error: "empty_content", note: "the page contained no readable content, so no payment was taken" };
+    if (genericBlockPage(bodyContent)) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block page instead of content, so no payment was taken", details: ["waf_block_page"] };
     const truncated = markdownFull.length > maxChars;
     const markdown = truncated ? markdownFull.slice(0, maxChars) : markdownFull;
     const words = markdownFull ? markdownFull.split(/\s+/).filter(Boolean).length : 0;

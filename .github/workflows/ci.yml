@@ -52,6 +52,8 @@ jobs:
         run: node tests-x402/test-settle-timeout-charged-unknown.mjs
       - name: Partner marketplace auth tests
         run: node tests-x402/test-partner-auth.mjs
+      - name: Search and page-read no-charge regression tests
+        run: node tests-x402/test-search-pageread-nocharge.mjs
       - name: Upstream fail-closed regression tests
         run: |
           node tests-x402/test-upstream-fail-closed.mjs
