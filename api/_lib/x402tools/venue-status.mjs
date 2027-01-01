@@ -17,8 +17,9 @@ export const VENUE_SOURCES = {
   },
   "coinbase-cdp": {
     label: "Coinbase Developer Platform",
-    official: "https://cdpstatus.coinbase.com",
-    feeds: [{ url: "https://cdpstatus.coinbase.com/api/v2/summary.json", kind: "statuspage", cdp: true }],
+    official: "https://status.coinbase.com",
+    // cdpstatus.coinbase.com redirects here. Use the final host and do not follow redirects.
+    feeds: [{ url: "https://status.coinbase.com/api/v2/summary.json", kind: "statuspage", cdp: true }],
   },
   kraken: {
     label: "Kraken",
@@ -47,6 +48,20 @@ const FRESH_MS = 60e3;
 const HARD_MS = 120e3;
 const FETCH_TIMEOUT_MS = 3000;
 const MAX_VENUES = 10;
+const ALLOWED_FEED_HOSTS = new Set([
+  "status.coinbase.com",
+  "status.kraken.com",
+  "api.kraken.com",
+  "status.base.org",
+  "www.stripestatus.com",
+]);
+const KNOWN_COMPONENT_STATUSES = new Set([
+  "operational",
+  "degraded_performance",
+  "partial_outage",
+  "major_outage",
+  "under_maintenance",
+]);
 
 // Cache of successful source fetches: url -> { at, data, source_updated_at }.
 // "at" is our fetch time (injected now), never page.updated_at.
@@ -60,6 +75,14 @@ function asNow(now) {
   return () => Date.now();
 }
 
+function assertAllowedFeedUrl(url) {
+  const u = new URL(url);
+  if (u.protocol !== "https:" || !ALLOWED_FEED_HOSTS.has(u.hostname.toLowerCase())) {
+    throw new Error("feed_host_not_allowed");
+  }
+  return u;
+}
+
 async function fetchSource(f, url, nowMs) {
   const cached = CACHE.get(url);
   const age = cached ? nowMs() - cached.at : Infinity;
@@ -67,10 +90,17 @@ async function fetchSource(f, url, nowMs) {
     return { ok: true, cached: true, data: cached.data, at: cached.at, source_updated_at: cached.source_updated_at };
   }
   try {
+    assertAllowedFeedUrl(url);
     const res = await f(url, {
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      redirect: "manual",
       headers: { "User-Agent": "Mozilla/5.0 (compatible; sipiteno-venue-status/1.0)", Accept: "application/json" },
     });
+    if (res.status >= 300 && res.status < 400) throw new Error("redirect_not_followed");
+    if (res.url) {
+      const finalHost = new URL(res.url).hostname.toLowerCase();
+      if (!ALLOWED_FEED_HOSTS.has(finalHost)) throw new Error("redirect_host_not_allowed");
+    }
     if (res.status !== 200) throw new Error("http_" + res.status);
     const data = JSON.parse(await res.text());
     if (!data || typeof data !== "object") throw new Error("malformed_json");
@@ -80,10 +110,8 @@ async function fetchSource(f, url, nowMs) {
     CACHE.set(url, { at, data, source_updated_at });
     return { ok: true, cached: false, data, at, source_updated_at };
   } catch (e) {
-    // A cached success may be used only while younger than the hard expiry.
-    if (cached && nowMs() - cached.at < HARD_MS) {
-      return { ok: true, cached: true, degraded: true, data: cached.data, at: cached.at, source_updated_at: cached.source_updated_at };
-    }
+    // A newer fetch failed. Do not serve the older cached success.
+    CACHE.delete(url);
     return { ok: false, error: String((e && e.message) || e).slice(0, 120) };
   }
 }
@@ -111,7 +139,7 @@ function componentSeverity(status) {
   if (status === "degraded_performance") return 1;
   if (status === "partial_outage" || status === "major_outage") return 3;
   if (status === "under_maintenance") return 2;
-  return 1; // unknown component status: fail closed but modestly
+  return -1; // unknown component status => unknown
 }
 
 function windowSeverity(impact, latestBody) {
@@ -147,7 +175,10 @@ function classifyWindow(w, now) {
   if (status === "in_progress") return { kind: "active" };
   if (status === "scheduled") {
     if (end !== null && end < now) return { kind: "stale_scheduled" };
-    if (scheduled !== null && now < scheduled) return { kind: "upcoming", start: scheduled };
+    if (scheduled === null) return { kind: "ignore" };
+    if (now < scheduled) return { kind: "upcoming", start: scheduled };
+    // scheduled counts only while now is inside [scheduled_for, scheduled_until]
+    if (end !== null && now > end) return { kind: "stale_scheduled" };
     return { kind: "active" };
   }
   // incidents without explicit windows: treat non-resolved incidents as active
@@ -181,6 +212,32 @@ function krakenOnlyAssetSpecific(components, sp) {
     return incidents.length > 0 && incidents.every((w) => assetSpecificWindow(w, (w.components || []).map((c) => (c && typeof c === "object" ? c.name : c))));
   }
   return bad.every((c) => isKrakenAssetSpecificName(c.name));
+}
+
+function isInformationalNotice(w) {
+  const title = String((w && w.name) || "");
+  const impact = String((w && w.impact) || "").toLowerCase();
+  if (impact === "none" || impact === "informational") return true;
+  if (/\b(now available|announcement|informational notice)\b/i.test(title)) return true;
+  return false;
+}
+
+function componentRelevantToAction(name, action) {
+  const n = String(name || "").toLowerCase();
+  if (!n) return false;
+  const funding = /(funding|deposit|withdraw|payment method|acquirer)/.test(n);
+  const trading = /(trad|exchange|order|market|spot|api|websocket|matching)/.test(n);
+  if (action === "deposit" || action === "withdraw") return funding || trading || /payment/.test(n);
+  if (action === "payment") return /payment|acquirer|api|checkout|global payments|transfer|sepa|method/.test(n) || trading;
+  // trade / cancel: funding-only components are not trading-relevant
+  if (funding && !trading) return false;
+  return true;
+}
+
+function windowAffectsAction(w, compNames, action) {
+  if (isInformationalNotice(w)) return false;
+  if (!compNames.length) return true; // no component list: venue-wide, unless informational
+  return compNames.some((n) => componentRelevantToAction(n, action));
 }
 
 function assetSpecificWindow(w, compNames) {
@@ -232,7 +289,11 @@ function evalVenue(venue, results, v, now) {
   if (sp) {
     const feed = statuspageFeeds[0].feed;
     const sourceUrl = feed.url;
-    const components = Array.isArray(sp.components) ? sp.components : [];
+    if (!Array.isArray(sp.components) || sp.components.length === 0) {
+      reasons.push({ code: "missing_components", message: "official status feed has an empty or missing components list; venue status is unknown and this call is not charged", source_url: sourceUrl });
+      return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: [], next_maintenance: null, schedule_coverage: "structured", sources };
+    }
+    const components = sp.components;
     const compName = new Map(components.map((c) => [c.id, c.name || c.id]));
 
     // Page-level indicator
@@ -257,6 +318,10 @@ function evalVenue(venue, results, v, now) {
       // shared Coinbase maintenances from the CDP summary still apply below
     }
     for (const c of judged) {
+      if (!c || !KNOWN_COMPONENT_STATUSES.has(String(c.status || ""))) {
+        reasons.push({ code: "unknown_component_status", message: "component '" + ((c && c.name) || "unknown") + "' has an unrecognized status; venue status is unknown and this call is not charged", source_url: sourceUrl });
+        return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
+      }
       const sev = componentSeverity(c.status);
       if (sev > 0) {
         if (venue === "kraken" && isKrakenAssetSpecificName(c.name) && sev < 3) {
@@ -293,6 +358,11 @@ function evalVenue(venue, results, v, now) {
       });
       const body = latestUpdateBody(w);
       const sev = windowSeverity(w.impact, body);
+      const assetHit = v.asset && (compNames.some((n) => String(n).toLowerCase().includes(String(v.asset).toLowerCase())) || String(w.name || "").toLowerCase().includes(String(v.asset).toLowerCase()));
+      if (!assetHit && !windowAffectsAction(w, compNames, v.action)) {
+        reasons.push({ code: "informational_or_unrelated_window", message: "window '" + w.name + "' is an announcement or does not affect components relevant to " + v.action + "; not counted", source_url: sourceUrl });
+        continue;
+      }
 
       // Kraken: asset-specific incidents must not block all Kraken trading.
       if (venue === "kraken" && assetSpecificWindow(w, compNames)) {
@@ -357,7 +427,12 @@ function evalVenue(venue, results, v, now) {
   let decision;
   if (worst >= 2) decision = "block";
   else if (worst === 1) decision = v.degraded_policy === "warn" ? "allow_with_warning" : "block";
-  else if (warnings.length) decision = "allow_with_warning";
+  else if (warnings.length) {
+    const onlyAssetNotes = warnings.every((w) => w.code === "asset_specific_incident");
+    // Asset-specific funding notes do not change a Kraken trade decision when no asset was requested.
+    if (venue === "kraken" && v.action === "trade" && !v.asset && onlyAssetNotes) decision = "allow";
+    else decision = "allow_with_warning";
+  }
   else decision = "allow";
   for (const w of warnings) reasons.push(w);
   const canAct = decision !== "block" || cancelOnlyCancel;
@@ -493,8 +568,9 @@ export const venueStatusTool = {
     let decision, can_act;
     if (v.mode === "any") {
       if (usable.length) {
-        // at least one usable venue settles even when another is unknown or blocked
-        decision = !blocks.length && usable.every((x) => x.decision === "allow") ? "allow" : "allow_with_warning";
+        // Idea doc: mode=any may return a charged 200 if at least one venue is known and usable.
+        // If any requested venue is unknown, do not return a plain allow; warn instead.
+        decision = !unknowns.length && !blocks.length && usable.every((x) => x.decision === "allow") ? "allow" : "allow_with_warning";
         can_act = true;
       } else if (unknowns.length) {
         decision = "unknown";

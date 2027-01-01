@@ -1,5 +1,6 @@
 // tests-x402/test-venue-status.mjs — offline checks for venue-status (no network).
 // All upstream feeds are mocked; time is injected via run(v, { fetch, now }).
+import { readFileSync } from "node:fs";
 import { venueStatusTool, serveVenueStatusPreview, resetVenueStatusCache, VENUE_SOURCES } from "../api/_lib/x402tools/venue-status.mjs";
 import { servePaid } from "../api/_lib/x402-paid.mjs";
 import handler from "../api/x402/[tool].mjs";
@@ -170,7 +171,7 @@ resetVenueStatusCache();
   ok("first fresh allow", first.result.decision === "allow");
   healthy = false;
   const cached = await runTool({ venues: "coinbase" }, { fetch: f, now: T0 + 70e3, reset: false });
-  ok("failed refetch under 120s uses cached success", cached.result.decision === "allow");
+  ok("failed refetch does not serve older cached success", cached.ok === false && cached.status === 502 && cached.body && cached.body.venues[0].decision === "unknown");
   const stale = await runTool({ venues: "coinbase" }, { fetch: f, now: T0 + 130e3, reset: false });
   ok("stale cache past hard expiry => unknown", stale.ok === false && stale.status === 502 && stale.error === "venue_status_unknown");
   ok("stale body venue unknown", stale.body.venues[0].decision === "unknown" && stale.body.venues[0].can_act === false);
@@ -378,6 +379,105 @@ resetVenueStatusCache();
 
   const missingIndicator = await runTool({ venues: "base" }, { fetch: mkFetch({ "status.base.org": { page: { url: "https://status.base.org" }, components: [], incidents: [], scheduled_maintenances: [] } }) });
   ok("missing status indicator => unknown", missingIndicator.ok === false && missingIndicator.status === 502 && missingIndicator.body.venues[0].decision === "unknown");
+}
+
+
+// --- QA re-check cases -------------------------------------------------------
+resetVenueStatusCache();
+{
+  const krakenSummary = JSON.parse(readFileSync(new URL("./fixtures/kraken-summary.json", import.meta.url), "utf8"));
+  const krakenSystem = JSON.parse(readFileSync(new URL("./fixtures/kraken-system-status.json", import.meta.url), "utf8"));
+  ok("kraken fixture has websocket announcement", (krakenSummary.scheduled_maintenances || []).some((m) => /Unified WebSocket API now available for Derivatives/.test(m.name) && m.status === "scheduled"));
+  ok("kraken system fixture online", krakenSystem.result && krakenSystem.result.status === "online");
+  const liveNow = Date.parse("2027-01-01T13:13:42Z");
+  const kr = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: krakenSummary, [KRAKEN_SYS]: krakenSystem }), now: liveNow });
+  ok("real kraken summary + online SystemStatus => trade allow", kr.ok === true && kr.result.decision === "allow" && kr.result.venues[0].decision === "allow" && kr.result.can_act === true);
+  ok("real kraken trade is not a warning-only substitute", kr.result.decision === "allow");
+}
+
+resetVenueStatusCache();
+{
+  const empty = summary({ components: [] });
+  const out = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ [COINBASE_URL]: empty }) });
+  ok("empty components => unknown 502", out.ok === false && out.status === 502 && out.body.venues[0].decision === "unknown");
+  const missing = summary();
+  delete missing.components;
+  const out2 = await runTool({ venues: "base" }, { fetch: mkFetch({ "status.base.org": missing }) });
+  ok("missing components => unknown 502", out2.ok === false && out2.status === 502 && out2.body.venues[0].decision === "unknown");
+
+  const weird = summary({ components: [{ id: "c1", name: "Exchange", status: "mystery_state" }] });
+  const blockPolicy = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ [COINBASE_URL]: weird }) });
+  ok("unknown component status default policy => unknown", blockPolicy.ok === false && blockPolicy.status === 502 && blockPolicy.body.venues[0].decision === "unknown");
+  const warnPolicy = await runTool({ venues: "coinbase", degraded_policy: "warn" }, { fetch: mkFetch({ [COINBASE_URL]: weird }) });
+  ok("unknown component status warn policy => unknown", warnPolicy.ok === false && warnPolicy.status === 502 && warnPolicy.body.venues[0].decision === "unknown" && warnPolicy.body.can_act === false);
+}
+
+resetVenueStatusCache();
+{
+  const f = mkFetch({ [COINBASE_URL]: summary() }, [KRAKEN_SP, KRAKEN_SYS]);
+  const anyOut = await runTool({ venues: "coinbase,kraken", mode: "any" }, { fetch: f });
+  ok("mode any with one unknown is not plain allow", anyOut.ok === true && anyOut.result.decision === "allow_with_warning" && anyOut.result.can_act === true);
+  ok("mode any keeps unknown venue unknown", anyOut.result.venues.some((v) => v.venue === "kraken" && v.decision === "unknown"));
+}
+
+resetVenueStatusCache();
+{
+  ok("cdp source uses final status.coinbase.com host", VENUE_SOURCES["coinbase-cdp"].feeds[0].url === "https://status.coinbase.com/api/v2/summary.json");
+  let sawManual = false;
+  const f = async (url, init = {}) => {
+    if (init.redirect === "manual") sawManual = true;
+    if (String(url).includes("status.coinbase.com")) return new Response(JSON.stringify(summary()), { status: 200 });
+    return new Response("no", { status: 404 });
+  };
+  const out = await runTool({ venues: "coinbase-cdp" }, { fetch: f });
+  ok("cdp fetch uses redirect manual", sawManual === true);
+  ok("cdp final host healthy => allow", out.ok === true && out.result.decision === "allow");
+
+  const redirected = async () => new Response("", { status: 301, headers: { location: "https://evil.example/status.json" } });
+  const bad = await runTool({ venues: "coinbase" }, { fetch: redirected });
+  ok("redirect response => unknown", bad.ok === false && bad.status === 502 && bad.body.venues[0].decision === "unknown");
+}
+
+resetVenueStatusCache();
+{
+  const calls = [];
+  const payFetch = async (url) => {
+    const u = String(url);
+    calls.push(u);
+    if (u.endsWith("/verify")) return new Response(JSON.stringify({ isValid: true, payer: "0xpayer" }));
+    if (u.endsWith("/settle")) return new Response(JSON.stringify({ success: true, transaction: "0xtx", payer: "0xpayer" }));
+    if (u.includes("status.coinbase.com")) return new Response(JSON.stringify(summary({ components: [] })), { status: 200 });
+    return new Response("{}", { status: 200 });
+  };
+  const res = mkRes();
+  await servePaid(venueStatusTool, {
+    method: "GET",
+    headers: { "payment-signature": paymentHeader() },
+    query: { venues: "coinbase" },
+    url: "/api/x402/venue-status",
+  }, res, { fetch: payFetch, env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT } });
+  ok("paid empty components => 502 charged false", res.code === 502 && res.body && res.body.charged === false);
+  ok("paid empty components does not settle", calls.filter((u) => u.endsWith("/settle")).length === 0);
+
+  resetVenueStatusCache();
+  const calls2 = [];
+  const payFetch2 = async (url) => {
+    const u = String(url);
+    calls2.push(u);
+    if (u.endsWith("/verify")) return new Response(JSON.stringify({ isValid: true, payer: "0xpayer" }));
+    if (u.endsWith("/settle")) return new Response(JSON.stringify({ success: true, transaction: "0xtx", payer: "0xpayer" }));
+    if (u.includes("status.coinbase.com")) return new Response(JSON.stringify(summary({ components: [{ id: "c1", name: "Exchange", status: "mystery_state" }] })), { status: 200 });
+    return new Response("{}", { status: 200 });
+  };
+  const res2 = mkRes();
+  await servePaid(venueStatusTool, {
+    method: "GET",
+    headers: { "payment-signature": paymentHeader() },
+    query: { venues: "coinbase", degraded_policy: "warn" },
+    url: "/api/x402/venue-status",
+  }, res2, { fetch: payFetch2, env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT } });
+  ok("paid unknown component warn => 502 charged false", res2.code === 502 && res2.body && res2.body.charged === false);
+  ok("paid unknown component does not settle", calls2.filter((u) => u.endsWith("/settle")).length === 0);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
