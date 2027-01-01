@@ -349,14 +349,11 @@ export default async function handler(req, res, deps = {}) {
   }
   if (!payload || typeof payload !== "object") return paymentRequired("invalid_payment_signature");
 
-  // Bazaar indexing needs paymentPayload.resource and paymentPayload.extensions.bazaar on settle.
-  // Clients are meant to echo them; fill them in from our own 402 if a client left them out.
+  // Bazaar indexing needs paymentPayload.resource and paymentPayload.extensions.bazaar
+  // on verify/settle, but ONLY the server's own resource and bazaar metadata may
+  // reach the facilitator. facilitatorPayload() below builds that allowlist;
+  // buyer-supplied resource/extensions/discovery metadata is never forwarded.
   // (The signed authorization is untouched; these fields are not part of the signature.)
-  if ((payload.x402Version || 2) >= 2) {
-    if (!payload.resource) payload.resource = resource;
-    if (!payload.extensions || typeof payload.extensions !== "object") payload.extensions = {};
-    if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
-  }
 
   // Rail selection (19 Dec): the buyer echoes the accepted requirements back
   // (payload.accepted.network per x402 v2). Verify/settle against THAT network's
@@ -365,10 +362,25 @@ export default async function handler(req, res, deps = {}) {
   const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
   const payRequirements = accepts.find((a) => a && a.network === payerNetwork) || requirements;
 
-  function facilitatorPayload(buyerPayload, serverBazaar) {
-    const { extensions: ignored, ...rest } = buyerPayload;
-    if ((buyerPayload.x402Version || 2) >= 2) rest.extensions = { bazaar: serverBazaar };
-    return rest;
+  // Allowlist: only the payment protocol fields needed to pay, plus the
+  // server's own resource and bazaar discovery metadata (v2 only; v1 sends no
+  // extensions). Buyer-supplied resource, description, mimeType, metadata,
+  // bazaar, extensions and arbitrary top-level fields never reach a
+  // facilitator; the signed inner payload is forwarded unchanged, and a
+  // buyer-echoed `accepted` is replaced with the server's selected payment
+  // requirements for the chosen rail.
+  function facilitatorPayload(buyerPayload) {
+    const v = Number(buyerPayload.x402Version || 2) === 1 ? 1 : 2;
+    const out = { x402Version: v };
+    if (typeof buyerPayload.scheme === "string" && buyerPayload.scheme) out.scheme = payRequirements.scheme;
+    if (typeof buyerPayload.network === "string" && buyerPayload.network) out.network = ["base", "bsc", "celo"].includes(buyerPayload.network) && v === 1 ? buyerPayload.network : payRequirements.network;
+    if (buyerPayload.payload && typeof buyerPayload.payload === "object") out.payload = buyerPayload.payload;
+    if (v >= 2) {
+      if (buyerPayload.accepted && typeof buyerPayload.accepted === "object") out.accepted = payRequirements;
+      out.resource = resource;
+      out.extensions = { bazaar };
+    }
+    return out;
   }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs = payRequirements) {
@@ -388,8 +400,8 @@ export default async function handler(req, res, deps = {}) {
         method: "POST",
         headers,
         body: JSON.stringify({
-          x402Version: payload.x402Version || 2,
-          paymentPayload: facilitatorPayload(payload, bazaar),
+          x402Version: Number(payload.x402Version || 2) === 1 ? 1 : 2,
+          paymentPayload: facilitatorPayload(payload),
           paymentRequirements: railReqs,
         }),
         signal: AbortSignal.timeout(25000),

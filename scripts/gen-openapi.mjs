@@ -529,7 +529,7 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
       op.responses["424"] = errorResponse("Upstream unavailable or timed out");
       const upstreamDocs = {
   "source-search": {
-    "503": "Payment facilitator unavailable. CDP credentials are missing (charged: false; no payment was taken), or settlement failed (retry after 60 seconds and do not re-sign). No result is returned."
+    "503": "Every upstream search source failed or timed out, or CDP credentials are missing (charged: false; no payment was taken), or payment settlement failed (retry after 60 seconds and do not re-sign). No result is returned."
   },
   "x402-translate": {
     "502": "Translation provider failed, timed out, reached its quota, or returned an incomplete translation. No payment was taken (charged: false).",
@@ -547,6 +547,7 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
       const docSlug = apiPath.replace(/^\/api\/x402\//, "");
       if (apiPath === "/api/x402/" + docSlug && Object.hasOwn(upstreamDocs, docSlug)) {
         for (const [code, description] of Object.entries(upstreamDocs[docSlug])) op.responses[code] = errorResponse(description);
+        if (docSlug === "source-search") delete op.responses["502"]; // upstream search-provider failure is documented as 503
         if (docSlug === "x402-test-buy-readiness") op.responses["200"].description = "Paid readiness result. If at least one probe of the target endpoint returns a readable response, the result is scored and charged even when other probes fail.";
       }
     }

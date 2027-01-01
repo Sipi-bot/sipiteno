@@ -126,35 +126,39 @@ export default async function handler(req, res) {
 
   const paymentHeader = req.headers["x-payment"] || req.headers["payment-signature"] || "";
 
-  if (!paymentHeader) {
-    const challenge = {
-      x402Version: 2,
-      error: "Payment required",
-      resource: {
-        url: RESOURCE_URL,
-        description: "Research list for agencies and call centres: 100 US local-service businesses for one trade and one US city, $50 USDC on Base. This route returns a 10-row sample in the delivery CSV shape plus instructions. The full 100-row list is prepared and emailed manually to the contact you give (email sales@sipiteno.com with the payment transaction hash, trade, city and contact). No delivery time is guaranteed.",
-        mimeType: "application/json",
-        serviceName: "Sipiteno Research List (manual delivery)",
-        tags: ["lead-list", "local-business", "research", "sample", "x402"],
-      },
-      accepts: [requirements],
-      extensions: {
-        bazaar: {
-          info: {
-            input: { type: "http", method: "GET" },
-            output: { type: "object", format: "application/json" },
+  // One server-side challenge / Bazaar object, built once and used by BOTH the
+  // unpaid 402 response and the paid path (the facilitator payload carries the
+  // server's own resource and extensions, never buyer-supplied discovery data).
+  const challenge = {
+    x402Version: 2,
+    error: "Payment required",
+    resource: {
+      url: RESOURCE_URL,
+      description: "Research list for agencies and call centres: 100 US local-service businesses for one trade and one US city, $50 USDC on Base. This route returns a 10-row sample in the delivery CSV shape plus instructions. The full 100-row list is prepared and emailed manually to the contact you give (email sales@sipiteno.com with the payment transaction hash, trade, city and contact). No delivery time is guaranteed.",
+      mimeType: "application/json",
+      serviceName: "Sipiteno Research List (manual delivery)",
+      tags: ["lead-list", "local-business", "research", "sample", "x402"],
+    },
+    accepts: [requirements],
+    extensions: {
+      bazaar: {
+        info: {
+          input: { type: "http", method: "GET" },
+          output: { type: "object", format: "application/json" },
+        },
+        schema: {
+          type: "object",
+          properties: {
+            input: { type: "object", properties: {} },
+            output: { type: "object", properties: { sample: { type: "object" }, next_step: { type: "string" } } },
           },
-          schema: {
-            type: "object",
-            properties: {
-              input: { type: "object", properties: {} },
-              output: { type: "object", properties: { sample: { type: "object" }, next_step: { type: "string" } } },
-            },
-            required: ["input", "output"],
-          },
+          required: ["input", "output"],
         },
       },
-    };
+    },
+  };
+
+  if (!paymentHeader) {
     res.setHeader("Payment-Required", Buffer.from(JSON.stringify(challenge)).toString("base64"));
     return res.status(402).json(challenge);
   }
@@ -168,14 +172,27 @@ export default async function handler(req, res) {
   }
 
   async function facilitator(endpoint) {
+    // Allowlist: only the payment protocol fields needed to pay, plus the
+    // server's own resource and Bazaar extensions. Buyer-supplied resource,
+    // description, mimeType, metadata, bazaar, extensions and arbitrary
+    // top-level fields never reach the facilitator; the signed inner payload
+    // is forwarded unchanged, and a buyer-echoed `accepted` is replaced with
+    // the server's own payment requirements.
+    const v = payload && typeof payload === "object" ? payload : {};
+    const inner = v.payload && typeof v.payload === "object" ? v.payload : undefined;
+    const forwarded = { x402Version: 2 };
+    if (typeof v.scheme === "string" && v.scheme) forwarded.scheme = requirements.scheme;
+    if (typeof v.network === "string" && v.network) forwarded.network = requirements.network;
+    if (inner) forwarded.payload = inner;
+    if (v.accepted && typeof v.accepted === "object") forwarded.accepted = requirements;
+    forwarded.resource = challenge.resource;
+    forwarded.extensions = { bazaar: challenge.extensions.bazaar };
     const r = await fetch(FACILITATOR + "/" + endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/1.0" },
       body: JSON.stringify({
         x402Version: 2,
-        paymentPayload: payload && typeof payload === "object"
-          ? { ...payload, extensions: { bazaar: challenge.extensions.bazaar } }
-          : payload,
+        paymentPayload: forwarded,
         paymentRequirements: requirements,
       }),
     });

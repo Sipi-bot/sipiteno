@@ -1119,19 +1119,30 @@ export async function servePaid(tool, req, res, deps = {}) {
   const payerAccepted = payload.accepted && typeof payload.accepted === "object" ? payload.accepted : null;
   const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
   const payRequirements = (Array.isArray(challenge.accepts) ? challenge.accepts : [requirements]).find((a) => a && a.network === payerNetwork) || requirements;
-  if ((payload.x402Version || 2) >= 2) {
-    if (!payload.resource) payload.resource = resource;
-    // Never forward buyer-supplied extensions to a facilitator. Discovery metadata
-    // comes only from our own definition; unsupported extensions caused CDP to
-    // reject payments (observed 2026-12-08).
-    payload.extensions = { bazaar };
-  }
+  // Never forward buyer-supplied resource data or extensions to a facilitator:
+  // facilitatorPayload() below rebuilds paymentPayload from an allowlist with
+  // the server's own resource and bazaar discovery metadata only.
 
   // Applies to v1 and v2, verification, settlement and fallback facilitators.
+  // Allowlist: only the payment protocol fields needed to pay (x402Version,
+  // scheme, network, the signed inner payload, and the server's selected
+  // payment requirements when the buyer echoed `accepted`) plus the server's
+  // own resource and bazaar discovery metadata (v2 only; v1 sends no
+  // extensions). Buyer-supplied resource, description, mimeType, metadata,
+  // bazaar, extensions and arbitrary top-level fields never reach a
+  // facilitator, and the signed inner payload is forwarded unchanged.
   function facilitatorPayload() {
-    if ((payload.x402Version || 2) >= 2) return { ...payload, extensions: { bazaar } };
-    const { extensions: ignored, ...rest } = payload;
-    return rest;
+    const v = Number(payload.x402Version || 2) === 1 ? 1 : 2;
+    const out = { x402Version: v };
+    if (typeof payload.scheme === "string" && payload.scheme) out.scheme = payRequirements.scheme;
+    if (typeof payload.network === "string" && payload.network) out.network = ["base", "bsc", "celo"].includes(payload.network) && v === 1 ? payload.network : payRequirements.network;
+    if (payload.payload && typeof payload.payload === "object") out.payload = payload.payload;
+    if (v >= 2) {
+      if (payload.accepted && typeof payload.accepted === "object") out.accepted = payRequirements;
+      out.resource = resource;
+      out.extensions = { bazaar };
+    }
+    return out;
   }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
@@ -1161,7 +1172,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         method: "POST",
         headers,
         body: JSON.stringify({
-          x402Version: payload.x402Version || 2,
+          x402Version: Number(payload.x402Version || 2) === 1 ? 1 : 2,
           paymentPayload: facilitatorPayload(),
           paymentRequirements: railReqs,
         }),

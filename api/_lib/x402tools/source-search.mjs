@@ -150,10 +150,12 @@ export function validateQuery(q) {
 export async function runSearch(v, ctx) {
   const t0 = Date.now();
   let s;
+  // Upstream search-provider failure is OUR dependency being down, not a buyer
+  // error: return 503 (service unavailable) charged:false with no settlement.
   try { s = await searchAll(v, ctx); } catch (e) {
-    return { ok: false, status: 502, error: "sources_unavailable", note: "no source could be queried, so no payment was taken" };
+    return { ok: false, status: 503, error: "sources_unavailable", note: "no source could be queried, so no payment was taken" };
   }
-  if (s.failed.length === v.sources.length) return { ok: false, status: 502, error: "sources_unavailable", note: "every source failed, so no payment was taken", body: { sources_failed: s.failed } };
+  if (s.failed.length === v.sources.length) return { ok: false, status: 503, error: "sources_unavailable", note: "every source failed, so no payment was taken", body: { sources_failed: s.failed } };
   const d = decideCharge(s.merged, v.terms, v);
   const meta = { query: v.q, terms: v.terms, sources_queried: v.sources, results_per_source: s.per_source, sources_failed: s.failed, candidates: s.merged.length, rejected_not_useful: d.rejected, min_useful: v.min_useful, latency_ms: Date.now() - t0 };
   if (!d.charge) return { ok: false, status: 404, error: "no_useful_results", note: `fewer than ${v.min_useful} useful result(s) found, so no payment was taken`, body: { useful_count: d.useful.length, ...meta } };
