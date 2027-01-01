@@ -242,12 +242,17 @@ function createPostgresStore(env, fetchImpl) {
   };
 }
 
-async function kvCall(creds, fetchImpl, command) {
+function combineSignals(a, b) {
+  if (a && b) return typeof AbortSignal.any === "function" ? AbortSignal.any([a, b]) : a;
+  return a || b || undefined;
+}
+
+async function kvCall(creds, fetchImpl, command, signal) {
   const res = await fetchImpl(creds.url, {
     method: "POST",
     headers: { Authorization: "Bearer " + creds.token, "Content-Type": "application/json" },
     body: JSON.stringify(command),
-    signal: AbortSignal.timeout(4000),
+    signal: combineSignals(signal, AbortSignal.timeout(4000)),
   });
   if (!res || res.ok === false) throw new Error("kv_http_" + (res && res.status || "unavailable"));
   const json = await res.json();
@@ -475,9 +480,49 @@ export function getBillingStore(env = process.env, deps = {}) {
   return null;
 }
 
+// Replay reservation uses the queries already registered for billing_events.
+// The insert is the reservation: billing_events has no status column, and no
+// UPDATE is registered, so a successful insert is the durable claim.
+export async function reserveBillingEvent(env, event_id, fetchImpl, signal) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const rows = await sql`
+        INSERT INTO public.billing_events (event_id) VALUES (${event_id})
+        ON CONFLICT (event_id) DO NOTHING
+        RETURNING event_id`;
+    return Boolean(rows && rows[0]);
+  }
+  const creds = kvCreds(env);
+  if (!creds) throw new Error("replay_store_unavailable");
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "pending", "NX", "EX", 604800], signal);
+  if (r == null) return false;
+  if (r !== "OK") throw new Error("kv_invalid_set_response");
+  return true;
+}
+
+export async function releaseBillingEvent(env, event_id, fetchImpl, signal) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${event_id}`;
+    return;
+  }
+  const creds = kvCreds(env);
+  if (!creds) return;
+  await kvCall(creds, fetchImpl || fetch, ["DEL", "sipi:bill:evt:" + event_id], signal);
+}
+
+export async function markBillingEventDelivered(env, event_id, fetchImpl, signal) {
+  // Postgres: the reservation row is already the claim. No status column to update.
+  if (getSql(env, fetchImpl)) return true;
+  const creds = kvCreds(env);
+  if (!creds) return true;
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "delivered", "XX", "EX", 604800], signal);
+  return r === "OK" || r == null;
+}
+
 // Read-only reachability check before a buyer can be charged.
 // SELECT 1 AS ok is registered in supabase/migrations/20261231_sipiteno_app.sql.
-export async function pingBillingStore(env = process.env, fetchImpl) {
+export async function pingBillingStore(env = process.env, fetchImpl, signal) {
   const sql = getSql(env, fetchImpl);
   if (sql) {
     const rows = await sql`SELECT 1 AS ok`;
@@ -485,6 +530,6 @@ export async function pingBillingStore(env = process.env, fetchImpl) {
   }
   const creds = kvCreds(env);
   if (!creds) return false;
-  const result = await kvCall(creds, fetchImpl || fetch, ["PING"]);
+  const result = await kvCall(creds, fetchImpl || fetch, ["PING"], signal);
   return result === "PONG";
 }

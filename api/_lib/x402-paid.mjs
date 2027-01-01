@@ -7,7 +7,7 @@
 // route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable } from "./settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed } from "./settlement-transfer-proof.mjs";
 export { settlementTransaction } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor, shortServiceName } from "./x402-discovery-meta.mjs";
@@ -1369,14 +1369,21 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (tool.facilitator === "cdp" && payRequirements.network === BASE_CHAIN && USE_CDP && (!CDP_KEY_ID || !CDP_KEY_SECRET)) {
     return res.status(503).json({ error: "facilitator_unavailable", charged: false, note: "CDP facilitator is not configured; no payment was taken." });
   }
-  // Refuse a Base payment before verify/settle when this deployment needs a replay store and it is missing or unreachable.
-  if ((payRequirements.network === BASE_CHAIN || payRequirements.network === "base") && await replayStoreUnavailable(env, fetchImpl)) {
+  // Reserve the signed payment before verify/settle on every facilitator rail
+  // (Base, BSC Permit2, Celo EIP-3009). A failed reservation must not settle.
+  const reservation = await reserveReplaySlot({ payload, requirements: payRequirements, env, fetch: fetchImpl });
+  if (reservation.state === "unavailable") {
     await record(503, { billed: "replay_store_unavailable", payer: null });
     return sendReplayStoreUnavailable(res);
+  }
+  if (reservation.state === "already_used") {
+    await record(503, { billed: "transaction_already_used", payer: null });
+    return sendReplayAlreadyUsed(res);
   }
 
   const verified = await facilitator("verify", payRequirements);
   if (!verified.isValid) {
+    await releaseReplaySlot(reservation, env, fetchImpl);
     return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {
       detail: verified.invalidMessage || verified.detail || undefined,
     });
@@ -1389,6 +1396,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     out = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
   }
   if (!out || !out.ok) {
+    await releaseReplaySlot(reservation, env, fetchImpl);
     await emit({ mode: "paid", payer: verified.payer, verdict: out && out.body && out.body.verdict, settled: false, error: (out && out.error) || "error" });
     await record((out && out.status) || 502, { billed: "paid", payer: verified.payer });
     x402Track("x402_tool_error", { tool: tool.slug, payer: verified.payer || null, error: (out && out.error) || "error", latency_ms: Date.now() - t0 });
@@ -1437,7 +1445,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     }
   }
   if (settled.success === true) {
-    const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl, env, startedAt: requestStartedAt });
+    const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl, env, startedAt: requestStartedAt, reservation });
     if (!proof.ok) {
       await recordSettlementProofFailure(async () => {
         await emit({ mode: "paid", payer: proof.payer || verified.payer || null, verdict: null, settled: false, error: proof.reason });
@@ -1457,6 +1465,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     latency_ms: Date.now() - t0,
   });
   if (settled.success !== true) {
+    await releaseReplaySlot(reservation, env, fetchImpl);
     // Facilitator fault even after the fallback attempt: do NOT charge, do NOT
     // deliver paid content, and tell the buyer NOT to re-sign (spec v2 s.9) -
     // their authorization was verified, the settlement failure is on our side.
@@ -1521,5 +1530,6 @@ export async function servePaid(tool, req, res, deps = {}) {
     endpoint: tool.path, network: settled.network || payerNetwork || BASE_CHAIN, billed: "paid",
     amountLabel: tool.priceLabel, txHash: settled.transaction || null, payer: settled.payer || verified.payer || null, destination: payRequirements.payTo || null,
   });
+  await markReplayDelivered(reservation, env, fetchImpl);
   return res.status(200).json(paidBody);
 }

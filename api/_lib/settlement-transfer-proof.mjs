@@ -1,6 +1,6 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
 import { configuredPayTo } from "./pay-to.mjs";
-import { getBillingStore, billingStoreKind, pingBillingStore } from "./billing-store.mjs";
+import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered } from "./billing-store.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -128,18 +128,32 @@ export async function recordSettlementProofFailure(fn, startedAt = Date.now()) {
 // billingStoreKind is set only when all three SOS vars are present, or a KV/Upstash pair is.
 export function replayStoreRequired(env = process.env) {
   const vercel = env && env.VERCEL_ENV;
-  return vercel === "production" || vercel === "preview";
+  if (vercel === "production" || vercel === "preview") return true;
+  // Only an explicit local/dev environment may fail open.
+  if (vercel === "development" || vercel === "local" || vercel === "test") return false;
+  // On Vercel, an unset or custom VERCEL_ENV still requires the replay store.
+  if (env && (env.VERCEL === "1" || env.VERCEL === 1 || env.VERCEL === true)) return true;
+  return false;
 }
 
 const REPLAY_HEALTH_TIMEOUT_MS = 1500;
 
 // No cache: every paid request checks the store before the facilitator is called.
 // A cached success would let a payment settle after the store went down.
+function abortingFetch(fetchImpl, signal) {
+  const base = fetchImpl || globalThis.fetch;
+  return (url, init = {}) => {
+    const parts = [signal, init && init.signal].filter(Boolean);
+    const combined = parts.length > 1 && typeof AbortSignal.any === "function" ? AbortSignal.any(parts) : parts[0];
+    return base(url, { ...(init || {}), signal: combined });
+  };
+}
+
 export async function replayStoreUnavailable(env = process.env, fetchImpl = fetch) {
   if (!replayStoreRequired(env)) return false;
   if (billingStoreKind(env) === null) return true;
   try {
-    const ok = await within(() => pingBillingStore(env, fetchImpl === globalThis.fetch ? undefined : fetchImpl), REPLAY_HEALTH_TIMEOUT_MS);
+    const ok = await within((signal) => pingBillingStore(env, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), REPLAY_HEALTH_TIMEOUT_MS);
     if (ok === true) return false;
     console.error("[replay-store] health check failed: unexpected response");
     return true;
@@ -149,6 +163,79 @@ export async function replayStoreUnavailable(env = process.env, fetchImpl = fetc
     console.error("[replay-store] health check failed: " + code);
     return true;
   }
+}
+
+
+const RESERVE_TIMEOUT_MS = 1500;
+
+function reservationIdentity(payload, requirements) {
+  const network = String((requirements && requirements.network) || (payload && payload.network) || "");
+  const inner = payload && payload.payload && typeof payload.payload === "object" ? payload.payload : null;
+  const forwarded = sanitizeInnerPaymentPayload(inner, requirements ? innerSchemeForRequirements(requirements) : "either");
+  const signed = forwarded && (forwarded.authorization || forwarded.permit2Authorization);
+  if (!signed) return null;
+  const payer = address(signed.from);
+  if (!payer) return null;
+  const nonce = signed.nonce != null && String(signed.nonce) !== "" ? String(signed.nonce).toLowerCase() : null;
+  const sig = forwarded.signature ? String(forwarded.signature).toLowerCase() : null;
+  const id = nonce || sig;
+  if (!id) return null;
+  return "x402:reserve:" + network + ":" + payer + ":" + id;
+}
+
+// Reserve the signed payment before verify/settle. The insert is the lock.
+// A failed write returns unavailable and the caller must not settle.
+// An existing row is a replay.
+export async function reserveReplaySlot({ payload, requirements, env = process.env, fetch: fetchImpl = fetch }) {
+  const storeConfigured = billingStoreKind(env) !== null;
+  if (!replayStoreRequired(env) && !storeConfigured) return { state: "skipped" };
+  if (!storeConfigured) return { state: "unavailable" };
+  const key = reservationIdentity(payload, requirements);
+  if (!key) return { state: "unavailable", reason: "reservation_key_unavailable" };
+  try {
+    const inserted = await within((signal) => reserveBillingEvent(env, key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
+    if (inserted === true) return { state: "reserved", key, held: true };
+    if (inserted === false) return { state: "already_used", key };
+    return { state: "unavailable" };
+  } catch (error) {
+    const code = error && typeof error.code === "string" && /^[A-Za-z0-9_]{1,40}$/.test(error.code) ? error.code
+      : error && error.message === "settlement_timeout" ? "timeout" : "error";
+    console.error("[replay-store] reserve failed: " + code);
+    return { state: "unavailable" };
+  }
+}
+
+export async function releaseReplaySlot(reservation, env = process.env, fetchImpl = fetch) {
+  if (!reservation || reservation.state !== "reserved" || !reservation.key) return;
+  try {
+    await within((signal) => releaseBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
+    reservation.state = "released";
+  } catch {
+    console.error("[replay-store] reservation release failed");
+  }
+}
+
+export async function markReplayDelivered(reservation, env = process.env, fetchImpl = fetch) {
+  if (!reservation || reservation.state !== "reserved" || !reservation.key) return;
+  try {
+    await within((signal) => markBillingEventDelivered(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
+  } catch {
+    // The reservation already exists. Deliver the paid content and log for reconciliation.
+    console.error("[replay-store] delivered mark failed after verified settle; content delivered");
+  }
+}
+
+export function sendReplayAlreadyUsed(res) {
+  res.setHeader("Retry-After", "60");
+  return res.status(503).json({
+    x402Version: 2,
+    error: "Settlement replay store rejected this payment",
+    code: "transaction_already_used",
+    charged: false,
+    retry_after: 60,
+    note: "no payment was taken",
+    detail: "transaction_already_used",
+  });
 }
 
 export function sendReplayStoreUnavailable(res) {
@@ -166,7 +253,7 @@ export function sendReplayStoreUnavailable(res) {
 
 export async function verifyBaseSettlement({
   settled, verified, payload, requirements, fetch: fetchImpl = fetch,
-  env = process.env, startedAt = Date.now(),
+  env = process.env, startedAt = Date.now(), reservation = null,
 }) {
   // BSC and Celo remain on their existing facilitator-only behavior.
   if (!requirements || !isBase(requirements.network)) return { ok: true, state: "other_rail" };
@@ -199,8 +286,14 @@ export async function verifyBaseSettlement({
       const key = "x402:settlement:8453:" + tx.toLowerCase();
       const remaining = Math.min(REPLAY_BUDGET_MS, functionEnd - LOG_RESERVE_MS - Date.now());
       const claimed = await within(() => store.rememberEvent(key), remaining);
-      return claimed === true ? result : invalid("transaction_already_used");
+      if (claimed === true) return result;
+      return invalid("transaction_already_used");
     } catch {
+      // The nonce was reserved before settle. A store error here must not withhold paid content.
+      if (reservation && reservation.held) {
+        console.error("[replay-store] post-settle tx claim failed; delivering reserved settlement");
+        return result;
+      }
       return unknown("replay_store_unavailable");
     }
   }

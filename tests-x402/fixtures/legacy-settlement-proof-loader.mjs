@@ -3,9 +3,19 @@ export async function load(url, context, nextLoad) {
   const result = await nextLoad(url, context);
   if (!url.endsWith("/api/_lib/settlement-transfer-proof.mjs")) return result;
   let source = typeof result.source === "string" ? result.source : Buffer.from(result.source).toString();
-  source = source.replace("export async function verifyBaseSettlement(", "async function originalVerifyBaseSettlement(");
+  source = source.replace("export async function verifyBaseSettlement(", "async function originalVerifyBaseSettlement(")
+  source = source.replace("export async function reserveReplaySlot(", "async function originalReserveReplaySlot(")
+  source = source.replace("export async function releaseReplaySlot(", "async function originalReleaseReplaySlot(")
+  source = source.replace("export async function markReplayDelivered(", "async function originalMarkReplayDelivered(");
   source += `
 const legacyUsed = new Set();
+export async function reserveReplaySlot(args) {
+  // Legacy tests predate the pre-settle reservation and use unreachable store mocks.
+  // Dedicated settlement tests cover the real reservation.
+  return { state: "skipped" };
+}
+export async function releaseReplaySlot() {}
+export async function markReplayDelivered() {}
 export async function verifyBaseSettlement(args) {
   if (!args.requirements || args.requirements.network !== "eip155:8453") return originalVerifyBaseSettlement(args);
   // Legacy tests use placeholder payer addresses and transaction hashes.
