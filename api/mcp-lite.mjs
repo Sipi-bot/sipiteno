@@ -1,6 +1,7 @@
 // Claude-directory lite MCP surface: same stateless streamable-HTTP JSON-RPC as
 // /mcp, but tools/list and tools/call restricted to the LITE flagship subset so
 // the whole listing stays under Anthropic's 250 KB directory cap.
+import { clientIpOf } from "./_lib/mpp-guard.mjs";
 import { handleRpc } from "./mcp-x402.mjs";
 
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
@@ -41,7 +42,7 @@ export default async function handler(req, res, deps = {}) {
     return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
   }
   const out = [];
-  const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+  const rpcDeps = { ...deps, requestStartedAt, mppClientIp: clientIpOf(req), authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
   for (const m of msgs) { const r = await handleRpc(m, rpcDeps, true); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json");

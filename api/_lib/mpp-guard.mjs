@@ -51,6 +51,7 @@ function pruneMem(map, now) {
 // x-vercel-forwarded-for (Vercel-managed, not client-spoofable) first, then the
 // legacy headers, then the socket address.
 export function clientIpOf(req) {
+  if (req && req.mppClientIp) return String(req.mppClientIp);
   const h = (req && req.headers) || {};
   const raw = String(h["x-vercel-forwarded-for"] || h["x-forwarded-for"] || h["x-real-ip"] || (req && req.socket && req.socket.remoteAddress) || "").split(",")[0].trim();
   return raw || "unknown";
@@ -131,6 +132,11 @@ function billingStoreFor(env, deps = {}) {
 // One store operation with a timeout and a circuit breaker. Returns
 // { down: true } when no store is configured, the breaker is open, or the call
 // failed/timed out. Never throws.
+function noteStoreFailure() {
+  breaker.failures += 1;
+  if (breaker.failures >= BREAKER_THRESHOLD) breaker.openUntil = Date.now() + BREAKER_MS;
+}
+
 function storeCall(env, deps, run) {
   const now = Date.now();
   if (now < breaker.openUntil) return Promise.resolve({ down: true });
@@ -138,15 +144,14 @@ function storeCall(env, deps, run) {
   if (!store) return Promise.resolve({ down: true });
   let timer;
   const timeout = new Promise((resolve) => {
-    timer = setTimeout(() => resolve({ down: true, timedOut: true }), STORE_TIMEOUT_MS);
+    timer = setTimeout(() => { noteStoreFailure(); resolve({ down: true, timedOut: true }); }, STORE_TIMEOUT_MS);
   });
   return Promise.race([
     Promise.resolve()
       .then(() => run(store))
-      .then((res) => ({ down: false, res }))
+      .then((res) => { breaker.failures = 0; return { down: false, res }; })
       .catch(() => {
-        breaker.failures += 1;
-        if (breaker.failures >= BREAKER_THRESHOLD) breaker.openUntil = Date.now() + BREAKER_MS;
+        noteStoreFailure();
         return { down: true };
       }),
     timeout,

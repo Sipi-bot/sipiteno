@@ -1234,6 +1234,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     await record((out && out.status) || 502, { billed: "xrpl-paid", payer: xrplPaid.payer });
     // B6 honesty: XRPL is an agent-initiated on-chain transfer, so the payment
     // already exists before the run and the tx hash claim is consumed. Say so
+    // A tool that returns 424 (no usable result) still returns 424 charged:true.
     // instead of a bare error body; do NOT tell the buyer to retry with the
     // same X-RPPL-TX (it can no longer be used).
     return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || "tool_execution_failed", charged: true, rail: "xrpl", tx_hash: xrplPaid.hash, note: "XRPL payment was received on-chain before this run and the run failed. The X-RPPL-TX hash is now consumed and cannot be reused for another delivery; contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + "." });

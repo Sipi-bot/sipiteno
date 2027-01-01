@@ -120,7 +120,7 @@ function resetCounters() { toolUpstream = 0; stripePiCalls = 0; retrieveCalls = 
   const ch = await stripeChallenge();
   resetCounters();
   const a = await stripeCall(ser(ch, { spt: "spt_forged_unknown" }));
-  ok(a.status === 402 && a.upstream === 0 && a.pi === 0, "forged spt (retrieve 404): 402, 0 upstream fetches, 0 PaymentIntents", a);
+  ok(a.status === 402 && a.upstream === 0 && toolRunInvoked === 0 && retrieveCalls === 1 && a.pi === 0, "forged spt (retrieve 404): 402, 0 upstream fetches, 0 PaymentIntents", a);
   resetCounters();
   const b = await stripeCall(ser(ch, { spt: "spt_retrieve_fail" }));
   ok(b.status === 402 && b.upstream === 0 && b.pi === 0, "spt retrieve failure fails closed: 402, 0 upstream fetches", b);
@@ -174,6 +174,23 @@ for (const [name, spt] of [["deactivated token", "spt_deactivated"], ["expired t
     statuses.push(r.code);
   }
   ok(statuses.slice(0, 3).every((s) => s === 402) && statuses.slice(3).every((s) => s === 429), "same challenge id from different IPs rate-limited by challenge after 3: " + statuses.join(","), statuses);
+  mppGuardTestReset();
+}
+
+// -- Stripe MPP: repeated forged SPTs with fresh challenges are limited per IP
+{
+  const creds = [];
+  for (let i = 0; i < 10; i++) creds.push(ser(await stripeChallenge(), { spt: "spt_forged_ip_" + i }));
+  const ipStatuses = [];
+  resetCounters();
+  const before = retrieveCalls;
+  for (const auth of creds) {
+    const r = mkRes();
+    await servePaid(stripeTool, { method: "GET", url: stripeTool.path + "?domain=stripe.com", query: { domain: "stripe.com" }, headers: { authorization: auth, "x-vercel-forwarded-for": "203.0.113.8" } }, r, { env: process.env, log: async () => {} });
+    ipStatuses.push(r.code);
+  }
+  ok(ipStatuses.slice(0, 8).every((x) => x === 402) && ipStatuses.slice(8).every((x) => x === 429) && retrieveCalls - before === 8 && toolRunInvoked === 0,
+    "Stripe MPP repeated forged SPTs rate-limited by IP after 8: " + ipStatuses.join(","), ipStatuses);
   mppGuardTestReset();
 }
 
@@ -321,6 +338,7 @@ async function xrplCall(hash, { billingStore = null } = {}) {
 
 // -- tool failure keeps charged:true (424)
 {
+  mppGuardTestReset(); // simulate the end of the store outage
   const store = createMemoryBillingStore();
   xrplRunImpl = async () => { xrplRunCount++; return { ok: false, status: 424, error: "store_unreachable" }; };
   xrplRunCount = 0;
@@ -364,8 +382,43 @@ async function xrplCall(hash, { billingStore = null } = {}) {
     r,
     { env: { SIPI_X402_PAY_TO_WALLET: PAYTO, TEMPO_RAIL: "on" }, fetch: globalThis.fetch, lookup: async () => [{ address: "93.184.216.34", family: 4 }], requestStartedAt: Date.now() }
   );
-  ok(r.code === 402 && r.body && (r.body.error === "tempo_payment_invalid" || r.body.error === "Payment required"), "store-check invalid Tempo credential: 402", { status: r.code, error: r.body && r.body.error });
+  ok(r.code === 402 && r.body && r.body.error === "tempo_payment_invalid", "store-check invalid Tempo credential: 402", { status: r.code, error: r.body && r.body.error });
   ok(fetches.length === 0, "store-check invalid Tempo credential: 0 upstream fetches", fetches);
+}
+
+// ---------------- MCP forwards the client IP to the per-IP limit ----------------
+{
+  const mcp = (await import("../api/mcp-x402.mjs")).default;
+  const lite = (await import("../api/mcp-lite.mjs")).default;
+  const { mppRecordFailure } = await import("../api/_lib/mpp-guard.mjs");
+  const { tempoChallengeFor } = await import("../api/_lib/x402-tempo.mjs");
+  const { TOOLS } = await import("../api/x402/[tool].mjs");
+  const tempo = await tempoChallengeFor(TOOLS["page-read"], { method: "GET", url: TOOLS["page-read"].path, headers: {} }, process.env);
+  assert.ok(tempo && tempo.value, "tempo challenge issued");
+  const ch = Challenge.deserialize(tempo.value.startsWith("Payment ") ? tempo.value : "Payment " + tempo.value);
+  const auth = ser(ch, { type: "hash", hash: "0x" + "0".repeat(64) });
+  for (const [label, handler] of [["MCP", mcp], ["mcp-lite", lite]]) {
+    mppGuardTestReset();
+    const send = async (ip) => {
+      const body = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "page_read", arguments: { url: "https://site.example/article" } } };
+      const r = {
+        code: 0, body: null,
+        status(c) { this.code = c; return this; },
+        json(b) { this.body = b; return this; },
+        end(b) { if (b && !this.body) { try { this.body = JSON.parse(b); } catch { this.body = b; } } },
+        setHeader() {}, writeHead(c) { this.code = c; },
+      };
+      await handler({ method: "POST", url: "/mcp", query: {}, headers: { "content-type": "application/json", authorization: auth, "x-vercel-forwarded-for": ip }, body }, r,
+        { env: process.env, lookup: async () => [{ address: "93.184.216.34", family: 4 }], fetch: async () => new Response("{}", { status: 404 }) });
+      return JSON.stringify(r.body);
+    };
+    for (let i = 0; i < 8; i++) mppRecordFailure({ headers: { "x-vercel-forwarded-for": "203.0.113.20" } }, null);
+    const blocked = await send("203.0.113.20");
+    const other = await send("203.0.113.21");
+    ok(blocked.includes("too_many_failed_payments") && !other.includes("too_many_failed_payments") && /tempo_payment_invalid|payment_challenge_already_used|too_many/.test(other),
+      label + ": per-IP limit uses the original client IP", { blocked: blocked.slice(0, 400), other: other.slice(0, 400) });
+  }
+  mppGuardTestReset();
 }
 
 clearInterval(keepAlive);
