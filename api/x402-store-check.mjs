@@ -10,7 +10,7 @@ import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
-import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR } from "./_lib/x402-paid.mjs";
+import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR, basePayaiWindowActive } from "./_lib/x402-paid.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -85,10 +85,16 @@ export default async function handler(req, res, deps = {}) {
   const PUBLIC_URL = "https://sipiteno.com";
   const CDP_KEY_ID = (env.CDP_API_KEY_ID || "").trim();
   const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
-  const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET);
+  // PayAI maintenance window (9 Jan 2027): inside it Base verify/settle goes to
+  // PayAI even when CDP keys exist; outside it the choice is unchanged.
+  const PAYAI_WINDOW = basePayaiWindowActive(env, deps.now ?? Date.now());
+  const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET) && !PAYAI_WINDOW;
   const FACILITATOR = USE_CDP
     ? CDP_FACILITATOR
-    : (env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
+    : PAYAI_WINDOW
+      ? "https://facilitator.payai.network"
+      : (env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
+  const BASE_CHALLENGE_FACILITATOR = PAYAI_WINDOW ? "https://facilitator.payai.network" : CDP_FACILITATOR;
   const RESOURCE_URL = PUBLIC_URL + "/api/x402-store-check";
   const BASE_CHAIN = "eip155:8453";
   const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -251,12 +257,12 @@ export default async function handler(req, res, deps = {}) {
     description: resource.description,
     resource,
     accepts,
-    extensions: { bazaar, ...(celoRequirements ? { facilitators: { base: CDP_FACILITATOR, bsc: PAYAI_FACILITATOR, celo: CELO_FACILITATOR } } : {}) },
-    facilitator: CDP_FACILITATOR,
+    extensions: { bazaar, ...(celoRequirements ? { facilitators: { base: BASE_CHALLENGE_FACILITATOR, bsc: PAYAI_FACILITATOR, celo: CELO_FACILITATOR } } : {}) },
+    facilitator: BASE_CHALLENGE_FACILITATOR,
     facilitatorCdp: CDP_FACILITATOR,
     paymentHeader: "X-PAYMENT",
     howto:
-      "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header." +
+      "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via " + (PAYAI_WINDOW ? "PayAI" : "CDP") + " facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header." +
       (celoRequirements ? " Rail 3: pay accepts[2] (native USDC on Celo eip155:42220, 6 decimals, EIP-3009 -> payTo) via the Celo facilitator (api.x402.celo.org), retry with X-PAYMENT header." : ""),
     payment_safety: "No charge on error: payment settles only after a real answer from the store.",
     attribution: attributionEcho(req),
