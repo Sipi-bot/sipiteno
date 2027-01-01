@@ -68468,7 +68468,7 @@
     "/api/x402/venue-status": {
       "get": {
         "summary": "Sipiteno Venue Status",
-        "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
+        "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe, plus x402 facilitator venues payai, cdp, roundhouse and x402.org. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
         "tags": [
           "status",
           "maintenance",
@@ -68576,7 +68576,7 @@
               "type": "string",
               "example": "coinbase"
             },
-            "description": "Comma-separated venue list: coinbase, coinbase-cdp, kraken, base, stripe (max 10)",
+            "description": "Comma-separated venue list: coinbase, coinbase-cdp, kraken, base, stripe, payai, cdp, roundhouse, x402.org (max 10)",
             "example": "coinbase"
           },
           {

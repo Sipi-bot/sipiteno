@@ -43729,6 +43729,68 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/venue-status",
+      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe, plus x402 facilitator venues payai, cdp, roundhouse and x402.org. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "status",
+      "tags": [
+        "status",
+        "maintenance",
+        "exchange",
+        "agents"
+      ],
+      "serviceName": "Sipiteno Venue Status",
+      "path": "/api/x402/venue-status",
+      "method": "GET",
+      "priceUsdc": 0.01,
+      "price_usdc": "0.01",
+      "preview": "https://sipiteno.com/api/x402/venue-status-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "10000",
+          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USDC",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-extract-bloodtypes",
       "description": "Pull blood type mentions out of text, offline. Medical forms, donor cards and character sheets carry blood types like A+, O-, AB+ or B Rh negative. text= returns each blood type found, deduplicated, with first-seen position, the raw form, the normalized ABO group and the Rh sign. A blood context word must sit nearby, so chemistry ions stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-bloodtypes-preview.",
       "methods": [
@@ -64795,75 +64857,13 @@
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "owner_url": "https://sipiteno.com",
       "x402Version": 2
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/venue-status",
-      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "status",
-      "tags": [
-        "status",
-        "maintenance",
-        "exchange",
-        "agents"
-      ],
-      "serviceName": "Sipiteno Venue Status",
-      "path": "/api/x402/venue-status",
-      "method": "GET",
-      "priceUsdc": 0.01,
-      "price_usdc": "0.01",
-      "preview": "https://sipiteno.com/api/x402/venue-status-preview",
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "amount": "10000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        },
-        {
-          "scheme": "exact",
-          "network": "eip155:56",
-          "amount": "10000000000000000",
-          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
-          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
-          "maxTimeoutSeconds": 300,
-          "extra": {
-            "assetTransferMethod": "permit2"
-          }
-        },
-        {
-          "scheme": "exact",
-          "network": "eip155:42220",
-          "amount": "10000",
-          "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
-          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
-          "maxTimeoutSeconds": 300,
-          "extra": {
-            "name": "USDC",
-            "version": "2"
-          }
-        }
-      ],
-      "output": "application/json",
-      "network": "eip155:8453",
-      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "owner_url": "https://sipiteno.com",
-      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
   "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2027-01-01T12:41:13.638Z",
+  "generated_at": "2027-01-01T15:07:40.966Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -80041,6 +80041,28 @@
       "owner_url": "https://sipiteno.com"
     },
     {
+      "id": "sipiteno.venue-status",
+      "name": "venue-status",
+      "serviceName": "Sipiteno Venue Status",
+      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe, plus x402 facilitator venues payai, cdp, roundhouse and x402.org. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/venue-status",
+      "method": "GET",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "status",
+      "tags": [
+        "status",
+        "maintenance",
+        "exchange",
+        "agents"
+      ],
+      "preview": "https://sipiteno.com/api/x402/venue-status-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
       "id": "sipiteno.x402-extract-bloodtypes",
       "name": "x402-extract-bloodtypes",
       "serviceName": "Sipiteno x402 Extract Blood T",
@@ -87506,28 +87528,6 @@
         "enrichment"
       ],
       "preview": "https://sipiteno.com/api/x402/enrichment-lead-quality-verdict-preview",
-      "owner_url": "https://sipiteno.com"
-    },
-    {
-      "id": "sipiteno.venue-status",
-      "name": "venue-status",
-      "serviceName": "Sipiteno Venue Status",
-      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
-      "endpoint": "https://sipiteno.com/api/x402/venue-status",
-      "method": "GET",
-      "price_atomic": 10000,
-      "price_usdc": "0.01",
-      "network": "base",
-      "network_id": "eip155:8453",
-      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "category": "status",
-      "tags": [
-        "status",
-        "maintenance",
-        "exchange",
-        "agents"
-      ],
-      "preview": "https://sipiteno.com/api/x402/venue-status-preview",
       "owner_url": "https://sipiteno.com"
     }
   ],
