@@ -12,6 +12,7 @@ import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
+import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
 import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR, basePayaiWindowActive } from "./_lib/x402-paid.mjs";
 import { runAgenticHealth, isValidStoreDomain, AUDIT_DEADLINE_MS } from "./_lib/store-agentic-health.mjs";
 
@@ -481,7 +482,14 @@ export default async function handler(req, res, deps = {}) {
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
       if (ext) lastExtensionResponses = ext;
       const text = await r.text();
-      try { return JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      if (endpoint !== "settle") return parsed;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return { transportError: "facilitator_http_" + r.status, detail: "malformed settlement response" };
+      }
+      // Record the actual HTTP status for settlement response classification.
+      return { ...parsed, facilitatorHttpStatus: r.status };
     } catch (e) {
       return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
     }
@@ -510,7 +518,24 @@ export default async function handler(req, res, deps = {}) {
   const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 
   const settled = await facilitator("settle", payRequirements);
-  if (!settled.success) {
+  if (settled.success !== true) {
+    // Settlement already started: a facilitator fault/timeout here means the
+    // outcome is uncertain. Never invite a re-sign (single-use nonce would be
+    // burned); report charged:"unknown" and let the buyer retry later.
+    if (settleOutcomeUncertain(settled)) {
+      await record(503, { billed: "facilitator_fault", payer: settled.payer || verified.payer });
+      res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        x402Version: 2,
+        error: "Facilitator unavailable",
+        code: "facilitator_unavailable",
+        charged: "unknown",
+        retry_after: 60,
+        note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        ...(settlementTransaction(settled) ? { transaction: settlementTransaction(settled) } : {}),
+        detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
+      });
+    }
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
     }, { billed: "paid", payer: settled.payer || verified.payer });

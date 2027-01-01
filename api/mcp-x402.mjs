@@ -180,7 +180,9 @@ export async function callPaidTool(name, args, meta, deps = {}) {
     }
     return out;
   }
-  return textResult({ ...(body && typeof body === "object" ? body : { error: String(body || "error") }), http_status: res.code, charged: false }, true);
+  // Preserve "unknown" when settlement started but its outcome is uncertain.
+  const charged = body && typeof body === "object" && body.charged === "unknown" ? "unknown" : false;
+  return textResult({ ...(body && typeof body === "object" ? body : { error: String(body || "error") }), http_status: res.code, charged }, true);
 }
 
 function stringify(o) {
@@ -212,7 +214,7 @@ export async function handleRpc(msg, deps = {}, lite = false) {
         protocolVersion,
         capabilities: skillsCapability(),
         serverInfo: SERVER_INFO,
-        instructions: "source_search is a citable search over Wikipedia, Crossref and OpenAlex: $0.005, charged only when enough results contain the query terms (min_useful); otherwise 404 and no charge. 20 free useful searches per wallet per UTC day via _meta[\"x402/sign-in-with-x\"] (shared with sign_or_stop). Start with sign_or_stop before signing any Base transaction or EIP-712 payload: allow/warn/block with reasons, $0.01, never charged without a verdict, 20 free per wallet per day via _meta[\"x402/sign-in-with-x\"]. Pay-per-call pre-checks an AI agent runs before it acts: x402 endpoint preflight and trust check, npm/PyPI package guard, Base token safety, transaction/signature guard, OFAC name screen, IBAN check, domain and email checks, EU VAT, ECB FX, page read, prompt-injection screen, Shopify store policy. Call list_tools_pricing (free) first. Paid tools use x402 (USDC on Base): an unpaid call returns PaymentRequired; retry with _meta[\"x402/payment\"]. Signals, not guarantees.",
+        instructions: "source_search is a citable search over Wikipedia, Crossref and OpenAlex: $0.005, charged only when enough results contain the query terms (min_useful); otherwise 404 and no charge. 20 free useful searches per wallet per UTC day via _meta[\"x402/sign-in-with-x\"] (shared with sign_or_stop). Start with sign_or_stop before signing any Base transaction or EIP-712 payload: allow/warn/block with reasons, $0.01, never charged without a verdict, 20 free per wallet per day via _meta[\"x402/sign-in-with-x\"]. Pay-per-call pre-checks an AI agent runs before it acts: x402 endpoint preflight and trust check, npm/PyPI package guard, Base token safety, transaction/signature guard, OFAC name screen, IBAN check, domain and email checks, EU VAT, ECB FX, page read, prompt-injection screen, Shopify store policy. Call list_tools_pricing (free) first. Paid tools use x402 (USDC on Base): an unpaid call returns PaymentRequired; retry with _meta[\"x402/payment\"]. Signals, not guarantees. If a response has charged: \"unknown\", the payment may or may not have been taken: do not retry the payment or sign a new one; check the settlement later using the returned transaction.",
       } };
     }
     case "ping": return { jsonrpc: "2.0", id, result: {} };
