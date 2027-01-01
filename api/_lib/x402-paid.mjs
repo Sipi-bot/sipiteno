@@ -21,6 +21,7 @@ import { capFetchTimeout } from "./x402tools/common.mjs";
 import { wrapFetch } from "./ssrf-guard.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
+import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -1130,13 +1131,14 @@ export async function servePaid(tool, req, res, deps = {}) {
   // own resource and bazaar discovery metadata (v2 only; v1 sends no
   // extensions). Buyer-supplied resource, description, mimeType, metadata,
   // bazaar, extensions and arbitrary top-level fields never reach a
-  // facilitator, and the signed inner payload is forwarded unchanged.
+  // facilitator. The signed inner payload is forwarded through sanitizeInnerPaymentPayload()
+  // (signature + authorization only; buyer metadata is dropped at every level).
   function facilitatorPayload() {
     const v = Number(payload.x402Version || 2) === 1 ? 1 : 2;
     const out = { x402Version: v };
     if (typeof payload.scheme === "string" && payload.scheme) out.scheme = payRequirements.scheme;
     if (typeof payload.network === "string" && payload.network) out.network = ["base", "bsc", "celo"].includes(payload.network) && v === 1 ? payload.network : payRequirements.network;
-    if (payload.payload && typeof payload.payload === "object") out.payload = payload.payload;
+    if (payload.payload && typeof payload.payload === "object") out.payload = sanitizeInnerPaymentPayload(payload.payload, innerSchemeForRequirements(payRequirements));
     if (v >= 2) {
       if (payload.accepted && typeof payload.accepted === "object") out.accepted = payRequirements;
       out.resource = resource;
