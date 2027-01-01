@@ -10,7 +10,7 @@ import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
-import { settleOutcomeUncertain } from "./_lib/x402-paid.mjs";
+import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
 import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR, basePayaiWindowActive } from "./_lib/x402-paid.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
@@ -457,7 +457,7 @@ export default async function handler(req, res, deps = {}) {
   }
 
   const settled = await facilitator("settle", payRequirements);
-  if (!settled.success) {
+  if (settled.success !== true) {
     // Settlement already started: a facilitator fault/timeout here means the
     // outcome is uncertain. Never invite a re-sign (single-use nonce would be
     // burned); report charged:"unknown" and let the buyer retry later.
@@ -471,7 +471,7 @@ export default async function handler(req, res, deps = {}) {
         charged: "unknown",
         retry_after: 60,
         note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
-        ...(settled.transaction ? { transaction: settled.transaction } : {}),
+        ...(settlementTransaction(settled) ? { transaction: settlementTransaction(settled) } : {}),
         detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
       });
     }

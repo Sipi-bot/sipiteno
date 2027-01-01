@@ -240,7 +240,6 @@ const DEFINITE_SETTLE_REJECTIONS = new Set([
   "invalid_scheme",
   "invalid_network",
   "invalid_x402_version",
-  "invalid_nonce",
   "invalid_transaction",
   "network_mismatch",
   "unsupported_scheme",
@@ -264,8 +263,9 @@ export function settleOutcomeUncertain(settled) {
   if (settled.transportError) return true;
   if (classifySettleFailure(settled) !== "buyer_error") return true;
   if (settled.success !== false) return true;
-  if (Number(settled.facilitatorHttpStatus) >= 500) return true;
-  if (settled.transaction) return true;
+  const status = Number(settled.facilitatorHttpStatus);
+  if (status >= 500 || status === 408 || status === 429) return true;
+  if (settlementTransaction(settled)) return true;
   const reason = typeof settled.errorReason === "string" && settled.errorReason.trim()
     ? settled.errorReason.trim()
     : (typeof settled.invalidReason === "string" ? settled.invalidReason.trim() : "");
@@ -274,6 +274,15 @@ export function settleOutcomeUncertain(settled) {
     .filter((v) => typeof v === "string").join(" ");
   if (/pending|processing|in[_ -]?progress|timeout|timed[ _-]?out|unknown|submitted|broadcast/i.test(blob)) return true;
   return false;
+}
+
+// Facilitators may report the settlement transaction under any of these fields.
+export function settlementTransaction(settled) {
+  if (!settled || typeof settled !== "object") return null;
+  for (const value of [settled.transaction, settled.txHash, settled.transaction_hash]) {
+    if (value) return value;
+  }
+  return null;
 }
 
 // Fallback order (env X402_FACILITATOR_ORDER=payai,roundhouse,cdp), default
@@ -317,7 +326,7 @@ function noteFacilitatorSuccess(id) {
   FACILITATOR_SUCCESS.set(id, (FACILITATOR_SUCCESS.get(id) || 0) + 1);
 }
 function recordSettleOutcome(id, settled) {
-  if (id && settled && settled.success) noteFacilitatorSuccess(id);
+  if (id && settled && settled.success === true) noteFacilitatorSuccess(id);
 }
 
 function b64url(buf) {
@@ -1298,9 +1307,9 @@ export async function servePaid(tool, req, res, deps = {}) {
   const primarySettled = settled;
   const payloadAgnostic = payRequirements.network === BASE_CHAIN
     && exactBasePayloadFacilitatorAgnostic(payload, payRequirements);
-  const primaryAlreadySubmitted = !settled.success && (
+  const primaryAlreadySubmitted = settled.success !== true && (
     /pending|processing|in[_ -]?progress/i.test(String(settled.errorReason || settled.invalidReason || settled.status || ""))
-    || Boolean(settled.transaction)
+    || Boolean(settlementTransaction(settled))
   );
   const primaryNeedsFallback = !primaryAlreadySubmitted && (settleNeedsFacilitatorFallback(settled)
     || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled)));
@@ -1313,16 +1322,16 @@ export async function servePaid(tool, req, res, deps = {}) {
       if (fallback && (fallback.success || fallback.errorReason || fallback.transportError)) settled = fallback;
     }
   }
-  await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });
-  x402Track(settled.success ? "x402_settled" : "x402_settle_failed", {
+  await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: settled.success === true, error: settled.success === true ? null : "settle_failed" });
+  x402Track(settled.success === true ? "x402_settled" : "x402_settle_failed", {
     tool: tool.slug,
     payer: settled.payer || verified.payer || null,
     amount: tool.priceLabel,
     network: settled.network || BASE_CHAIN,
-    tx: settled.transaction || null,
+    tx: settled.success === true ? (settled.transaction || null) : settlementTransaction(settled),
     latency_ms: Date.now() - t0,
   });
-  if (!settled.success) {
+  if (settled.success !== true) {
     // Facilitator fault even after the fallback attempt: do NOT charge, do NOT
     // deliver paid content, and tell the buyer NOT to re-sign (spec v2 s.9) -
     // their authorization was verified, the settlement failure is on our side.
@@ -1348,7 +1357,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         charged: "unknown",
         retry_after: 60,
         note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
-        ...((primarySettled.transaction || settled.transaction) ? { transaction: primarySettled.transaction || settled.transaction } : {}),
+        ...((settlementTransaction(primarySettled) || settlementTransaction(settled)) ? { transaction: settlementTransaction(primarySettled) || settlementTransaction(settled) } : {}),
         facilitators_tried: facilitatorsTried,
         facilitator_success_counts: facilitatorSuccessCounts(),
         detail: settled.errorReason || settled.transportError || "payment_settlement_failed",

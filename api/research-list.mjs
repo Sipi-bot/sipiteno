@@ -2,7 +2,7 @@
 // Same x402 setup as /api/x402-store-check (402 challenge -> verify+settle via facilitator).
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
-import { settleOutcomeUncertain } from "./_lib/x402-paid.mjs";
+import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 const SAMPLE_ROWS = [
   {
@@ -218,7 +218,7 @@ export default async function handler(req, res) {
   } catch {
     settled = { transportError: "facilitator_unavailable" };
   }
-  if (!settled.success) {
+  if (settled.success !== true) {
     if (settleOutcomeUncertain(settled)) {
       res.setHeader("Retry-After", "60");
       return res.status(503).json({
@@ -228,7 +228,7 @@ export default async function handler(req, res) {
         charged: "unknown",
         retry_after: 60,
         note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
-        ...(settled.transaction ? { transaction: settled.transaction } : {}),
+        ...(settlementTransaction(settled) ? { transaction: settlementTransaction(settled) } : {}),
         detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
       });
     }

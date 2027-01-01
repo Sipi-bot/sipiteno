@@ -242,6 +242,22 @@ async function mcpCall({ fetchImpl, args, env }) {
     { name: "JSON array", status: 200, body: [1, 2, 3] },
     { name: "rejection with transaction", status: 200, body: { success: false, errorReason: "insufficient_funds", transaction: "0xpendingtx" }, single: true },
     { name: "definite insufficient funds", status: 200, body: { success: false, errorReason: "insufficient_funds" }, rejected: true },
+    ...(function () {
+      const extra = [];
+      for (const value of ["false", "true", 1]) {
+        extra.push({ name: "non-boolean success " + JSON.stringify(value), status: 200, body: { success: value, errorReason: "settlement_pending", transaction: "0xstrict" } });
+        extra.push({ name: "non-boolean success " + JSON.stringify(value) + " with rejection", status: 200, body: { success: value, errorReason: "insufficient_funds" } });
+      }
+      extra.push({ name: "invalid_nonce", status: 200, body: { success: false, errorReason: "invalid_nonce" } });
+      for (const status of [408, 429]) {
+        extra.push({ name: "HTTP " + status + " with rejection reason", status: status, body: { success: false, errorReason: "insufficient_funds" } });
+      }
+      extra.push({ name: "txHash", status: 500, body: { success: false, errorReason: "settlement_pending", txHash: "0xaliastx" } });
+      extra.push({ name: "transaction_hash", status: 500, body: { success: false, errorReason: "settlement_pending", transaction_hash: "0xaliastx2" } });
+      extra.push({ name: "rejection with txHash", status: 200, body: { success: false, errorReason: "insufficient_funds", txHash: "0xaliastx" } });
+      extra.push({ name: "rejection with transaction_hash", status: 200, body: { success: false, errorReason: "insufficient_funds", transaction_hash: "0xaliastx2" } });
+      return extra;
+    })(),
     { name: "definite invalid payload", status: 400, body: { success: false, errorReason: "invalid_payload" }, rejected: true },
   ];
 
@@ -296,7 +312,8 @@ async function mcpCall({ fetchImpl, args, env }) {
             && body.accepts === undefined && headers["payment-required"] === undefined
             && (surface.includes("MCP") || headers["retry-after"] === "60")
             && !JSON.stringify(body).includes("paid-payload")
-            && (!(c.body && c.body.transaction) || body.transaction === c.body.transaction)
+            && (!(c.body && (c.body.transaction || c.body.txHash || c.body.transaction_hash)) || body.transaction === (c.body.transaction || c.body.txHash || c.body.transaction_hash))
+            && headers["payment-response"] === undefined
             && (!c.single || settleCalls === 1);
           ok(passed, label + " => 503 charged unknown, no new challenge" + (passed ? "" : " (got " + status + " " + JSON.stringify(body).slice(0, 300) + ", settle calls " + settleCalls + ")"));
         }
@@ -345,6 +362,22 @@ async function mcpCall({ fetchImpl, args, env }) {
     { name: "timeout", throws: true },
     { name: "response body read failure", bodyThrows: true },
     { name: "definite insufficient funds", status: 200, body: { success: false, errorReason: "insufficient_funds" }, rejected: true },
+    ...(function () {
+      const extra = [];
+      for (const value of ["false", "true", 1]) {
+        extra.push({ name: "non-boolean success " + JSON.stringify(value), status: 200, body: { success: value, errorReason: "settlement_pending", transaction: "0xstrict" } });
+        extra.push({ name: "non-boolean success " + JSON.stringify(value) + " with rejection", status: 200, body: { success: value, errorReason: "insufficient_funds" } });
+      }
+      extra.push({ name: "invalid_nonce", status: 200, body: { success: false, errorReason: "invalid_nonce" } });
+      for (const status of [408, 429]) {
+        extra.push({ name: "HTTP " + status + " with rejection reason", status: status, body: { success: false, errorReason: "insufficient_funds" } });
+      }
+      extra.push({ name: "txHash", status: 500, body: { success: false, errorReason: "settlement_pending", txHash: "0xaliastx" } });
+      extra.push({ name: "transaction_hash", status: 500, body: { success: false, errorReason: "settlement_pending", transaction_hash: "0xaliastx2" } });
+      extra.push({ name: "rejection with txHash", status: 200, body: { success: false, errorReason: "insufficient_funds", txHash: "0xaliastx" } });
+      extra.push({ name: "rejection with transaction_hash", status: 200, body: { success: false, errorReason: "insufficient_funds", transaction_hash: "0xaliastx2" } });
+      return extra;
+    })(),
     { name: "definite invalid payload", status: 400, body: { success: false, errorReason: "invalid_payload" }, rejected: true },
     { name: "success", status: 200, body: { success: true, transaction: "0x" + "1".repeat(64), network: BASE_CHAIN, payer: "0xpayer" }, success: true },
     { name: "verification rejected", status: 200, verifyRejected: true },
@@ -393,7 +426,7 @@ async function mcpCall({ fetchImpl, args, env }) {
             && typeof body.note === "string" && body.note.includes("do not re-sign")
             && body.accepts === undefined && res.h["payment-required"] === undefined
             && res.h["payment-response"] === undefined && !body.sample && !body.paid
-            && (c.body && c.body.transaction ? body.transaction === c.body.transaction : body.transaction === undefined);
+            && (c.body && (c.body.transaction || c.body.txHash || c.body.transaction_hash) ? body.transaction === (c.body.transaction || c.body.txHash || c.body.transaction_hash) : body.transaction === undefined);
         }
         ok(Boolean(passed), label + (c.success ? " => 200" : c.rejected || c.verifyRejected ? " => 402" : " => 503 charged unknown, no new challenge")
           + (passed ? "" : " (got " + res.code + " " + JSON.stringify(body).slice(0, 250) + ")"));
@@ -407,6 +440,17 @@ async function mcpCall({ fetchImpl, args, env }) {
     else process.env.SIPI_X402_PAY_TO_WALLET = oldWallet;
     if (oldFacilitator === undefined) delete process.env.AGENTMAIL_X402_FACILITATOR;
     else process.env.AGENTMAIL_X402_FACILITATOR = oldFacilitator;
+  }
+}
+
+{
+  const { handleRpc } = await import("../api/mcp-x402.mjs");
+  for (const lite of [false, true]) {
+    const out = await handleRpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-11-25" } }, {}, lite);
+    const instructions = out && out.result && out.result.instructions || "";
+    const sentence = instructions.split(/(?<=\.)\s+/).find((part) => part.includes('charged: "unknown"')) || "";
+    ok(sentence.includes("do not retry the payment") && sentence.includes("check the settlement later"),
+      "MCP initialize (" + (lite ? "lite" : "full") + "): explains charged unknown, do not retry payment, check later");
   }
 }
 
