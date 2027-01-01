@@ -7,7 +7,7 @@
 // route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed } from "./settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation } from "./settlement-transfer-proof.mjs";
 export { settlementTransaction } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor, shortServiceName } from "./x402-discovery-meta.mjs";
@@ -1380,6 +1380,9 @@ export async function servePaid(tool, req, res, deps = {}) {
     await record(503, { billed: "transaction_already_used", payer: null });
     return sendReplayAlreadyUsed(res);
   }
+  if (reservation.state === "invalid_signature") {
+    return paymentRequired("invalid_payment_signature", { detail: "local signature check failed" });
+  }
 
   const verified = await facilitator("verify", payRequirements);
   if (!verified.isValid) {
@@ -1465,7 +1468,9 @@ export async function servePaid(tool, req, res, deps = {}) {
     latency_ms: Date.now() - t0,
   });
   if (settled.success !== true) {
-    await releaseReplaySlot(reservation, env, fetchImpl);
+    const uncertainBeforeRelease = settleOutcomeUncertain(primarySettled) || settleOutcomeUncertain(settled);
+    if (uncertainBeforeRelease) keepReservationForReconciliation(reservation, settled, settled.payer || verified.payer);
+    else await releaseReplaySlot(reservation, env, fetchImpl);
     // Facilitator fault even after the fallback attempt: do NOT charge, do NOT
     // deliver paid content, and tell the buyer NOT to re-sign (spec v2 s.9) -
     // their authorization was verified, the settlement failure is on our side.

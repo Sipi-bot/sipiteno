@@ -2,6 +2,7 @@
 import { configuredPayTo } from "./pay-to.mjs";
 import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered } from "./billing-store.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
+import { recoverTypedDataAddress } from "viem";
 
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
@@ -167,20 +168,149 @@ export async function replayStoreUnavailable(env = process.env, fetchImpl = fetc
 
 
 const RESERVE_TIMEOUT_MS = 1500;
+const RELEASE_TIMEOUT_MS = 400;
 
-function reservationIdentity(payload, requirements) {
-  const network = String((requirements && requirements.network) || (payload && payload.network) || "");
+const NETWORK_ALIASES = { base: "eip155:8453", bsc: "eip155:56", celo: "eip155:42220" };
+const PERMIT2_ADDRESS = "0x000000000022D473030F116dDEE9F6B43aC78BA3";
+const CHAIN_IDS = { "eip155:8453": 8453, "eip155:56": 56, "eip155:42220": 42220 };
+const TOKEN_DOMAINS = {
+  "eip155:8453": { name: "USD Coin", version: "2" },
+  "eip155:42220": { name: "USDC", version: "2" },
+};
+
+export function canonicalNetwork(network) {
+  const value = String(network || "").trim().toLowerCase();
+  return NETWORK_ALIASES[value] || value;
+}
+
+// bytes32 / uint256 nonce -> 0x + 64 lowercase hex. Null if not an integer quantity.
+export function canonicalNonce(nonce) {
+  if (nonce == null) return null;
+  const text = String(nonce).trim();
+  let value;
+  try {
+    if (/^0x[0-9a-fA-F]+$/.test(text)) value = BigInt(text);
+    else if (/^[0-9]+$/.test(text)) value = BigInt(text);
+    else return null;
+  } catch {
+    return null;
+  }
+  if (value < 0n || value >= (1n << 256n)) return null;
+  return "0x" + value.toString(16).padStart(64, "0");
+}
+
+function signedParts(payload, requirements) {
   const inner = payload && payload.payload && typeof payload.payload === "object" ? payload.payload : null;
   const forwarded = sanitizeInnerPaymentPayload(inner, requirements ? innerSchemeForRequirements(requirements) : "either");
-  const signed = forwarded && (forwarded.authorization || forwarded.permit2Authorization);
-  if (!signed) return null;
-  const payer = address(signed.from);
+  if (!forwarded) return null;
+  if (forwarded.authorization) return { scheme: "eip3009", signed: forwarded.authorization, signature: forwarded.signature };
+  if (forwarded.permit2Authorization) return { scheme: "permit2", signed: forwarded.permit2Authorization, signature: forwarded.signature };
+  return null;
+}
+
+function reservationIdentity(payload, requirements) {
+  const network = canonicalNetwork((requirements && requirements.network) || (payload && payload.network) || "");
+  const parts = signedParts(payload, requirements);
+  if (!parts) return null;
+  const payer = address(parts.signed.from);
   if (!payer) return null;
-  const nonce = signed.nonce != null && String(signed.nonce) !== "" ? String(signed.nonce).toLowerCase() : null;
-  const sig = forwarded.signature ? String(forwarded.signature).toLowerCase() : null;
-  const id = nonce || sig;
-  if (!id) return null;
-  return "x402:reserve:" + network + ":" + payer + ":" + id;
+  const nonce = canonicalNonce(parts.signed.nonce);
+  if (!nonce) return null;
+  return "x402:reserve:" + network + ":" + parts.scheme + ":" + payer + ":" + nonce;
+}
+
+function chainIdOf(network) {
+  const canonical = canonicalNetwork(network);
+  if (CHAIN_IDS[canonical]) return CHAIN_IDS[canonical];
+  const m = /^eip155:([0-9]+)$/.exec(canonical);
+  return m ? Number(m[1]) : null;
+}
+
+// Local signature check before any reservation write. Returns true only when the
+// recovered signer is the claimed payer. Contract-wallet signatures (EIP-1271)
+// cannot be recovered offline and are treated as invalid here.
+export async function localSignatureValid(payload, requirements) {
+  try {
+    const parts = signedParts(payload, requirements);
+    if (!parts || typeof parts.signature !== "string" || !/^0x[0-9a-fA-F]+$/.test(parts.signature)) return false;
+    const payer = address(parts.signed.from);
+    const network = (requirements && requirements.network) || (payload && payload.network) || "";
+    const chainId = chainIdOf(network);
+    if (!payer || !chainId) return false;
+    const asset = requirements && requirements.asset;
+    let recovered;
+    if (parts.scheme === "eip3009") {
+      const a = parts.signed;
+      if (!address(a.to) || a.value == null || a.validAfter == null || a.validBefore == null || canonicalNonce(a.nonce) == null) return false;
+      const fallback = TOKEN_DOMAINS[canonicalNetwork(network)] || { name: "USD Coin", version: "2" };
+      const extra = requirements && requirements.extra && typeof requirements.extra === "object" ? requirements.extra : {};
+      recovered = await recoverTypedDataAddress({
+        domain: {
+          name: typeof extra.name === "string" && extra.name ? extra.name : fallback.name,
+          version: typeof extra.version === "string" && extra.version ? extra.version : fallback.version,
+          chainId,
+          verifyingContract: asset,
+        },
+        types: {
+          TransferWithAuthorization: [
+            { name: "from", type: "address" },
+            { name: "to", type: "address" },
+            { name: "value", type: "uint256" },
+            { name: "validAfter", type: "uint256" },
+            { name: "validBefore", type: "uint256" },
+            { name: "nonce", type: "bytes32" },
+          ],
+        },
+        primaryType: "TransferWithAuthorization",
+        message: {
+          from: a.from,
+          to: a.to,
+          value: BigInt(a.value),
+          validAfter: BigInt(a.validAfter),
+          validBefore: BigInt(a.validBefore),
+          nonce: canonicalNonce(a.nonce),
+        },
+        signature: parts.signature,
+      });
+    } else {
+      const a = parts.signed;
+      const permitted = a.permitted || {};
+      const witness = a.witness || {};
+      if (!address(permitted.token) || permitted.amount == null || !address(a.spender) || canonicalNonce(a.nonce) == null || a.deadline == null || !address(witness.to) || witness.validAfter == null) return false;
+      recovered = await recoverTypedDataAddress({
+        domain: { name: "Permit2", chainId, verifyingContract: PERMIT2_ADDRESS },
+        types: {
+          PermitWitnessTransferFrom: [
+            { name: "permitted", type: "TokenPermissions" },
+            { name: "spender", type: "address" },
+            { name: "nonce", type: "uint256" },
+            { name: "deadline", type: "uint256" },
+            { name: "witness", type: "Witness" },
+          ],
+          TokenPermissions: [
+            { name: "token", type: "address" },
+            { name: "amount", type: "uint256" },
+          ],
+          Witness: [
+            { name: "to", type: "address" },
+            { name: "validAfter", type: "uint256" },
+          ],
+        },
+        primaryType: "PermitWitnessTransferFrom",
+        message: {
+          permitted: { token: permitted.token, amount: BigInt(permitted.amount) },
+          spender: a.spender,
+          nonce: BigInt(canonicalNonce(a.nonce)),
+          deadline: BigInt(a.deadline),
+          witness: { to: witness.to, validAfter: BigInt(witness.validAfter) },
+        },
+        signature: parts.signature,
+      });
+    }
+    return address(recovered) === payer;
+  } catch {
+    return false;
+  }
 }
 
 // Reserve the signed payment before verify/settle. The insert is the lock.
@@ -189,29 +319,38 @@ function reservationIdentity(payload, requirements) {
 export async function reserveReplaySlot({ payload, requirements, env = process.env, fetch: fetchImpl = fetch }) {
   const storeConfigured = billingStoreKind(env) !== null;
   if (!replayStoreRequired(env) && !storeConfigured) return { state: "skipped" };
+  // Check the signature before any write, so an unsigned payload cannot reserve a victim's nonce.
+  if (!(await localSignatureValid(payload, requirements))) return { state: "invalid_signature" };
   if (!storeConfigured) return { state: "unavailable" };
   const key = reservationIdentity(payload, requirements);
-  if (!key) return { state: "unavailable", reason: "reservation_key_unavailable" };
+  if (!key) return { state: "invalid_signature", reason: "reservation_key_unavailable" };
+  const parts = signedParts(payload, requirements);
+  const payer = parts ? address(parts.signed.from) : null;
   try {
     const inserted = await within((signal) => reserveBillingEvent(env, key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
-    if (inserted === true) return { state: "reserved", key, held: true };
+    if (inserted === true) return { state: "reserved", key, held: true, payer };
     if (inserted === false) return { state: "already_used", key };
     return { state: "unavailable" };
   } catch (error) {
     const code = error && typeof error.code === "string" && /^[A-Za-z0-9_]{1,40}$/.test(error.code) ? error.code
       : error && error.message === "settlement_timeout" ? "timeout" : "error";
     console.error("[replay-store] reserve failed: " + code);
+    // The insert may have committed even though the response was lost. Delete it.
+    await releaseReplaySlot({ state: "reserved", key }, env, fetchImpl);
     return { state: "unavailable" };
   }
 }
 
 export async function releaseReplaySlot(reservation, env = process.env, fetchImpl = fetch) {
   if (!reservation || reservation.state !== "reserved" || !reservation.key) return;
-  try {
-    await within((signal) => releaseBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
-    reservation.state = "released";
-  } catch {
-    console.error("[replay-store] reservation release failed");
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      await within((signal) => releaseBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RELEASE_TIMEOUT_MS);
+      reservation.state = "released";
+      return;
+    } catch {
+      if (attempt === 2) console.error("[replay-store] reservation release failed twice; reconcile key " + reservation.key);
+    }
   }
 }
 
@@ -434,4 +573,14 @@ export async function readBaseChainReceipt(urls, tx, fetchImpl = fetch, headers 
     } catch (e) { last = e; }
   }
   throw last || new Error("all rpcs failed");
+}
+
+// Uncertain settlement: keep the reservation and record it for reconciliation.
+export function keepReservationForReconciliation(reservation, settled, payer) {
+  if (!reservation || reservation.state !== "reserved") return;
+  console.error("[replay-store] uncertain settle; reservation kept for reconciliation " + JSON.stringify({
+    key: reservation.key || null,
+    tx: settlementTransaction(settled) || null,
+    payer: payer || reservation.payer || null,
+  }));
 }

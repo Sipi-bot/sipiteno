@@ -481,20 +481,25 @@ export function getBillingStore(env = process.env, deps = {}) {
 }
 
 // Replay reservation uses the queries already registered for billing_events.
-// The insert is the reservation: billing_events has no status column, and no
-// UPDATE is registered, so a successful insert is the durable claim.
+// KV: the value is "pending" with a short expiry, then "delivered" with the long replay lifetime.
+// Postgres: billing_events has no status or expiry column. The event_id prefix carries the state:
+//   pending:<key> is the reservation, delivered:<key> is written on delivery.
+//   A delivered pending row is kept, so a later reservation of the same key conflicts without a read.
+export const PENDING_TTL_SECONDS = 120;
+export const DELIVERED_TTL_SECONDS = 604800;
+
 export async function reserveBillingEvent(env, event_id, fetchImpl, signal) {
   const sql = getSql(env, fetchImpl);
   if (sql) {
     const rows = await sql`
-        INSERT INTO public.billing_events (event_id) VALUES (${event_id})
+        INSERT INTO public.billing_events (event_id) VALUES (${"pending:" + event_id})
         ON CONFLICT (event_id) DO NOTHING
         RETURNING event_id`;
     return Boolean(rows && rows[0]);
   }
   const creds = kvCreds(env);
   if (!creds) throw new Error("replay_store_unavailable");
-  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "pending", "NX", "EX", 604800], signal);
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "pending", "NX", "EX", PENDING_TTL_SECONDS], signal);
   if (r == null) return false;
   if (r !== "OK") throw new Error("kv_invalid_set_response");
   return true;
@@ -503,7 +508,7 @@ export async function reserveBillingEvent(env, event_id, fetchImpl, signal) {
 export async function releaseBillingEvent(env, event_id, fetchImpl, signal) {
   const sql = getSql(env, fetchImpl);
   if (sql) {
-    await sql`DELETE FROM public.billing_events WHERE event_id = ${event_id}`;
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${"pending:" + event_id}`;
     return;
   }
   const creds = kvCreds(env);
@@ -512,12 +517,22 @@ export async function releaseBillingEvent(env, event_id, fetchImpl, signal) {
 }
 
 export async function markBillingEventDelivered(env, event_id, fetchImpl, signal) {
-  // Postgres: the reservation row is already the claim. No status column to update.
-  if (getSql(env, fetchImpl)) return true;
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const rows = await sql`
+        INSERT INTO public.billing_events (event_id) VALUES (${"delivered:" + event_id})
+        ON CONFLICT (event_id) DO NOTHING
+        RETURNING event_id`;
+    return Array.isArray(rows);
+  }
   const creds = kvCreds(env);
   if (!creds) return true;
-  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "delivered", "XX", "EX", 604800], signal);
-  return r === "OK" || r == null;
+  // XX: only promote a reservation that still exists. If the pending TTL already
+  // expired, recreate the delivered marker so the replay stays blocked.
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "delivered", "XX", "EX", DELIVERED_TTL_SECONDS], signal);
+  if (r === "OK") return true;
+  const again = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "delivered", "NX", "EX", DELIVERED_TTL_SECONDS], signal);
+  return again === "OK" || again == null;
 }
 
 // Read-only reachability check before a buyer can be charged.
