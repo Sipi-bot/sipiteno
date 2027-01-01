@@ -408,7 +408,7 @@
         "properties": {
           "domain": {
             "type": "string",
-            "description": "Shopify store domain, e.g. mudwtr.com"
+            "description": "Store domain to check (WooCommerce, Shopify or other), e.g. mudwtr.com"
           }
         },
         "required": [
