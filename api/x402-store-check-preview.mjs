@@ -1,6 +1,8 @@
 // Free preview for the paid store-check route: GET /api/x402-store-check-preview?domain=
 // Runs the real backend check for the requested domain (or the demo domain), returns a
 // truncated taste. No payment, nothing stored, rate limited. Paid endpoint is untouched.
+import { isRealResult } from "./_lib/store-check-result.mjs";
+
 const DEFAULT_DOMAIN = "mudwtr.com";
 const DOMAIN_RE = /^[a-z0-9.-]+\.[a-z]{2,}$/;
 const hits = new Map();
@@ -41,12 +43,13 @@ export default async function handler(req, res, deps = {}) {
   } catch (e) {
     result = { error: String((e && e.message) || e).slice(0, 140) };
   }
+  const wouldCharge = ok && isRealResult(result);
   const body = {
     preview: true,
     charged: false,
     domain,
-    would_charge: ok,
-    decision: ok ? "paid call would settle $0.05 with the full 6-question report" : `paid call would NOT be charged: backend unavailable`,
+    would_charge: wouldCharge,
+    decision: wouldCharge ? "paid call would settle $0.05 with the full 6-question report" : ok ? "paid call would NOT be charged: backend did not return a real result from the store" : "paid call would NOT be charged: backend unavailable",
     result: ok ? truncate(result) : result,
     paid_endpoint: "/api/x402-store-check",
     full_call: `GET /api/x402-store-check?domain=${domain}`,
