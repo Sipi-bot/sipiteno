@@ -7,7 +7,7 @@ import { CARD_PLANS, CARD_COMPLIANCE_SLUGS } from "../api/_lib/billing-config.mj
 import { PAID, toolList } from "../api/mcp-x402.mjs";
 import { timingSafeEqualStr } from "../api/_lib/partner-auth.mjs";
 
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
 

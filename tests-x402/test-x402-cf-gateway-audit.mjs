@@ -14,7 +14,7 @@ const goodPayload = () => ({
   resource: { url: "https://api.example.com/premium-data", description: "Premium data", mimeType: "application/json" },
   accepts: [{
     scheme: "exact", network: "eip155:8453", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    amount: "25000", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", maxTimeoutSeconds: 3600, extra: {},
+    amount: "25000", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", maxTimeoutSeconds: 3600, extra: {},
   }],
 });
 

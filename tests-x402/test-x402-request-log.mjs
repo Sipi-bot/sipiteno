@@ -168,7 +168,7 @@ test("gas-fees route emits one unpaid log line and unchanged 402", async (t) => 
   const { default: handler, TOOLS } = await import("../api/x402/[tool].mjs");
   const { servePaid } = await import("../api/_lib/x402-paid.mjs");
   const previous = process.env.SIPI_X402_PAY_TO_WALLET;
-  const wallet = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+  const wallet = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
   process.env.SIPI_X402_PAY_TO_WALLET = wallet;
   t.after(() => {
     if (previous === undefined) delete process.env.SIPI_X402_PAY_TO_WALLET;

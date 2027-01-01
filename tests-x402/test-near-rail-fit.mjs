@@ -25,7 +25,7 @@ ok("https ok", nearRailFitTool.validate({ url: "https://example.com/api/paid" })
 // extractRequirements: challenge body wins
 const bodyJson = JSON.stringify({
   x402Version: 2,
-  accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", maxTimeoutSeconds: 60 }],
+  accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", maxTimeoutSeconds: 60 }],
 });
 const ex1 = extractRequirements({ status: 402, bodyText: bodyJson, contentType: "application/json", payRequiredB64: "", wwwAuthenticate: "" });
 ok("body source", ex1.source === "challenge_body" && ex1.req.network === "eip155:8453" && ex1.x402Version === 2);
@@ -40,7 +40,7 @@ const ex3 = extractRequirements({ status: 402, bodyText: "", contentType: "text/
 ok("www source", ex3.source === "www_authenticate" && (ex3.req.payTo || ex3.req.payto).length === 42);
 
 // verdicts
-const goodEvidence = { status: 402, source: "challenge_body", acceptsCount: 1, x402Version: 2, req: { scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" } };
+const goodEvidence = { status: 402, source: "challenge_body", acceptsCount: 1, x402Version: 2, req: { scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" } };
 const v1 = nearRailFit({ url: "https://example.com/api" }, goodEvidence, NOW);
 ok("rail_fit", v1.verdict === "rail_fit" && v1.confidence === "high");
 ok("network normalized to base", v1.declared_network === "base" && v1.intents_settleable === true);

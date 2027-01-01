@@ -18,7 +18,7 @@ let passes = 0, fails = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
 
 const BSC_USDC = "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d";
-const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAY_TO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 
 // --- BSC USDC parsing (eip155:56, 18 decimals) ---
 {

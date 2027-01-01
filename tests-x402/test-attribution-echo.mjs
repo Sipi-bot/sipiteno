@@ -19,7 +19,7 @@ import {
 } from "../api/_lib/referral.mjs";
 import { injectionScreenTool } from "../api/_lib/x402tools/injection-screen.mjs";
 
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 let passes = 0, fails = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
 

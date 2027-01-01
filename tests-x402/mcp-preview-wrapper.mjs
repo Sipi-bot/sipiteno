@@ -6,7 +6,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, statSync } from "node:fs";
 
 export const PREVIEW = process.env.PREVIEW || "https://sipiteno-mqf7rfuay-sipiteno.vercel.app";
-export const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+export const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 // CWD must exist or spawn() fails with a misleading ENOENT on the binary.
 const DEFAULT_CWD = "/workspace/x402-api-factory-20261204/sipiteno-search";
 const CWD = existsSync(DEFAULT_CWD) && statSync(DEFAULT_CWD).isDirectory() ? DEFAULT_CWD : process.cwd();
