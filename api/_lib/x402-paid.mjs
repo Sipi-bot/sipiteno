@@ -21,6 +21,7 @@ import { capFetchTimeout } from "./x402tools/common.mjs";
 import { wrapFetch } from "./ssrf-guard.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
+import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -221,6 +222,70 @@ export function settleNeedsFacilitatorFallback(settled) {
   return cls === "facilitator_fault" || cls === "unknown";
 }
 
+// True when a settle attempt's outcome is UNCERTAIN: transport error/timeout,
+// a facilitator fault, or an unclassifiable failure. The buyer's authorization
+// was verified and settlement started, so the payment may or may not have gone
+// through. A definite buyer-side failure (insufficient_funds etc.) is NOT
+// uncertain: settlement never happened and nothing was charged.
+// Only these known rejection reasons establish that settlement did not charge
+// the buyer. Any other reason, including settlement_pending, is uncertain.
+const DEFINITE_SETTLE_REJECTIONS = new Set([
+  "insufficient_funds",
+  "insufficient_balance",
+  "invalid",
+  "invalid_payload",
+  "invalid_payment",
+  "invalid_payment_signature",
+  "invalid_payment_requirements",
+  "invalid_signature",
+  "invalid_scheme",
+  "invalid_network",
+  "invalid_x402_version",
+  "invalid_transaction",
+  "network_mismatch",
+  "unsupported_scheme",
+  "unsupported_network",
+  "payment_expired",
+  "authorization_expired",
+  "invalid_exact_evm_payload",
+  "invalid_exact_evm_payload_authorization_valid_before",
+  "invalid_exact_evm_payload_authorization_valid_after",
+  "invalid_exact_evm_payload_authorization_value",
+  "invalid_exact_evm_payload_recipient_mismatch",
+  "invalid_exact_evm_payload_signature",
+  "invalid_exact_evm_payload_insufficient_funds",
+  "invalid_exact_evm_payload_signature_address",
+  "invalid_payment_requirements_network",
+]);
+
+export function settleOutcomeUncertain(settled) {
+  if (settled && typeof settled === "object" && settled.success === true) return false;
+  if (!settled || typeof settled !== "object" || Array.isArray(settled)) return true;
+  if (settled.transportError) return true;
+  if (classifySettleFailure(settled) !== "buyer_error") return true;
+  if (settled.success !== false) return true;
+  const status = Number(settled.facilitatorHttpStatus);
+  if (status >= 500 || status === 408 || status === 429) return true;
+  if (settlementTransaction(settled)) return true;
+  const reason = typeof settled.errorReason === "string" && settled.errorReason.trim()
+    ? settled.errorReason.trim()
+    : (typeof settled.invalidReason === "string" ? settled.invalidReason.trim() : "");
+  if (!DEFINITE_SETTLE_REJECTIONS.has(reason)) return true;
+  const blob = [reason, settled.errorMessage, settled.invalidMessage, settled.detail, settled.status]
+    .filter((v) => typeof v === "string").join(" ");
+  if (/pending|processing|in[_ -]?progress|timeout|timed[ _-]?out|unknown|submitted|broadcast/i.test(blob)) return true;
+  return false;
+}
+
+// Facilitators may report the settlement transaction under any of these fields.
+export function settlementTransaction(settled) {
+  if (!settled || typeof settled !== "object") return null;
+  for (const value of [settled.transaction, settled.txHash, settled.transaction_hash]) {
+    if (value) return value;
+  }
+  return null;
+}
+
 // Fallback order (env X402_FACILITATOR_ORDER=payai,roundhouse,cdp), default
 // payai -> roundhouse -> cdp. Unknown ids are dropped; empty/invalid config
 // falls back to the default order.
@@ -262,7 +327,7 @@ function noteFacilitatorSuccess(id) {
   FACILITATOR_SUCCESS.set(id, (FACILITATOR_SUCCESS.get(id) || 0) + 1);
 }
 function recordSettleOutcome(id, settled) {
-  if (id && settled && settled.success) noteFacilitatorSuccess(id);
+  if (id && settled && settled.success === true) noteFacilitatorSuccess(id);
 }
 
 function b64url(buf) {
@@ -1231,19 +1296,32 @@ export async function servePaid(tool, req, res, deps = {}) {
   const payerAccepted = payload.accepted && typeof payload.accepted === "object" ? payload.accepted : null;
   const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
   const payRequirements = (Array.isArray(challenge.accepts) ? challenge.accepts : [requirements]).find((a) => a && a.network === payerNetwork) || requirements;
-  if ((payload.x402Version || 2) >= 2) {
-    if (!payload.resource) payload.resource = resource;
-    payload.extensions = { ...(payload.extensions || {}) };
-    // Resource-server-only extensions (sign-in-with-x free tier) must not reach the
-    // facilitator: CDP verify rejects the whole payment when an unsupported extension
-    // is present (observed 2026-12-08: source-search paid calls failed on prod while
-    // payai accepted the same payload). Keep only facilitator-safe ones (bazaar).
-    for (const k of Object.keys(payload.extensions)) {
-      if (k !== "bazaar") delete payload.extensions[k];
-    }
-    if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
-  }
+  // Never forward buyer-supplied resource data or extensions to a facilitator:
+  // facilitatorPayload() below rebuilds paymentPayload from an allowlist with
+  // the server's own resource and bazaar discovery metadata only.
 
+  // Applies to v1 and v2, verification, settlement and fallback facilitators.
+  // Allowlist: only the payment protocol fields needed to pay (x402Version,
+  // scheme, network, the signed inner payload, and the server's selected
+  // payment requirements when the buyer echoed `accepted`) plus the server's
+  // own resource and bazaar discovery metadata (v2 only; v1 sends no
+  // extensions). Buyer-supplied resource, description, mimeType, metadata,
+  // bazaar, extensions and arbitrary top-level fields never reach a
+  // facilitator. The signed inner payload is forwarded through sanitizeInnerPaymentPayload()
+  // (signature + authorization only; buyer metadata is dropped at every level).
+  function facilitatorPayload() {
+    const v = Number(payload.x402Version || 2) === 1 ? 1 : 2;
+    const out = { x402Version: v };
+    if (typeof payload.scheme === "string" && payload.scheme) out.scheme = payRequirements.scheme;
+    if (typeof payload.network === "string" && payload.network) out.network = ["base", "bsc", "celo"].includes(payload.network) && v === 1 ? payload.network : payRequirements.network;
+    if (payload.payload && typeof payload.payload === "object") out.payload = sanitizeInnerPaymentPayload(payload.payload, innerSchemeForRequirements(payRequirements));
+    if (v >= 2) {
+      if (payload.accepted && typeof payload.accepted === "object") out.accepted = payRequirements;
+      out.resource = resource;
+      out.extensions = { bazaar };
+    }
+    return out;
+  }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
     const railReqs = reqs || requirements;
@@ -1271,13 +1349,24 @@ export async function servePaid(tool, req, res, deps = {}) {
       const r = await fetchImpl(facUrl + "/" + endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: railReqs }),
+        body: JSON.stringify({
+          x402Version: Number(payload.x402Version || 2) === 1 ? 1 : 2,
+          paymentPayload: facilitatorPayload(),
+          paymentRequirements: railReqs,
+        }),
         signal: AbortSignal.timeout(25000),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
       if (ext) lastExtensionResponses = ext;
       const text = await r.text();
-      try { return JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      if (endpoint !== "settle") return parsed;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return { transportError: "facilitator_http_" + r.status, detail: "malformed settlement response" };
+      }
+      // Record the actual HTTP status for settlement response classification.
+      return { ...parsed, facilitatorHttpStatus: r.status };
     } catch (e) {
       return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
     }
@@ -1329,10 +1418,15 @@ export async function servePaid(tool, req, res, deps = {}) {
       : USE_CDP ? "cdp" : "payai";
   const facilitatorsTried = [primaryFacilitatorId];
   recordSettleOutcome(primaryFacilitatorId, settled);
+  const primarySettled = settled;
   const payloadAgnostic = payRequirements.network === BASE_CHAIN
     && exactBasePayloadFacilitatorAgnostic(payload, payRequirements);
-  const primaryNeedsFallback = settleNeedsFacilitatorFallback(settled)
-    || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled));
+  const primaryAlreadySubmitted = settled.success !== true && (
+    /pending|processing|in[_ -]?progress/i.test(String(settled.errorReason || settled.invalidReason || settled.status || ""))
+    || Boolean(settlementTransaction(settled))
+  );
+  const primaryNeedsFallback = !primaryAlreadySubmitted && (settleNeedsFacilitatorFallback(settled)
+    || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled)));
   if (primaryNeedsFallback && payloadAgnostic) {
     const fallbackId = nextFallbackFacilitator(primaryFacilitatorId, env);
     if (fallbackId) {
@@ -1342,32 +1436,42 @@ export async function servePaid(tool, req, res, deps = {}) {
       if (fallback && (fallback.success || fallback.errorReason || fallback.transportError)) settled = fallback;
     }
   }
-  await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });
-  x402Track(settled.success ? "x402_settled" : "x402_settle_failed", {
+  await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: settled.success === true, error: settled.success === true ? null : "settle_failed" });
+  x402Track(settled.success === true ? "x402_settled" : "x402_settle_failed", {
     tool: tool.slug,
     payer: settled.payer || verified.payer || null,
     amount: tool.priceLabel,
     network: settled.network || BASE_CHAIN,
-    tx: settled.transaction || null,
+    tx: settled.success === true ? (settled.transaction || null) : settlementTransaction(settled),
     latency_ms: Date.now() - t0,
   });
-  if (!settled.success) {
+  if (settled.success !== true) {
     // Facilitator fault even after the fallback attempt: do NOT charge, do NOT
     // deliver paid content, and tell the buyer NOT to re-sign (spec v2 s.9) -
     // their authorization was verified, the settlement failure is on our side.
     const stillFacilitatorFault = settleNeedsFacilitatorFallback(settled)
       || (payloadAgnostic && cdpSettleNeedsPayaiFallback(settled));
-    if (stillFacilitatorFault) {
+    // If ANY settlement attempt had an uncertain outcome and none succeeded,
+    // the buyer may have been charged: report charged:"unknown" (never false)
+    // and keep the do-not-re-sign guidance, even when the last attempt failed
+    // with a definite buyer-side error.
+    const uncertainSettle = settleOutcomeUncertain(primarySettled) || settleOutcomeUncertain(settled);
+    if (stillFacilitatorFault || uncertainSettle) {
       await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: null, settled: false, error: "facilitator_unavailable" });
       x402Track("x402_facilitator_fault", { tool: tool.slug, payer: settled.payer || verified.payer || null, facilitators_tried: facilitatorsTried.join(","), latency_ms: Date.now() - t0 });
       await record(503, { billed: "facilitator_fault", payer: settled.payer || verified.payer });
       res.setHeader("Retry-After", "60");
+      // Settlement already started and its outcome is uncertain (facilitator
+      // fault/timeout after verification): charged is "unknown", not false -
+      // the buyer may or may not have been charged. Never invite a re-sign.
       return res.status(503).json({
         x402Version: 2,
         error: "Facilitator unavailable",
         code: "facilitator_unavailable",
+        charged: "unknown",
         retry_after: 60,
         note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        ...((settlementTransaction(primarySettled) || settlementTransaction(settled)) ? { transaction: settlementTransaction(primarySettled) || settlementTransaction(settled) } : {}),
         facilitators_tried: facilitatorsTried,
         facilitator_success_counts: facilitatorSuccessCounts(),
         detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
