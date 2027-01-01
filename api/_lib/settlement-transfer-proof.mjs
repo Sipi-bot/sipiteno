@@ -20,10 +20,28 @@ function nonEmpty(o) {
   return o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length > 0;
 }
 
+function hasScalar(o, keys) {
+  return o && typeof o === "object" && !Array.isArray(o) &&
+    keys.some((k) => k in o && (typeof o[k] === "string" || typeof o[k] === "number"));
+}
+
+// x402 exact EVM: EIP-3009 payer is authorization.from.
+// Permit2 payer (the token owner) is permit2Authorization.from.
+// The spender is the x402 Permit2 proxy, not the payer.
 export function settlementPayer(payload, verified) {
   const inner = payload && payload.payload;
-  const auth = inner && nonEmpty(inner.authorization) ? inner.authorization : null;
-  const permit = inner && nonEmpty(inner.permit2Authorization) ? inner.permit2Authorization : null;
+  let auth = inner && nonEmpty(inner.authorization) ? inner.authorization : null;
+  let permit = inner && nonEmpty(inner.permit2Authorization) ? inner.permit2Authorization : null;
+  if (auth && permit) {
+    // The facilitator filter drops a second authorization that contains none of
+    // the signed fields. Read the same single authorization that was forwarded.
+    const authSigned = hasScalar(auth, ["from", "to", "value", "validAfter", "validBefore", "nonce"]);
+    const permitSigned = hasScalar(permit, ["from", "spender", "nonce", "deadline"]) ||
+      hasScalar(permit.permitted, ["token", "amount"]) ||
+      hasScalar(permit.witness, ["to", "validAfter"]);
+    if (authSigned && !permitSigned) permit = null;
+    else if (permitSigned && !authSigned) auth = null;
+  }
   if (auth && permit) return null;
   const signed = auth || permit;
   const payer = address(signed ? signed.from : verified && verified.payer);

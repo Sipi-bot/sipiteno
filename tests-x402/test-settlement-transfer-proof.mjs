@@ -241,6 +241,8 @@ async function call(gate, scenario, options = {}) {
   const res = response();
   const network = options.network || "eip155:8453";
   const p = payment(gate === "store" ? "50000" : gate === "research" ? "50000000" : "5000", network, options.permit2);
+  if (options.extraInner) Object.assign(p.payload, options.extraInner);
+  if (options.mutateInner) options.mutateInner(p.payload);
   const headers = { "payment-signature": Buffer.from(JSON.stringify(p)).toString("base64") };
   const deps = { fetch: mockFetch, env: { ...(options.env || env), ...storageEnv(options.storage) }, lookup };
   if (options.env) Object.assign(process.env, options.env);
@@ -594,6 +596,72 @@ await check("paid functions have an explicit matching maxDuration", async () => 
     assert.equal(config.functions[file]?.maxDuration, 30, file);
   }
 });
+
+
+// #149 forwards only signed inner fields. Its filter ignores a second authorization
+// containing no signed fields; payer extraction must select the same authorization.
+for (const gate of ["http", "store", "research", "mcp"]) {
+  for (const permit2 of [false, true]) {
+    const kind = permit2 ? "Permit2" : "EIP-3009";
+    const otherKind = permit2 ? "authorization" : "permit2Authorization";
+    await check(gate + ": " + kind + " ignores discarded second authorization and extra metadata", async () => {
+      for (const discarded of [{}, { metadata: "ignored" }, { from: ["array"], permitted: {}, witness: { to: { nested: true } } }]) {
+        const out = await call(gate, "correct", {
+          permit2,
+          extraInner: { [otherKind]: discarded, metadata: { buyer: true } },
+          mutateInner: (inner) => {
+            const signed = permit2 ? inner.permit2Authorization : inner.authorization;
+            signed.owner = RELAYER;
+            signed.spender = RELAYER;
+            signed.metadata = { ignored: true };
+          },
+        });
+        if (gate === "mcp") assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
+        else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+      }
+    });
+
+    await check(gate + ": " + kind + " rejects transfers from a payer other than the signed from", async () => {
+      const out = await call(gate, "correct", {
+        permit2,
+        mutateInner: (inner) => {
+          const signed = permit2 ? inner.permit2Authorization : inner.authorization;
+          signed.from = OTHER;
+          signed.owner = PAYER;
+          signed.spender = PAYER;
+        },
+      });
+      if (gate === "mcp") {
+        assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+        assert.equal(out.mcp.structuredContent.http_status, 503);
+        assert.equal(out.mcp.structuredContent.charged, "unknown");
+      } else {
+        assertWithheld(out.res);
+        assert.equal(out.res.body.detail, "invalid_payer");
+      }
+    });
+  }
+}
+
+for (const gate of ["http", "store", "research"]) {
+  await check(gate + ": two signed authorization formats remain rejected", async () => {
+    const { res } = await call(gate, "correct", {
+      extraInner: { permit2Authorization: { from: PAYER, permitted: { token: USDC, amount: "5000" } } },
+    });
+    assertWithheld(res);
+    assert.equal(res.body.detail, "invalid_payer");
+
+    const missing = await call(gate, "correct", {
+      permit2: true,
+      mutateInner: (inner) => {
+        delete inner.permit2Authorization.from;
+        inner.permit2Authorization.owner = PAYER;
+      },
+    });
+    assertWithheld(missing.res);
+    assert.equal(missing.res.body.detail, "invalid_payer");
+  });
+}
 
 console.log("settlement transfer proof: " + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
