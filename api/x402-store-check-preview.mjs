@@ -2,7 +2,8 @@
 // Runs the real backend check for the requested domain (or the demo domain), returns a
 // truncated taste. No payment, nothing stored, rate limited. Paid endpoint is untouched.
 import { runAgenticHealth, isValidStoreDomain, AUDIT_DEADLINE_MS } from "./_lib/store-agentic-health.mjs";
-import { storeReached, mergeStoreResult } from "./x402-store-check.mjs";
+import { storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
+import { mergeStoreResult } from "./x402-store-check.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const DOMAIN_RE = /^[a-z0-9.-]+\.[a-z]{2,}$/;
@@ -50,8 +51,8 @@ export default async function handler(req, res, deps = {}) {
     result = { error: String((e && e.message) || e).slice(0, 140) };
   }
   const health = await runAgenticHealth(domain, { fetch: fetchImpl, lookup: deps.lookup, deadlineAt }).catch((e) => ({ reachable: false, error: String((e && e.message) || e).slice(0, 80) }));
-  const ok = storeReached(result, health);
-  if (ok) result = mergeStoreResult(domain, result, health, { answered: backendAnswered });
+  const wouldCharge = storeCheckWouldCharge(result, health);
+  if (wouldCharge) result = mergeStoreResult(domain, result, health, { answered: backendAnswered });
   else if (result && typeof result === "object") {
     result = { ...result, agentic_health: { status: "unavailable", error: (health && health.error) || null } };
   }
@@ -59,9 +60,9 @@ export default async function handler(req, res, deps = {}) {
     preview: true,
     charged: false,
     domain,
-    would_charge: ok,
-    decision: ok ? "paid call would settle $0.05 with the policy answers and the agentic health checklist" : "paid call would NOT be charged: neither the store's Shopify agent endpoint nor real store content on its homepage could be read" + (health && health.error ? " (" + health.error + ")" : ""),
-    result: ok ? truncate(result) : result,
+    would_charge: wouldCharge,
+    decision: wouldCharge ? "paid call would settle $0.05 with the policy answers and the agentic health checklist" : "paid call would NOT be charged: neither the store's Shopify agent endpoint nor real store content on its homepage could be read" + (health && health.error ? " (" + health.error + ")" : ""),
+    result: wouldCharge ? truncate(result) : result,
     paid_endpoint: "/api/x402-store-check",
     full_call: `GET /api/x402-store-check?domain=${domain}`,
   };

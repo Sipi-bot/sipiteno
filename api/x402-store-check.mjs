@@ -6,6 +6,7 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
+import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
@@ -72,21 +73,27 @@ export function cdpJwt(keyId, keySecret, method, host, path) {
   return signingInput + "." + b64url(sig);
 }
 
-// A check counts as a real result only if the backend answered and reached the store for at least one question.
-export function isRealResult(result) {
-  if (!result || typeof result !== "object" || !Array.isArray(result.questions) || result.questions.length === 0) return false;
-  return result.questions.some((q) => q && typeof q === "object" && q.verdict && q.verdict !== "error");
+export { isRealResult };
+
+function unreachableBody(result, domain) {
+  const r = result && typeof result === "object" ? result : {};
+  const questions = Array.isArray(r.questions) ? r.questions : [];
+  return {
+    error: "store_unreachable",
+    charged: false,
+    note: "neither the store's Shopify agent endpoint nor real store content on its public homepage could be reached, so no payment was taken",
+    domain: r.domain || domain,
+    checked_at: r.checked_at || null,
+    details: questions.map((q) => ({ key: q?.key, answer: q?.answer })),
+  };
 }
 
 
-// Shared charge rule for every rail (x402 Base, BSC, Celo, Tempo) and the free preview:
-// Shopify Storefront MCP answers (backend) OR a homepage that is real store content.
-// agentic.reachable is true only for a 2xx homepage with content that is not an empty,
-// challenge, parked or maintenance page. A WooCommerce store has no /api/mcp, so the
-// backend alone reports every question as error.
+// Kept for existing callers/tests: delegates to the shared rule in store-check-result.mjs.
 export function storeReached(backend, agentic) {
-  return Boolean(isRealResult(backend) || (agentic && agentic.reachable));
+  return storeCheckWouldCharge(backend, agentic);
 }
+export { storeCheckWouldCharge };
 
 export function mergeStoreResult(domain, backend, agentic, backendMeta = null) {
   const base = backend && typeof backend === "object" && Array.isArray(backend.questions)
@@ -375,15 +382,9 @@ export default async function handler(req, res, deps = {}) {
       await record(502, { billed: "tempo-unpaid", payer: null });
       return res.status(502).json({ error: "store_check_unavailable", charged: false, rail: "tempo:4217", note: "no payment was taken: settlement happens only after a successful response; please retry", backend_status: backendStatus || null });
     }
-    if (!storeReached(backend, agentic)) {
+    if (!storeCheckWouldCharge(backend, agentic)) {
       await record(424, { billed: "tempo-unpaid", payer: null });
-      return res.status(424).json({
-        error: "store_unreachable",
-        charged: false,
-        rail: "tempo:4217",
-        note: "neither the store's Shopify agent endpoint nor its public homepage could be reached, so no payment was taken",
-        domain,
-      });
+      return res.status(424).json({ ...unreachableBody(backend, domain), rail: "tempo:4217" });
     }
     const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
     const tempoPaid = await verifyTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
@@ -480,16 +481,9 @@ export default async function handler(req, res, deps = {}) {
     await record(502, { billed: "paid", payer: verified.payer });
     return res.status(502).json({ error: "store_check_unavailable", charged: false, note: "no payment was taken; please retry", backend_status: backendStatus || null });
   }
-  if (!storeReached(backend, agentic)) {
+  if (!storeCheckWouldCharge(backend, agentic)) {
     await record(424, { billed: "paid", payer: verified.payer });
-    return res.status(424).json({
-      error: "store_unreachable",
-      charged: false,
-      note: "neither the store's Shopify agent endpoint nor its public homepage could be reached, so no payment was taken",
-      domain: (backend && backend.domain) || domain,
-      checked_at: (backend && backend.checked_at) || null,
-      details: backendShaped ? backend.questions.map((q) => ({ key: q.key, answer: q.answer })) : [],
-    });
+    return res.status(424).json(unreachableBody(backend, domain));
   }
   const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 

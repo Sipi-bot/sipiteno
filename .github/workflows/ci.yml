@@ -60,6 +60,8 @@ jobs:
         run: node tests-x402/test-bazaar-header.mjs
       - name: Base PayAI facilitator tests
         run: node tests-x402/test-base-facilitator.mjs
+      - name: Store Check charge gate tests
+        run: node tests-x402/test-store-check-charge-gate.mjs
       - name: Base PayAI maintenance window tests
         run: node tests-x402/test-payai-window.mjs
       - name: Discovery facilitator tests
