@@ -162,52 +162,56 @@ export const preflightTool = {
     required: ["url", "verdict", "flags", "http_status"],
   },
   outputExample: {
-      "url": "https://sipiteno.com/api/x402-store-check",
-      "checked_at": "2026-12-14T12:48:53.809Z",
-      "http_status": 402,
-      "method_used": "GET",
-      "latency_ms": 730,
-      "verdict": "allow",
-      "flags": [],
-      "x402_version": 2,
-      "challenge_in_header": true,
-      "service_name": "Sipiteno Store Check",
-      "description": "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score.",
-      "has_bazaar_metadata": true,
-      "cheapest_usdc_option": {
+    "url": "https://example.com/api",
+    "checked_at": "2027-01-01T18:56:00.057Z",
+    "http_status": 402,
+    "method_used": "GET",
+    "latency_ms": 5,
+    "verdict": "warn",
+    "flags": [
+      "not_listed_in_coinbase_bazaar"
+    ],
+    "x402_version": 2,
+    "challenge_in_header": true,
+    "has_mpp_challenge": false,
+    "service_name": "Example API",
+    "description": "Example paid API",
+    "has_bazaar_metadata": false,
+    "cheapest_usdc_option": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "asset_is_usdc": true,
+      "amount_atomic": "10000",
+      "price_usd": 0.01,
+      "pay_to": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+      "testnet": false,
+      "max_timeout_seconds": 60
+    },
+    "accepts": [
+      {
         "scheme": "exact",
         "network": "eip155:8453",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "asset_is_usdc": true,
-        "amount_atomic": "50000",
-        "price_usd": 0.05,
+        "amount_atomic": "10000",
+        "price_usd": 0.01,
         "pay_to": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
         "testnet": false,
         "max_timeout_seconds": 60
-      },
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "asset_is_usdc": true,
-          "amount_atomic": "50000",
-          "price_usd": 0.05,
-          "pay_to": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
-          "testnet": false,
-          "max_timeout_seconds": 60
-        }
-      ],
-      "bazaar": {
-        "checked": true,
-        "listed": true,
-        "merchant_resources": 244,
-        "payers_30d": 5,
-        "calls_30d": 5,
-        "last_called_at": "2026-12-14T00:40:42.369Z"
-      },
-      "note": "Read-only check of the unpaid 402. Usage numbers come from the Coinbase x402 Bazaar and count only payments settled through the Coinbase facilitator."
+      }
+    ],
+    "bazaar": {
+      "checked": true,
+      "listed": false,
+      "truncated": false,
+      "merchant_resources": 0,
+      "payers_30d": null,
+      "calls_30d": null,
+      "last_called_at": null
     },
+    "note": "Read-only check of the unpaid 402. Usage numbers come from the Coinbase x402 Bazaar and count only payments settled through the Coinbase facilitator."
+  },
   validate(q) {
     const p = parsePublicUrl(q.url);
     if (!p.ok) return { ok: false, error: p.error, hint: "pass ?url=https://host/path of the x402 endpoint" };

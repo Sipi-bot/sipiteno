@@ -71,8 +71,12 @@ export const fatcaGiinCheckTool = {
   serviceName: "Sipiteno FATCA GIIN Check",
   tags: ["fatca", "giin", "irs", "ffi", "kyc", "kyb", "onboarding", "compliance"],
   description: "FATCA GIIN check by Sipiteno: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
-  params: { giin: { description: "FATCA GIIN, e.g. 09XCEX.00000.LE.826" } },
+  params: {
+    giin: { description: "FATCA GIIN, e.g. 09XCEX.00000.LE.826" },
+    id: { description: "Alias for giin; used when giin is absent" },
+  },
   required: ["giin"],
+  inputRequiredAnyOf: ["giin", "id"],
   exampleInput: { giin: "09XCEX.00000.LE.826" },
   exampleQuery: { giin: "09XCEX.00000.LE.826" },
   outputSchema: {

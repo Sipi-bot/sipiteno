@@ -17,10 +17,6 @@ export default function ChecklistCapture() {
       setError("Enter a work email.");
       return;
     }
-    if (!consent) {
-      setError("Please confirm you want the checklist and occasional notes.");
-      return;
-    }
     setError("");
     setStatus("sending");
     const utm = getUtms();
@@ -33,8 +29,9 @@ export default function ChecklistCapture() {
           companyName: siteUrl.trim() || "(checklist)",
           email: email.trim(),
           service: "lead-magnet-checklist-12pt",
-          message: `LEAD MAGNET: 12-point Agent-Ready checklist request. URL: ${siteUrl.trim() || "(none)"}. Consent: yes. Automated nurture is off.`,
-          honeypot: "",
+          message: "LEAD MAGNET: 12-point Agent-Ready checklist request. Automated nurture is off.",
+          marketing_consent: consent,
+          honeypot: honeypot,
           utm_source: utm.utm_source || "",
           utm_medium: utm.utm_medium || "",
           utm_campaign: utm.utm_campaign || "",
@@ -70,7 +67,7 @@ export default function ChecklistCapture() {
           .
         </p>
       ) : (
-        <form onSubmit={onSubmit} className="space-y-3">
+        <form method="post" action="/api/contact" onSubmit={onSubmit} className="space-y-3">
           <input
             type="text"
             name="honeypot"
@@ -107,8 +104,9 @@ export default function ChecklistCapture() {
               onChange={(e) => setConsent(e.target.checked)}
               className="mt-1"
             />
-            <span>Send me the 12-point checklist and occasional agent-readiness notes. Unsubscribe anytime.</span>
+            <span>Optional: send me occasional notes. Not required to get the checklist.</span>
           </label>
+          <p className="text-sm text-muted-foreground">See our <a className="underline" href="/privacy">privacy policy</a>.</p>
           {error && <p className="text-sm text-destructive">{error}</p>}
           <button
             type="submit"

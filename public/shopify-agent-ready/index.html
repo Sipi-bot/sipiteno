@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shopify AI Agent-Readiness Audit: Can Agents Answer for Your Store? | Sipiteno</title>
+<title>Shopify AI Agent-Readiness Audit for Shopify Shell Stores | Sipiteno</title>
 <link rel="stylesheet" href="/ux.css">
-<meta name="description" content="14-point audit of what AI shopping agents (ChatGPT, Gemini, Copilot) actually hear when they ask your Shopify store pre-purchase questions. Written report in 5 business days. EUR 149.">
+<meta name="description" content="Built your store with Shopify Shell? 14-point audit of what AI shopping agents (ChatGPT, Gemini, Copilot) actually hear when they ask your Shopify store pre-purchase questions. Written report in 5 business days. EUR 149.">
 <link rel="canonical" href="https://sipiteno.com/shopify-agent-ready">
 <link rel="alternate" hreflang="en" href="https://sipiteno.com/shopify-agent-ready">
 <link rel="alternate" hreflang="en-US" href="https://sipiteno.com/shopify-agent-ready">
@@ -26,7 +26,11 @@ h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}
 h1 span{background:linear-gradient(135deg,#00d4aa,#2deec0);-webkit-background-clip:text;background-clip:text;color:transparent}
 p.lead{color:#94a3b8;font-size:1.08rem;margin:0 0 28px}
 .card{background:#101b2e;border:1px solid #1e293b;border-radius:16px;padding:28px;margin-bottom:24px}
-.card h2{margin:0 0 14px;font-size:1.25rem}
+.card h2,#shopify-shell-guarantee h3{margin:0 0 14px;font-size:1.25rem}
+@media (max-width:768px){
+#shopify-shell{padding:20px 12px}
+#shopify-shell-guarantee{padding:16px 12px}
+}
 ul{margin:0;padding-left:20px}
 li{margin-bottom:9px}
 .price{font-size:2rem;font-weight:800;color:#2deec0;margin:0}
@@ -44,6 +48,19 @@ b.g{color:#2deec0}
 <main>
 <h1>Shopify <span>AI Agent-Readiness Audit</span></h1>
 <p class="lead">Millions of shoppers now ask ChatGPT, Gemini and Copilot what to buy. The answers are built from facts Shopify publishes about your store. This audit shows you exactly what agents hear when they ask your store about shipping cutoffs, return windows, and checkout facts, and what to fix so agents can answer them.</p>
+
+<div class="card" id="shopify-shell">
+<h2>Built your store with Shopify Shell? Check what AI buyers actually see.</h2>
+<p>Shopify launched Shell on 21 Dec 2026, included with every plan. Its agents build apps and pages on live store data, and changes are staged as drafts by default. Shopify itself says "expect fast updates and sharp edges". We run the 12 checks from the outside, the way an AI buyer does, and show you what it hears.</p>
+<p class="small">Source: <a class="free" href="https://www.shopify.com/news/introducing-shell">Shopify's announcement of Shell</a></p>
+<div class="card" id="shopify-shell-guarantee">
+<h3><b class="g">Guarantee</b></h3>
+<p><b class="g">If we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions.</b></p>
+<p>This guarantee covers both the EUR 149 audit and the EUR 49 Express Scan.</p>
+</div>
+<div><a class="cta" href="https://buy.stripe.com/7sYdR8cFd4ladIO9I40x21c">Order the Express Scan - EUR 49</a></div>
+<div><a class="cta" href="https://buy.stripe.com/bJebJ0cFd6tibAG3jG0x20W">Order the audit - EUR 149</a></div>
+</div>
 
 <div class="card">
 <h2>The two questions we check first</h2>
@@ -87,7 +104,7 @@ b.g{color:#2deec0}
 <div class="card">
 <p class="price">EUR 149</p>
 <p class="small">One-time. Written report in 5 business days from order. No subscription, no upsell.</p>
-<p class="small"><strong>Guarantee:</strong> if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions. This guarantee covers both the EUR 149 audit and the EUR 49 Express Scan.</p>
+<p id="audit-guarantee"><b class="g">Guarantee: if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions. This guarantee covers both the EUR 149 audit and the EUR 49 Express Scan.</b></p>
 <a class="cta" href="https://buy.stripe.com/bJebJ0cFd6tibAG3jG0x20W">Order the audit</a>
 </div>
 
@@ -112,13 +129,15 @@ b.g{color:#2deec0}
 <div class="card" id="checklist">
 <h2>Free 12-Point Agent-Ready Store and API Checklist (2027 Edition)</h2>
 <p class="small">The 12 live checks we run on Shopify stores and x402/MCP APIs, with copy-paste curl commands. After submit, the checklist opens immediately. Automated nurture email stays off.</p>
-<form data-lead-magnet>
+<form data-lead-magnet data-consent-optional method="post" action="/api/contact">
+  <input type="hidden" name="service" value="lead-magnet-checklist-12pt">
   <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <p><label>Work email<br><input name="email" type="email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0a1220;color:#e2e8f0"></label></p>
   <p><label>Store or API URL (optional)<br><input name="site_url" type="text" style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0a1220;color:#e2e8f0"></label></p>
-  <p class="small"><label><input type="checkbox" name="consent"> Send me the 12-point checklist and occasional agent-readiness notes. Unsubscribe anytime.</label></p>
+  <p class="small"><label><input type="checkbox" name="marketing_consent" value="yes"> Optional: send me occasional notes. Not required to get the checklist.</label></p>
   <button class="cta" type="submit" style="border:0;cursor:pointer">Get the checklist</button>
   <p class="small" data-lead-msg></p>
+  <p class="small" style="font-size:.85rem">See our <a href="/privacy" style="color:inherit;text-decoration:underline">privacy policy</a>.</p>
 </form>
 <p class="small" data-lead-done style="display:none">Checklist ready: <a class="free" href="/agent-ready-checklist">open the 12-point checklist</a>.</p>
 </div>

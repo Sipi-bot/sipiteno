@@ -116,13 +116,15 @@ footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#7171
 <div class="kitline" id="checklist">
 <strong>Free 12-Point Agent-Ready Store and API Checklist (2027 Edition)</strong>
 <p>The 12 live checks we run on Shopify stores and x402/MCP APIs. After submit, the checklist opens immediately. Automated nurture email stays off.</p>
-<form data-lead-magnet>
+<form data-lead-magnet data-consent-optional method="post" action="/api/contact">
+  <input type="hidden" name="service" value="lead-magnet-checklist-12pt">
   <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <p><label>Work email<br><input name="email" type="email" required style="width:100%;max-width:420px;padding:10px;border-radius:8px;border:1px solid #94a3b8"></label></p>
   <p><label>Store or API URL (optional)<br><input name="site_url" type="text" style="width:100%;max-width:420px;padding:10px;border-radius:8px;border:1px solid #94a3b8"></label></p>
-  <p><label><input type="checkbox" name="consent"> Send me the 12-point checklist and occasional agent-readiness notes. Unsubscribe anytime.</label></p>
+  <p><label><input type="checkbox" name="marketing_consent" value="yes"> Optional: send me occasional notes. Not required to get the checklist.</label></p>
   <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;background:#0f766e;color:#fff;font-weight:700;cursor:pointer">Get the checklist</button>
   <p data-lead-msg></p>
+  <p class="small" style="font-size:.85rem">See our <a href="/privacy" style="color:inherit;text-decoration:underline">privacy policy</a>.</p>
 </form>
 <p data-lead-done style="display:none">Checklist ready: <a href="/agent-ready-checklist">open the 12-point checklist</a>.</p>
 <p>Need the endpoint fixed on production? <a href="/sprint">Apply for the $1,500 pay-on-proof sprint</a>.</p>

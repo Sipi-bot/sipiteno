@@ -2,7 +2,9 @@
 // Same x402 setup as /api/x402-store-check (402 challenge -> verify+settle via facilitator).
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
+import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
+import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
 const SAMPLE_ROWS = [
   {
     "business": "The Service People",
@@ -126,35 +128,39 @@ export default async function handler(req, res) {
 
   const paymentHeader = req.headers["x-payment"] || req.headers["payment-signature"] || "";
 
-  if (!paymentHeader) {
-    const challenge = {
-      x402Version: 2,
-      error: "Payment required",
-      resource: {
-        url: RESOURCE_URL,
-        description: "Research list for agencies and call centres: 100 US local-service businesses for one trade and one US city, $50 USDC on Base. This route returns a 10-row sample in the delivery CSV shape plus instructions. The full 100-row list is prepared and emailed manually to the contact you give (email sales@sipiteno.com with the payment transaction hash, trade, city and contact). No delivery time is guaranteed.",
-        mimeType: "application/json",
-        serviceName: "Sipiteno Research List (manual delivery)",
-        tags: ["lead-list", "local-business", "research", "sample", "x402"],
-      },
-      accepts: [requirements],
-      extensions: {
-        bazaar: {
-          info: {
-            input: { type: "http", method: "GET" },
-            output: { type: "object", format: "application/json" },
+  // One server-side challenge / Bazaar object, built once and used by BOTH the
+  // unpaid 402 response and the paid path (the facilitator payload carries the
+  // server's own resource and extensions, never buyer-supplied discovery data).
+  const challenge = {
+    x402Version: 2,
+    error: "Payment required",
+    resource: {
+      url: RESOURCE_URL,
+      description: "Research list for agencies and call centres: 100 US local-service businesses for one trade and one US city, $50 USDC on Base. This route returns a 10-row sample in the delivery CSV shape plus instructions. The full 100-row list is prepared and emailed manually to the contact you give (email sales@sipiteno.com with the payment transaction hash, trade, city and contact). No delivery time is guaranteed.",
+      mimeType: "application/json",
+      serviceName: "Sipiteno Research List (manual delivery)",
+      tags: ["lead-list", "local-business", "research", "sample", "x402"],
+    },
+    accepts: [requirements],
+    extensions: {
+      bazaar: {
+        info: {
+          input: { type: "http", method: "GET" },
+          output: { type: "object", format: "application/json" },
+        },
+        schema: {
+          type: "object",
+          properties: {
+            input: { type: "object", properties: {} },
+            output: { type: "object", properties: { sample: { type: "object" }, next_step: { type: "string" } } },
           },
-          schema: {
-            type: "object",
-            properties: {
-              input: { type: "object", properties: {} },
-              output: { type: "object", properties: { sample: { type: "object" }, next_step: { type: "string" } } },
-            },
-            required: ["input", "output"],
-          },
+          required: ["input", "output"],
         },
       },
-    };
+    },
+  };
+
+  if (!paymentHeader) {
     res.setHeader("Payment-Required", Buffer.from(JSON.stringify(challenge)).toString("base64"));
     return res.status(402).json(challenge);
   }
@@ -168,21 +174,65 @@ export default async function handler(req, res) {
   }
 
   async function facilitator(endpoint) {
+    // Allowlist: only the payment protocol fields needed to pay, plus the
+    // server's own resource and Bazaar extensions. Buyer-supplied resource,
+    // description, mimeType, metadata, bazaar, extensions and arbitrary
+    // top-level fields never reach the facilitator; the signed inner payload
+    // is forwarded unchanged, and a buyer-echoed `accepted` is replaced with
+    // the server's own payment requirements.
+    const v = payload && typeof payload === "object" ? payload : {};
+    const inner = v.payload && typeof v.payload === "object" ? v.payload : undefined;
+    const forwarded = { x402Version: 2 };
+    if (typeof v.scheme === "string" && v.scheme) forwarded.scheme = requirements.scheme;
+    if (typeof v.network === "string" && v.network) forwarded.network = requirements.network;
+    if (v.accepted && typeof v.accepted === "object") forwarded.accepted = requirements;
+    if (inner) forwarded.payload = sanitizeInnerPaymentPayload(inner, innerSchemeForRequirements(requirements));
+    forwarded.resource = challenge.resource;
+    forwarded.extensions = { bazaar: challenge.extensions.bazaar };
     const r = await fetch(FACILITATOR + "/" + endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/1.0" },
-      body: JSON.stringify({ x402Version: 2, paymentPayload: payload, paymentRequirements: requirements }),
+      body: JSON.stringify({
+        x402Version: 2,
+        paymentPayload: forwarded,
+        paymentRequirements: requirements,
+      }),
     });
     const body = await r.text();
-    try { return JSON.parse(body); } catch { return { transportError: "facilitator_http_" + r.status, detail: body.slice(0, 400) }; }
+    let parsed;
+    try { parsed = JSON.parse(body); } catch { return { transportError: "facilitator_http_" + r.status, detail: body.slice(0, 400) }; }
+    if (endpoint !== "settle") return parsed;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { transportError: "facilitator_http_" + r.status, detail: "malformed settlement response" };
+    }
+    return { ...parsed, facilitatorHttpStatus: r.status };
   }
 
   const verified = await facilitator("verify");
   if (!verified.isValid) {
     return res.status(402).json({ error: verified.invalidReason || verified.transportError || "payment_verification_failed" });
   }
-  const settled = await facilitator("settle");
-  if (!settled.success) {
+  // Settlement may already have happened if this request fails: never invite a new payment.
+  let settled;
+  try {
+    settled = await facilitator("settle");
+  } catch {
+    settled = { transportError: "facilitator_unavailable" };
+  }
+  if (settled.success !== true) {
+    if (settleOutcomeUncertain(settled)) {
+      res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        x402Version: 2,
+        error: "Facilitator unavailable",
+        code: "facilitator_unavailable",
+        charged: "unknown",
+        retry_after: 60,
+        note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        ...(settlementTransaction(settled) ? { transaction: settlementTransaction(settled) } : {}),
+        detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
+      });
+    }
     return res.status(402).json({ error: settled.errorReason || settled.transportError || "payment_settlement_failed" });
   }
 
