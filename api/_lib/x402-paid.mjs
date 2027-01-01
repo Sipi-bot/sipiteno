@@ -7,7 +7,7 @@
 // route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreMissing, sendReplayStoreUnavailable } from "./settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable } from "./settlement-transfer-proof.mjs";
 export { settlementTransaction } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor, shortServiceName } from "./x402-discovery-meta.mjs";
@@ -1369,8 +1369,8 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (tool.facilitator === "cdp" && payRequirements.network === BASE_CHAIN && USE_CDP && (!CDP_KEY_ID || !CDP_KEY_SECRET)) {
     return res.status(503).json({ error: "facilitator_unavailable", charged: false, note: "CDP facilitator is not configured; no payment was taken." });
   }
-  // Refuse a Base payment before verify/settle when this deployment needs a replay store and none is complete.
-  if ((payRequirements.network === BASE_CHAIN || payRequirements.network === "base") && replayStoreMissing(env)) {
+  // Refuse a Base payment before verify/settle when this deployment needs a replay store and it is missing or unreachable.
+  if ((payRequirements.network === BASE_CHAIN || payRequirements.network === "base") && await replayStoreUnavailable(env, fetchImpl)) {
     await record(503, { billed: "replay_store_unavailable", payer: null });
     return sendReplayStoreUnavailable(res);
   }

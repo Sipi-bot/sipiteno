@@ -64,6 +64,12 @@ async function mockFetch(url, opts = {}) {
     const st = current.storage;
     const body = JSON.parse(opts.body);
     if (u === "https://kv.test") {
+      if (body[0] === "PING") {
+        st.pings = (st.pings || 0) + 1;
+        if (st.ping === 522) return new Response("origin connection timed out", { status: 522 });
+        if (st.fail) return json({ error: "storage unavailable" }, 500);
+        return json({ result: "PONG" });
+      }
       if (st.hang) return new Promise((_, reject) => {
         const timer = realSetTimeout(() => reject(new Error("test storage timeout")), 3500);
         timer.unref();
@@ -84,6 +90,18 @@ async function mockFetch(url, opts = {}) {
         timer.unref();
       });
       return json([]);
+    }
+    if (body.p_query === "SELECT 1 AS ok") {
+      st.pings = (st.pings || 0) + 1;
+      assert.deepEqual(body.p_params, []);
+      if (st.ping === 522) return new Response("origin connection timed out", { status: 522 });
+      if (st.ping === "throw") throw new Error("connection failed");
+      if (st.ping === "invalid") return json([]);
+      if (st.ping === "timeout") return new Promise((_, reject) => {
+        const timer = realSetTimeout(() => reject(new Error("test ping timeout")), 3500);
+        timer.unref();
+      });
+      return json([{ ok: 1 }]);
     }
     assert.match(body.p_query, /INSERT INTO public.billing_events/);
     if (st.hang) return new Promise((_, reject) => {
@@ -840,6 +858,105 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
     }
   });
 }
+
+async function withVercel(vercel, fn) {
+  const saved = process.env.VERCEL_ENV;
+  if (vercel === undefined) delete process.env.VERCEL_ENV;
+  else process.env.VERCEL_ENV = vercel;
+  try {
+    return await fn();
+  } finally {
+    if (saved === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = saved;
+  }
+}
+
+for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
+  const isMcp = gate === "mcp" || gate === "mcp-store";
+  const vercelEnv = (vercel) => ({ SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: vercel });
+
+  for (const [vercel, ping] of [["production", 522], ["preview", 522], ["production", "timeout"]]) {
+    await check(gate + ": " + vercel + " replay store ping " + ping + " refuses before verify and settle", async () => {
+      await withVercel(vercel, async () => {
+        const storage = newStorage("postgres");
+        storage.ping = ping;
+        const started = realNow();
+        const out = await call(gate, "correct", { storage, env: vercelEnv(vercel) });
+        assertNotCharged(out, gate);
+        assert.equal(storage.pings, 1);
+        assert.equal(storage.used.size, 0);
+        if (ping === "timeout") {
+          const elapsed = realNow() - started;
+          assert.ok(elapsed >= 1400 && elapsed < 3000, "ping timeout elapsed " + elapsed);
+        }
+      });
+    });
+  }
+
+  await check(gate + ": replay store ping ok settles and delivers once", async () => {
+    await withVercel("production", async () => {
+      for (const kind of ["postgres", "kv"]) {
+        const storage = newStorage(kind);
+        const out = await call(gate, "correct", { storage, env: vercelEnv("production") });
+        assert.equal(storage.pings, 1, kind);
+        assert.equal(verifications, 1, kind);
+        assert.equal(settlements, 1, kind);
+        assert.equal(storage.used.size, 1, kind);
+        if (isMcp) assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
+        else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+      }
+    });
+  });
+
+  await check(gate + ": healthy ping then claim failure keeps the post-settle backstop", async () => {
+    await withVercel("production", async () => {
+      const storage = newStorage("postgres");
+      storage.fail = true;
+      const out = await call(gate, "correct", { storage, env: vercelEnv("production") });
+      assert.equal(storage.pings, 1);
+      assert.equal(settlements, 1);
+      if (isMcp) {
+        assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
+        assert.equal(out.mcp.structuredContent.charged, "unknown");
+        assert.equal(out.mcp.structuredContent.detail, "replay_store_unavailable");
+      } else {
+        assertWithheld(out.res);
+        assert.equal(out.res.body.detail, "replay_store_unavailable");
+      }
+    });
+  });
+}
+
+await check("KV replay store ping failure refuses before verify and settle", async () => {
+  await withVercel("preview", async () => {
+    const storage = newStorage("kv");
+    storage.ping = 522;
+    const out = await call("http", "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "preview" } });
+    assertNotCharged(out, "http");
+    assert.equal(storage.pings, 1);
+  });
+});
+
+for (const ping of ["throw", "invalid"]) {
+  await check("replay store ping " + ping + " refuses before verify and settle", async () => {
+    await withVercel("production", async () => {
+      const storage = newStorage("postgres");
+      storage.ping = ping;
+      const out = await call("http", "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
+      assertNotCharged(out, "http");
+      assert.equal(storage.pings, 1);
+    });
+  });
+}
+
+await check("local with a configured store does not add a health ping", async () => {
+  await withVercel(undefined, async () => {
+    const storage = newStorage("postgres");
+    const out = await call("http", "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO } });
+    assert.equal(storage.pings || 0, 0);
+    assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+  });
+});
 
 console.log("settlement transfer proof: " + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

@@ -474,3 +474,17 @@ export function getBillingStore(env = process.env, deps = {}) {
   if (kvCreds(env)) return createKvStore(env, deps.fetch || fetch);
   return null;
 }
+
+// Read-only reachability check before a buyer can be charged.
+// SELECT 1 AS ok is registered in supabase/migrations/20261231_sipiteno_app.sql.
+export async function pingBillingStore(env = process.env, fetchImpl) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const rows = await sql`SELECT 1 AS ok`;
+    return Array.isArray(rows) && rows.length === 1 && rows[0] && rows[0].ok === 1;
+  }
+  const creds = kvCreds(env);
+  if (!creds) return false;
+  const result = await kvCall(creds, fetchImpl || fetch, ["PING"]);
+  return result === "PONG";
+}
