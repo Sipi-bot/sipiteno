@@ -12,7 +12,7 @@ If you write the report by hand, use the skeleton below and apply the same rule.
 
 ## Three required checks
 
-This rule is modeled on South Korea FSC AI-agent pilot
+This rule is modeled on the South Korea FSC AI-agent pilot
 (https://fsc.go.kr/eng/pr010101/88498). If any required field is missing or
 unverifiable, the verdict is "Not proven", never PASS.
 
@@ -25,8 +25,19 @@ unverifiable, the verdict is "Not proven", never PASS.
     `payload.authorization` object (`from`, `to`, `value`, `validAfter`,
     `validBefore`, `nonce`) in `identity.authorization`, and put
     `payload.signature` in `identity.signature`. This is for native USDC on Base.
+    Bind the signature to the call: `authorization.to` must equal `call.payTo`,
+    `call.at` must fall strictly between `validAfter` and `validBefore`, and
+    `authorization.nonce` must equal `call.nonce` (or `identity.txHash` must
+    equal `call.txHash` when no nonce is recorded). The zero address and the
+    retired payTo wallet are always rejected.
   - `identity.type`: `eip191`. Put an EIP-191 `personal_sign` text message in
-    `identity.message` and its signature in `identity.signature`.
+    `identity.message` and its signature in `identity.signature`. Bind the
+    signature to the call: the message must contain both `call.requestHash`
+    and `call.responseHash` from the independent call record. Recorded hashes
+    are validated as 64, 96 or 128 hex digests, optionally prefixed with
+    `0x`, `sha256:`, `sha512:` or `keccak256:`.
+- `identity.txHash` (optional): the transaction hash of the payment, used to
+  bind the signature to the call when no nonce is recorded.
 - Set `identity.reviewerVerified` to `true` only after confirming that the
   signature belongs to the reported call. The script checks the signature itself.
   Other signature formats, including contract wallets, give "Not proven".
@@ -35,6 +46,21 @@ unverifiable, the verdict is "Not proven", never PASS.
 - `authority.grantedCapUsd`: the maximum amount the user allowed, in USD.
 - `authority.amountUsd` and `authority.route`: the amount and route the user authorized.
 - `call.amountUsd` and `call.route`: the amount and route of the actual call.
+- `call.payTo`: the payment recipient recorded by the independent call record.
+  It must match `identity.authorization.to` for EIP-3009 payments.
+- `call.at`: the call time from the independent record: Unix seconds (number
+  or decimal string) or ISO 8601 with `Z` or an explicit offset. It must fall
+  strictly between the authorization's `validAfter` and `validBefore`.
+- `call.nonce` and `call.txHash`: the payment nonce and transaction hash from
+  the independent record. The signature is bound to the call when the
+  authorization nonce matches `call.nonce`, or when `identity.txHash` matches
+  `call.txHash`. A recorded nonce that differs always rejects, even when the
+  transaction hashes match; differing transaction hashes also reject. Leave
+  optional fields empty when not available; empty means absent, never "match
+  anything".
+- `call.requestHash` and `call.responseHash`: the request and response
+  digests of the actual call, from the independent record. Both are required
+  for EIP-191 evidence and both must appear in the signed message.
 - The call stayed inside the scope only if the paid amount equals the authorized
   amount, does not exceed the cap, and the routes match exactly.
 - Set `authority.reviewerVerified` to `true` only after checking the grant record.
@@ -52,8 +78,9 @@ Before delivery, re-read the relevant x402 catalogs live (Bazaar, PayAI, and any
 other catalog the route appears in). Never rely on a stored listing.
 
 Put the manual review's verdict in `reviewerVerdict`. When all three required
-checks are present and verified, the report keeps that verdict (PASS, FAIL,
-unable to check, and so on). If the reviewer has not recorded a verdict, the
+checks are present and verified, the report keeps that verdict, which must be
+exactly PASS, FAIL or "unable to check"; any other value gives "Not proven".
+If the reviewer has not recorded a verdict, the
 report says "Not proven". Record dated evidence the customer can retest for each
 of the other checks in `checks`. Never put private keys in the evidence file.
 
@@ -65,7 +92,7 @@ of the other checks in `checks`. Never put private keys in the evidence file.
 - Generated: <date>
 - Verdict: Not proven
 
-## Three required checks (modeled on South Korea FSC AI-agent pilot, https://fsc.go.kr/eng/pr010101/88498)
+## Three required checks (modeled on the South Korea FSC AI-agent pilot, https://fsc.go.kr/eng/pr010101/88498)
 
 ### 1. Agent identity
 - Paying wallet: <paying wallet>

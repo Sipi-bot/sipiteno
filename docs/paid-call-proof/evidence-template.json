@@ -6,6 +6,7 @@
     "type": "eip191",
     "message": "",
     "signature": "",
+    "txHash": "",
     "reviewerVerified": false
   },
   "authority": {
@@ -17,7 +18,13 @@
   "call": {
     "payer": "",
     "route": "",
-    "amountUsd": ""
+    "amountUsd": "",
+    "payTo": "",
+    "at": "",
+    "nonce": "",
+    "txHash": "",
+    "requestHash": "",
+    "responseHash": ""
   },
   "humanApproval": {
     "recordReference": "",
