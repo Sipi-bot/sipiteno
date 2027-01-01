@@ -1,4 +1,5 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
+import { receiptPollContext } from "./receipt-poll-context.mjs";
 import { configuredPayTo } from "./pay-to.mjs";
 import { getBillingStore, billingStoreKind } from "./billing-store.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
@@ -168,7 +169,10 @@ export async function verifyBaseSettlement({
 
   const functionEnd = startedAt + PAID_FUNCTION_MAX_DURATION * 1000;
   const pollStart = Date.now();
-  const deadline = Math.min(pollStart + RECEIPT_POLL_MS, functionEnd - LOG_RESERVE_MS - REPLAY_BUDGET_MS);
+  const receiptEnd = functionEnd - LOG_RESERVE_MS - REPLAY_BUDGET_MS;
+  // When the transaction hash is known, keep polling until 27 s from request
+  // start for the deadline-checked tools.
+  const deadline = receiptPollContext.getStore() === true ? receiptEnd : Math.min(pollStart + RECEIPT_POLL_MS, receiptEnd);
 
   async function claim(result) {
     // Atomically claim the transaction before authorizing delivery.

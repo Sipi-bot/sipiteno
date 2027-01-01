@@ -2,7 +2,7 @@
 // with a bot-wall / paywall flag so an agent knows whether the content is real.
 import { guardedFetch, parsePublicUrl } from "./net.mjs";
 import { UA } from "./common.mjs";
-import { classifyContent, noChargeNote } from "./content-classifier.mjs";
+import { classifyContent, noChargeNote, stripHiddenHtml } from "./content-classifier.mjs";
 
 const MAX_BYTES = 1_500_000;
 const MAX_CHARS = 20000;
@@ -36,6 +36,7 @@ export function extract(html, baseUrl) {
   let body = (html.match(/<body[\s\S]*<\/body>/i) || [html])[0];
   body = body.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|noscript|svg|template|iframe|nav|footer|aside|head)[\s\S]*?<\/\1>/gi, " ")
   // Keep readable text inside <form>, but drop the form controls themselves.
+  .replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, (form) => stripHiddenHtml(form))
   .replace(/<(textarea|select|button)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<input\b[^>]*>/gi, " ");
   const main = (body.match(/<(main|article)[\s\S]*?<\/\1>/i) || [null])[0];
   if (main && main.length > 400) body = main;

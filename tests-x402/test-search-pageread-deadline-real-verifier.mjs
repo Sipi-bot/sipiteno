@@ -102,9 +102,15 @@ for (const T of [pageReadTool, webPageMarkdownTool, webSearchTool]) {
   r = await run(T, { ago: 14000, settleDelay: 2200 });
   report(r.code === 200 && r.settles === 1 && r.receiptCalls >= 1, T.slug + " real verifier: 14 s elapsed, 2.2 s settle delivered", r);
 
-  // Settle hangs: the facilitator settle call is capped at about 3 s.
-  r = await run(T, { ago: 0, settleHangs: true });
-  report(r.settles === 1 && r.ms < 6000 && r.code !== 200, T.slug + " real verifier: hanging settle capped near 3 s", r);
 }
+// Settle hangs: abort at 25 s from request start, report unknown and do not
+// submit a fallback settlement. Run the three tools together.
+await Promise.all([pageReadTool, webPageMarkdownTool, webSearchTool].map(async (T) => {
+  const started = Date.now() - 16600;
+  const r = await run(T, { ago: 16600, settleHangs: true });
+  const elapsed = Date.now() - started;
+  report(r.settles === 1 && elapsed >= 24700 && elapsed < 27000 && r.code === 503 && r.body.charged === "unknown",
+    T.slug + " real verifier: hanging settle aborted at 25 s, charged unknown", r);
+}));
 console.log("Total " + (pass + fail) + ", pass " + pass + ", fail " + fail);
 process.exit(fail ? 1 : 0);

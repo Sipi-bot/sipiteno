@@ -3,7 +3,7 @@
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 import { UA, UPSTREAM_TIMEOUT_MS } from "./common.mjs";
 import { botWall, genericBlockPage } from "./page-read.mjs";
-import { classifyContent, noChargeNote } from "./content-classifier.mjs";
+import { classifyContent, noChargeNote, stripHiddenHtml } from "./content-classifier.mjs";
 
 const MAX_BYTES = 1_500_000;
 
@@ -46,6 +46,7 @@ function extractJsonLd(html) {
 
 function htmlToMarkdown(html, baseUrl) {
   let clean = String(html || "")
+    .replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, (form) => stripHiddenHtml(form))
     .replace(/<!--([\s\S]*?)-->/g, "")
     .replace(/<(script|style|noscript|svg|iframe|template|canvas|nav|footer|aside)[^>]*>[\s\S]*?<\/\1>/gi, " ");
 

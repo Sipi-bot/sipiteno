@@ -96,6 +96,18 @@ function visibleHtml(raw) {
   return h;
 }
 
+function hasContentIframe(raw) {
+  // Ignore tracking iframes, which are hidden or tiny, and iframes in comments.
+  const src = String(raw || "").replace(/<!--[\s\S]*?-->/g, " ").replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ").replace(/<(script|template)\b[\s\S]*?<\/\1>/gi, " ");
+  const tags = src.match(/<iframe\b[^>]*>/gi) || [];
+  return tags.some((tag) => {
+    if (isHiddenAttrs(tag)) return false;
+    if (/\b(?:width|height)\s*=\s*["']?[01](?:px)?(?:["'\s>]|$)/i.test(tag)) return false;
+    if (/googletagmanager\.com|\/ns\.html/i.test(tag)) return false;
+    return true;
+  });
+}
+
 function htmlText(h) {
   return normalizeText(decodeBasic(stripTags(String(h || "").replace(/<\/?(p|div|li|h[1-6]|tr|section|article|br)\b[^>]*>/gi, " \n "))));
 }
@@ -173,7 +185,10 @@ const CHALLENGE_BODY = /just a moment\.\.\.|nur einen moment\.\.\.|checking (you
 const ROBOT_BODY = /\b(are you a robot|verify (that )?you('re| are) (a )?human|unusual traffic|complete the captcha|please solve the captcha|solve this (task|puzzle|captcha) to continue|press (&|and) hold|robot check|complete the verification below)\b/i;
 const DENIAL_BODY = /\b(you don't have permission to access|you do not have permission to access|you are not authorized|you are not authorised|not authorized to (view|access)|access to this (page|resource) (is|was) denied|request blocked|you have been blocked|your request has been blocked|permission denied)\b|(^|[.!|]\s*)access denied\s*([.!|:]|$)/i;
 const LOGIN_WALL_BODY = /\b(please (sign|log) ?in to (view|continue|read|access|see)|you must (sign|log) ?in to (view|continue|read|access)|you need to (sign|log) ?in to (view|continue|read|access)|(sign|log) ?in to (view|continue|read) this|login required|must be logged in to (view|continue|read)|create an account to (view|continue reading|read))\b/i;
-const COOKIE_WALL_BODY = /\b((must|need to|have to|required to) accept (the |all )?cookies|accept (the |all )?cookies to (continue|proceed|view|read)|enable cookies to continue|cookies (are )?required( to (continue|view|read))?)\b/i;
+const COOKIE_WALL_BODY = /(?:\b((must|need to|have to|required to) accept (the |all )?cookies|accept (the |all )?cookies to (continue|proceed|view|read)|enable cookies to continue|cookies (are )?required( to (continue|view|read))?)\b)/i;
+// Non-English blocking phrases. No \b here: it does not work next to Cyrillic.
+const LOCALIZED_COOKIE_WALL = /(?:(?:sie müssen|muss|müssen|bitte)\s+(?:\S+\s+){0,3}cookies?\s+(?:akzeptieren|zustimmen|zulassen|aktivieren)|(?:akzeptieren|aktivieren)\s+sie\s+(?:\S+\s+){0,3}cookies?|cookies?\s+(?:akzeptieren|aktivieren|zulassen|zustimmen)\s*,?\s*(?:um|bevor)|(?:deve|debes|debe|deben|debéis|tiene que|tienes que|es necesario|por favor)\s+(?:aceptar|activar|habilitar)\s+(?:las\s+|todas las\s+)?cookies|acept(?:e|a|ar)\s+(?:las\s+|todas las\s+)?cookies\s+para\s+(?:continuar|seguir|ver|leer|acceder)|cookies\s+(?:son\s+)?necesarias\s+para\s+(?:continuar|seguir|ver|leer)|(?:vous devez|vous devez impérativement|il faut|il est nécessaire d'|veuillez)\s*accepter\s+(?:les\s+|tous les\s+)?cookies|accept(?:ez|er)\s+(?:les\s+|tous les\s+)?cookies\s+pour\s+(?:continuer|lire|voir|accéder)|(?:activez|activer)\s+les\s+cookies\s+pour\s+(?:continuer|lire|voir|accéder)|(?:потрібно|необхідно|мусите|повинен|повинні|будь ласка)(?:\s+\S+){0,3}\s+(?:прийняти|прийміть|погодитися|погодитись|увімкнути|увімкніть|дозволити)(?:\s+\S+){0,3}\s+(?:файли\s+)?(?:cookie|кукі|куки)|(?:прийміть|прийняти|увімкніть)\s+(?:всі\s+|усі\s+)?(?:файли\s+)?(?:cookie|кукі|куки)(?:\S*)?\s*,?\s*(?:щоб|для))(?:\s|$|[^\p{L}])/iu;
+const COOKIE_WALL = { test: (t) => COOKIE_WALL_BODY.test(t) || LOCALIZED_COOKIE_WALL.test(t) };
 const NOT_FOUND_BODY = /\b(page not found|page (you are looking for|you requested|you were looking for) (does not|doesn't|could not|cannot|can't) (be found|exist)|404 not found|this page (does not|doesn't) exist|no longer exists|couldn'?t find what you were looking for|could not find what you were looking for|seite nicht gefunden|angeforderte seite .{0,40}nicht|p[aá]gina no encontrada|la p[aá]gina que buscas no existe|page introuvable|la page demand[eé]e n'existe pas|сторінк[уа] не знайдено)\b|^404\b/i;
 const PARKED_BODY = /(?:^|[^\p{L}])(this domain (name )?(is|may be) for sale|buy this domain|domain (is )?parked|parked (free|domain)|is parked free|the domain .{0,80} is for sale|inquire about this domain|diese domain (steht )?zum verkauf|kaufen sie diese domain|dominio est[aá] en venta|compra este dominio|nom de domaine est [aà] vendre|домен продається|купіть цей домен)/i;
 const JS_WALL_BODY = /\b(please enable javascript|you need to enable javascript|enable javascript to (continue|run|view)|javascript (is )?required to (continue|view|use)|javascript is disabled)\b/i;
@@ -244,6 +259,13 @@ export function classifyContent({ status = 200, contentType = "", raw = "", titl
     if ((TURNSTILE.test(rawStr) || RECAPTCHA_FRAME.test(rawStr)) && !article && meaningful(body) < 400) return fail("captcha_or_robot_check");
   }
 
+  // A cookie-wall label used only as the main heading is a title, not evidence
+  // that the body blocks access.
+  const cookieLabel = TITLE_RULES.find(([reason]) => reason === "cookie_wall")[1];
+  let cookieBody = body;
+  if (isHtml && h1 && titleSegments(h1).some((seg) => cookieLabel.test(seg))) {
+    cookieBody = cleanExtracted(htmlText(visible.replace(/<h1[\s>][\s\S]*?<\/h1>/i, " ")));
+  }
   const labels = [pageTitle, h1].filter(Boolean);
   const segs = labels.flatMap(titleSegments);
   const titleReason = (kind) => (TITLE_RULES.find(([, re, k]) => k === kind && segs.some((s) => re.test(s))) || [])[0];
@@ -252,7 +274,7 @@ export function classifyContent({ status = 200, contentType = "", raw = "", titl
   if (!article) {
     if (passwordForm && (titleReason("wall") === "login_wall" || /\b(sign in|log ?in|anmelden)\b/i.test(h1) || LOGIN_WALL_BODY.test(body))) return fail("login_wall");
     if (CHALLENGE_BODY.test(body.slice(0, 600))) return fail("cloudflare_challenge");
-    if (COOKIE_WALL_BODY.test(body) || (titleReason("wall") === "cookie_wall" && /\bcookies?\b/i.test(body))) return fail("cookie_wall");
+    if (COOKIE_WALL.test(cookieBody)) return fail("cookie_wall");
     if (LOGIN_WALL_BODY.test(body) && (short || /\b(view|read) this (page|article|content)\b/i.test(body))) return fail("login_wall");
     if (NOT_FOUND_BODY.test(body) && body.length < 2500) return fail("soft_404");
     if (PARKED_BODY.test(body) && body.length < 2500) return fail("parked_domain");
@@ -268,7 +290,8 @@ export function classifyContent({ status = 200, contentType = "", raw = "", titl
     else if (kind === "notfound") agrees = NOT_FOUND_BODY.test(body) || meaningful(body) < 300;
     else if (kind === "denied") agrees = DENIAL_BODY.test(body);
     else if (kind === "parked") agrees = PARKED_BODY.test(body) || short;
-    else if (kind === "wall") agrees = LOGIN_WALL_BODY.test(body) || COOKIE_WALL_BODY.test(body) || passwordForm;
+    else if (reason === "cookie_wall") agrees = COOKIE_WALL.test(cookieBody);
+    else if (kind === "wall") agrees = LOGIN_WALL_BODY.test(body) || COOKIE_WALL.test(cookieBody) || passwordForm;
     else agrees = short;
     if (/^oops!?$/i.test(hit) && !NOT_FOUND_BODY.test(body)) continue;
     if (agrees) return fail(reason);
@@ -283,15 +306,22 @@ export function classifyContent({ status = 200, contentType = "", raw = "", titl
     if (PARKED_BODY.test(hay)) return fail("parked_domain");
     if (SERVER_ERROR_BODY.test(body)) return fail("server_error");
     const independent = (phrase) => {
-      const rest = body.split(/(?<=[.!?])\s+/).filter((x) => !phrase.test(x) && !/\bcookies?\b|\bnewsletter\b|\bsign up\b/i.test(x)).join(" ");
+      const rest = body.split(/(?<=[.!?])\s+/).filter((x) => !phrase.test(x) && !/\bcookies?\b|кукі|\bnewsletter\b|\bsign up\b/i.test(x)).join(" ");
       return meaningful(rest);
     };
     if (!article && LOGIN_WALL_BODY.test(hay) && independent(LOGIN_WALL_BODY) < INDEPENDENT_TEXT_CHARS) return fail("login_wall");
-    if (!article && COOKIE_WALL_BODY.test(hay) && independent(COOKIE_WALL_BODY) < INDEPENDENT_TEXT_CHARS) return fail("cookie_wall");
+    if (!article && COOKIE_WALL.test(cookieBody) && independent(COOKIE_WALL) < INDEPENDENT_TEXT_CHARS) return fail("cookie_wall");
     if (!article && JS_WALL_BODY.test(hay) && independent(JS_WALL_BODY) < INDEPENDENT_TEXT_CHARS) return fail("js_required");
     const hasScript = isHtml && /<script\b/i.test(rawStr);
     if (hasScript && /^(loading|loading\.\.\.|please wait|please wait\.\.\.)$/i.test(body)) return fail("js_shell");
     if (hasScript && meaningful(body) < 40 && /id=["'](root|app|__next|___gatsby)["']/i.test(rawStr)) return fail("js_shell");
+  }
+  // A page built around an iframe, with little text besides its headings, does
+  // not deliver the embedded content.
+  if (isHtml && hasContentIframe(rawStr)) {
+    let rest = visible.replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/gi, " ");
+    const restText = normalizeText(decodeBasic(stripTags(rest)));
+    if (restText.length < INDEPENDENT_TEXT_CHARS) return { ok: false, error: "empty_content", reason: "iframe_only" };
   }
   if (isHtml && /<noscript\b/i.test(rawStr) && meaningful(body) < 40 && /enable javascript/i.test(rawStr)) return fail("js_shell");
   if (Number(status) >= 400) return { ok: false, error: "origin_http_" + status, reason: "http_error" };
