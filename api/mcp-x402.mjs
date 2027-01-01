@@ -180,7 +180,9 @@ export async function callPaidTool(name, args, meta, deps = {}) {
     }
     return out;
   }
-  return textResult({ ...(body && typeof body === "object" ? body : { error: String(body || "error") }), http_status: res.code, charged: false }, true);
+  // Preserve "unknown" when settlement started but its outcome is uncertain.
+  const charged = body && typeof body === "object" && body.charged === "unknown" ? "unknown" : false;
+  return textResult({ ...(body && typeof body === "object" ? body : { error: String(body || "error") }), http_status: res.code, charged }, true);
 }
 
 function stringify(o) {

@@ -2,6 +2,7 @@
 // Same x402 setup as /api/x402-store-check (402 challenge -> verify+settle via facilitator).
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
+import { verifyBaseSettlement, sendSettlementProofError } from "./_lib/settlement-transfer-proof.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 const SAMPLE_ROWS = [
   {
@@ -185,6 +186,9 @@ export default async function handler(req, res) {
   if (!settled.success) {
     return res.status(402).json({ error: settled.errorReason || settled.transportError || "payment_settlement_failed" });
   }
+
+  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements, fetch });
+  if (!proof.ok) return sendSettlementProofError(res, proof, settled);
 
   const q = req.query || {};
   const clip = (v) => String(v || "").slice(0, 120);

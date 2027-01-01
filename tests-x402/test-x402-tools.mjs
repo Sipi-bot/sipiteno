@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Tests for api/x402/[tool].mjs: payment flow (mocked facilitator) + tool logic (mocked and live upstreams).
 // Run: node tests/test-x402-tools.mjs   (live=1 env runs the live-upstream cases too)
 import handler, { TOOLS } from "../api/x402/[tool].mjs";

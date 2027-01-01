@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Base x402 facilitator selection: PayAI by default, CDP behind X402_BASE_FACILITATOR=cdp,
 // and PayAI fallback when CDP settle returns payment_settlement_failed.
 // Run: node tests-x402/test-base-facilitator.mjs

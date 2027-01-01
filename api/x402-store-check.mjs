@@ -6,6 +6,7 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
+import { verifyBaseSettlement, sendSettlementProofError } from "./_lib/settlement-transfer-proof.mjs";
 import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
@@ -492,6 +493,12 @@ export default async function handler(req, res, deps = {}) {
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
     }, { billed: "paid", payer: settled.payer || verified.payer });
+  }
+
+  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl });
+  if (!proof.ok) {
+    await record(503, { billed: "settlement_unverified", payer: verified.payer || null, network: payRequirements.network, tx_hash: settled.transaction || null });
+    return sendSettlementProofError(res, proof, settled);
   }
 
   const settledNetwork = settled.network || payRequirements.network || BASE_CHAIN;

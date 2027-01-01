@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Tests for Sign-or-Stop: verdict shape, "no verdict = no charge", SIWX free tier (20/wallet/day, global cap, replay,
 // DB down -> 402). Offline: Base RPC, facilitator and the Supabase counter are all mocked. Run: node tests-x402/test-sign-or-stop.mjs
 import handler from "../api/x402/[tool].mjs";

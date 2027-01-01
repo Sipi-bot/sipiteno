@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Store Check + WooCommerce 11.4 agentic health checklist.
 // Run: node tests-x402/test-store-check-woo-health.mjs
 import storeCheck, { storeReached, mergeStoreResult, isRealResult } from "../api/x402-store-check.mjs";

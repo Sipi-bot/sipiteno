@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { sourceSearchTool } from "../api/_lib/x402tools/source-search.mjs";

@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Compliance flagship docs + fail-closed validation.
 // Run: node tests-x402/test-compliance-flagship-docs.mjs
 import assert from "node:assert/strict";

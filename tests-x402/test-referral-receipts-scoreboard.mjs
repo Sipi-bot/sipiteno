@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Referral headers, Ed25519 receipts, partner summary, scoreboard normalize,
 // and Macaroon GET-only batch against a local mock. No third-party probes.
 import crypto from "node:crypto";

@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // tests-x402/test-venue-status.mjs — offline checks for venue-status (no network).
 // All upstream feeds are mocked; time is injected via run(v, { fetch, now }).
 import { readFileSync } from "node:fs";

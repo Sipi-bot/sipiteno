@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // PayAI maintenance window for Base (eip155:8453), 9 Jan 2027 00:30Z (inclusive)
 // to 08:00Z (exclusive). Covers the shared servePaid path and Store Check.
 // Run: node tests-x402/test-payai-window.mjs

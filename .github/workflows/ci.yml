@@ -93,6 +93,8 @@ jobs:
         run: node tests-x402/test-coinbase-deadline.mjs
       - name: x402 API check ownership-gated bypass probe tests
         run: node tests-x402/test-x402-api-check-bypass-probes.mjs
+      - name: Settlement Transfer log proof tests
+        run: node tests-x402/test-settlement-transfer-proof.mjs
       - name: Retired wallet guard tests
         run: node tests-x402/test-guard-old-payto.mjs
       - run: npm run build

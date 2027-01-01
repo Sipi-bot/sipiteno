@@ -7,6 +7,7 @@
 // route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
+import { verifyBaseSettlement, sendSettlementProofError } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor } from "./x402-discovery-meta.mjs";
 import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
@@ -1228,6 +1229,14 @@ export async function servePaid(tool, req, res, deps = {}) {
       facilitatorsTried.push(fallbackId);
       recordSettleOutcome(fallbackId, fallback);
       if (fallback && (fallback.success || fallback.errorReason || fallback.transportError)) settled = fallback;
+    }
+  }
+  if (settled.success) {
+    const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl });
+    if (!proof.ok) {
+      await emit({ mode: "paid", payer: proof.payer || verified.payer || null, verdict: null, settled: false, error: proof.reason });
+      await record(503, { billed: "settlement_unverified", payer: verified.payer || null, network: payRequirements.network, tx_hash: settled.transaction || null });
+      return sendSettlementProofError(res, proof, settled);
     }
   }
   await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });

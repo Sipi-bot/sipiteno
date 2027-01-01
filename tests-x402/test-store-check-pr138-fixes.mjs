@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // PR #138 QA fixes: charge gate for empty/challenge/parked pages, DNS pinning,
 // deadlines, partial flag, domain validation. Offline: Tempo bridge is mocked,
 // outbound network is never used.

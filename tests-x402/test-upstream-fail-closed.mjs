@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Offline regression tests: upstream failures must not settle, previews must guard redirects.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
