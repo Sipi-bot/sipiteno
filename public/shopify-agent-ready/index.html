@@ -59,7 +59,7 @@ b.g{color:#2deec0}
 <li>Shipping cutoff and processing times as agent-quotable facts</li>
 <li>Return window, exchanges and restocking terms with real numbers
 <ul>
-<li>Ask MCP (Shopify UCP): ask_business is offered at /api/ucp/mcp for an agent profile with dev.ucp.common.ask, and its answers to 3 real buyer questions (shipping, returns, payment) match your published policies (in plain words: AI assistants can ask your store about shipping, returns and payment, and we check the answers are right). The old policies/FAQs tool is maintained only until 15 Jan 2027.
+<li>Ask MCP (Shopify UCP): ask_business is offered at /api/ucp/mcp for an agent profile with dev.ucp.common.ask, and its answers to 3 real buyer questions (shipping, returns, payment) match your published policies (in plain words: we check whether AI assistants can ask your store about shipping, returns and payment, and whether the answers match your published policies). The old policies/FAQs tool is maintained only until 15 Jan 2027.
 <p class="small" role="note"><strong>NOTE:</strong> If your UCP profile declares the webmcp transport, we report "Declared, not verifiable yet (no WebMCP binding in the published UCP spec)"; it never counts toward the Ask MCP pass.</p>
 </li>
 </ul>
@@ -68,7 +68,7 @@ b.g{color:#2deec0}
 <li>Payment options, currency and Buy-now facts
 <ul>
 <li>Microsoft Copilot Checkout (US pilot): both Agentic switches, required policies, and products and delivery options Copilot can't handle on Shopify (subscription-only, bundled or B2B-only items, local delivery or pickup).</li>
-<li>Guest checkout: if your store requires a customer account to check out, we report FAIL, because AI agents cannot complete checkout without guest checkout.</li>
+<li>Guest checkout: we check whether your store requires a customer account to check out. If it does and we cannot confirm a supported way for agents to use the buyer's linked account, we report FAIL: some AI agents cannot complete your checkout because it requires an account. Agents that support linked buyer accounts may still be able to check out.</li>
 </ul>
 </li>
 <li>Gift services: wrapping, receipts, gift notes</li>
