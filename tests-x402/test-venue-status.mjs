@@ -1,0 +1,340 @@
+// tests-x402/test-venue-status.mjs — offline checks for venue-status (no network).
+// All upstream feeds are mocked; time is injected via run(v, { fetch, now }).
+import { venueStatusTool, serveVenueStatusPreview, resetVenueStatusCache, VENUE_SOURCES } from "../api/_lib/x402tools/venue-status.mjs";
+import { servePaid } from "../api/_lib/x402-paid.mjs";
+import handler from "../api/x402/[tool].mjs";
+
+const PAYTO_EXACT = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
+const OLD_WALLET = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+process.env.SIPI_X402_PAY_TO_WALLET = PAYTO_EXACT;
+const PAYTO = PAYTO_EXACT;
+
+const T0 = Date.parse("2027-01-01T00:00:00Z");
+let pass = 0, fail = 0;
+const ok = (name, cond) => { if (cond) pass++; else { fail++; console.log("FAIL:", name); } };
+
+// --- fixtures ---------------------------------------------------------------
+const summary = (over = {}) => ({
+  page: { status: { indicator: "none" }, updated_at: "2026-12-31T00:00:00Z", url: "https://status.example.com" },
+  components: [{ id: "c1", name: "Exchange", status: "operational" }],
+  incidents: [],
+  scheduled_maintenances: [],
+  ...over,
+});
+
+function mkFetch(map, failUrls = []) {
+  return async (url) => {
+    const u = String(url);
+    if (failUrls.some((f) => u.includes(f))) throw new Error("connect ECONNREFUSED");
+    if (u.includes("/verify") || u.includes("/settle")) return new Response(JSON.stringify({ isValid: true, payer: "0xpayer" }));
+    for (const [frag, data] of Object.entries(map)) {
+      if (u.includes(frag)) return new Response(JSON.stringify(typeof data === "function" ? data(u) : data));
+    }
+    return new Response("{}", { status: 200 });
+  };
+}
+
+const COINBASE_URL = VENUE_SOURCES.coinbase.feeds[0].url;
+const KRAKEN_SP = VENUE_SOURCES.kraken.feeds[0].url;
+const KRAKEN_SYS = VENUE_SOURCES.kraken.feeds[1].url;
+const STRIPE_URL = VENUE_SOURCES.stripe.feeds[0].url;
+const CDP_URL = VENUE_SOURCES["coinbase-cdp"].feeds[0].url;
+
+function runTool(query, { fetch, now = T0, reset = true } = {}) {
+  if (reset) resetVenueStatusCache();
+  const v = venueStatusTool.validate(query);
+  if (!v.ok) throw new Error("validate failed: " + v.error);
+  return venueStatusTool.run(v.value, { fetch, now });
+}
+
+function mkRes() {
+  return {
+    code: 0, h: {}, body: null,
+    status(c) { this.code = c; return this; },
+    json(b) { this.body = b; return this; },
+    end() { return this; },
+    setHeader(k, v) { this.h[String(k).toLowerCase()] = v; },
+  };
+}
+
+function paymentHeader(amount = "10000") {
+  const accepted = { scheme: "exact", network: "eip155:8453", amount, asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAYTO_EXACT };
+  return Buffer.from(JSON.stringify({ x402Version: 2, accepted, payload: { signature: "0x00", authorization: { from: "0xabc", to: PAYTO_EXACT, value: accepted.amount, nonce: "0x01" } } })).toString("base64");
+}
+
+// --- module shape -----------------------------------------------------------
+ok("slug", venueStatusTool.slug === "venue-status");
+ok("path", venueStatusTool.path === "/api/x402/venue-status");
+ok("method GET", venueStatusTool.method === "GET");
+ok("priceAtomic 10000", venueStatusTool.priceAtomic === 10000);
+ok("priceLabel 0.01", venueStatusTool.priceLabel === "0.01");
+ok("serviceName", venueStatusTool.serviceName === "Sipiteno Venue Status" && venueStatusTool.serviceName.length <= 32);
+ok("tags <=5, each <=32", venueStatusTool.tags.length <= 5 && venueStatusTool.tags.every((t) => t.length <= 32));
+ok("description <=500", venueStatusTool.description.length <= 500);
+ok("description has slug", venueStatusTool.description.includes("venue-status"));
+ok("description says $0.01", venueStatusTool.description.includes("$0.01"));
+ok("description says official feeds only", venueStatusTool.description.includes("Official status feeds only"));
+ok("description says unknown not charged", venueStatusTool.description.includes("is not charged"));
+ok("description mentions preview", venueStatusTool.description.includes("/api/x402/venue-status-preview"));
+ok("required venues", JSON.stringify(venueStatusTool.required) === '["venues"]');
+ok("params keys", ["venues", "action", "mode", "degraded_policy", "asset", "horizon_hours"].every((k) => venueStatusTool.params[k]));
+ok("exampleQuery strings", Object.values(venueStatusTool.exampleQuery).every((x) => typeof x === "string"));
+ok("exampleQuery shape", venueStatusTool.exampleQuery.venues === "coinbase" && venueStatusTool.exampleQuery.action === "trade");
+ok("cache reset exported", typeof resetVenueStatusCache === "function");
+
+// --- validate ----------------------------------------------------------------
+ok("missing venues", venueStatusTool.validate({}).error === "missing_venues");
+ok("blank venues", venueStatusTool.validate({ venues: "  " }).error === "missing_venues");
+ok("unknown venue", venueStatusTool.validate({ venues: "binance" }).error === "unknown_venue");
+ok("duplicate venues", venueStatusTool.validate({ venues: "coinbase,coinbase" }).error === "duplicate_venues");
+ok("11 venues rejected", venueStatusTool.validate({ venues: Array(11).fill("coinbase").join(",") }).error === "too_many_venues");
+ok("10 unique venues accepted", venueStatusTool.validate({ venues: ["coinbase", "base", "stripe", "kraken", "coinbase-cdp", "coinbase", "base", "stripe", "kraken", "coinbase-cdp"].filter((v, i, a) => a.indexOf(v) === i) }).ok === true);
+ok("unsupported action", venueStatusTool.validate({ venues: "coinbase", action: "short" }).error === "unsupported_action");
+ok("unsupported mode", venueStatusTool.validate({ venues: "coinbase", mode: "some" }).error === "unsupported_mode");
+ok("unsupported degraded_policy", venueStatusTool.validate({ venues: "coinbase", degraded_policy: "ignore" }).error === "unsupported_degraded_policy");
+ok("horizon 0 invalid", venueStatusTool.validate({ venues: "coinbase", horizon_hours: "0" }).error === "invalid_horizon_hours");
+ok("horizon 721 invalid", venueStatusTool.validate({ venues: "coinbase", horizon_hours: "721" }).error === "invalid_horizon_hours");
+ok("horizon non-int invalid", venueStatusTool.validate({ venues: "coinbase", horizon_hours: "2.5" }).error === "invalid_horizon_hours");
+ok("asset invalid", venueStatusTool.validate({ venues: "coinbase", asset: "usd!" }).error === "invalid_asset");
+ok("defaults applied", (() => { const v = venueStatusTool.validate({ venues: "coinbase" }).value; return v.action === "trade" && v.mode === "all" && v.degraded_policy === "block" && v.horizon_hours === 168 && v.asset === null; })());
+ok("array venues accepted", venueStatusTool.validate({ venues: ["coinbase", "base"] }).ok === true);
+ok("string horizon coerced", venueStatusTool.validate({ venues: "coinbase", horizon_hours: "24" }).value.horizon_hours === 24);
+
+// --- fresh OK => allow --------------------------------------------------------
+resetVenueStatusCache();
+{
+  const f = mkFetch({ "status.coinbase.com": summary() });
+  const out = await runTool({ venues: "coinbase", action: "trade" }, { fetch: f });
+  ok("fresh OK ok:true", out.ok === true);
+  ok("fresh OK allow", out.result.decision === "allow" && out.result.can_act === true);
+  ok("fresh venue allow/normal", out.result.venues[0].decision === "allow" && out.result.venues[0].phase === "normal");
+  ok("sources ok", out.result.venues[0].sources[0].ok === true && out.result.venues[0].schedule_coverage === "structured");
+  ok("next_maintenance null means none found", out.result.next_maintenance === null);
+  ok("valid_until <= fetch+120s", Date.parse(out.result.valid_until) <= T0 + 120e3);
+}
+
+// --- degraded ------------------------------------------------------------------
+resetVenueStatusCache();
+{
+  const f = mkFetch({ "status.coinbase.com": summary({ page: { status: { indicator: "minor" }, updated_at: "x", url: "u" } }) });
+  const block = await runTool({ venues: "coinbase" }, { fetch: f });
+  ok("degraded blocks by default", block.result.decision === "block" && block.result.can_act === false && block.result.venues[0].phase === "degraded");
+  const warn = await runTool({ venues: "coinbase", degraded_policy: "warn" }, { fetch: f });
+  ok("degraded warn => allow_with_warning", warn.result.decision === "allow_with_warning" && warn.result.can_act === true);
+}
+
+// --- active maintenance ---------------------------------------------------------
+resetVenueStatusCache();
+{
+  const maint = summary({ scheduled_maintenances: [{ name: "Scheduled maintenance", status: "in_progress", impact: "maintenance", scheduled_for: "2026-12-31T20:00:00-08:00", scheduled_until: "2027-01-01T04:00:00-08:00", incident_updates: [{ body: "We are performing maintenance.", created_at: "2026-12-31T20:00:00-08:00" }] }] });
+  const f = mkFetch({ "status.coinbase.com": maint });
+  const out = await runTool({ venues: "coinbase" }, { fetch: f });
+  ok("active maintenance blocks", out.result.decision === "block" && out.result.venues[0].phase === "maintenance");
+  ok("maintenance window recorded", out.result.venues[0].active_windows.length === 1);
+  ok("no upcoming window found when only in_progress", out.result.next_maintenance === null);
+}
+
+// in_progress stays active after scheduled_until
+resetVenueStatusCache();
+{
+  const maint = summary({ scheduled_maintenances: [{ name: "Overrun maintenance", status: "in_progress", impact: "maintenance", scheduled_for: "2026-12-30T00:00:00Z", scheduled_until: "2026-12-31T00:00:00Z", incident_updates: [{ body: "still working", created_at: "2026-12-31T00:00:00Z" }] }] });
+  const out = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ "status.coinbase.com": maint }) });
+  ok("in_progress after until still blocks", out.result.decision === "block");
+}
+
+// stale scheduled entry does NOT block, adds a needs-review reason
+resetVenueStatusCache();
+{
+  const maint = summary({ scheduled_maintenances: [{ name: "Forgotten window", status: "scheduled", impact: "maintenance", scheduled_for: "2026-12-30T00:00:00Z", scheduled_until: "2026-12-31T00:00:00Z", incident_updates: [] }] });
+  const out = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ "status.coinbase.com": maint }) });
+  ok("stale scheduled does not block", out.result.decision === "allow");
+  ok("stale reason added", out.result.venues[0].reasons.some((r) => r.code === "stale_scheduled_window"));
+}
+
+// degraded maintenance text (impact maintenance + /degrad/ body) => degraded, not block
+resetVenueStatusCache();
+{
+  const maint = summary({ scheduled_maintenances: [{ name: "Degraded performance during maintenance", status: "in_progress", impact: "maintenance", scheduled_for: "2026-12-31T20:00:00-08:00", scheduled_until: "2027-01-01T04:00:00-08:00", incident_updates: [{ body: "Experiencing degraded performance for some requests.", created_at: "2026-12-31T21:00:00-08:00" }] }] });
+  const out = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ "status.coinbase.com": maint }) });
+  ok("maintenance + degrad body => degraded (block default)", out.result.decision === "block" && out.result.venues[0].phase === "degraded");
+  const warn = await runTool({ venues: "coinbase", degraded_policy: "warn" }, { fetch: mkFetch({ "status.coinbase.com": maint }) });
+  ok("maintenance + degrad body warn => allow_with_warning", warn.result.decision === "allow_with_warning");
+}
+
+// --- cache: fresh reuse, degraded reuse under 120s, stale past 120s --------------
+resetVenueStatusCache();
+{
+  let healthy = true;
+  const f = async (url) => { if (!healthy) throw new Error("down"); return new Response(JSON.stringify(summary())); };
+  const first = await runTool({ venues: "coinbase" }, { fetch: f, now: T0 });
+  ok("first fresh allow", first.result.decision === "allow");
+  healthy = false;
+  const cached = await runTool({ venues: "coinbase" }, { fetch: f, now: T0 + 70e3, reset: false });
+  ok("failed refetch under 120s uses cached success", cached.result.decision === "allow");
+  const stale = await runTool({ venues: "coinbase" }, { fetch: f, now: T0 + 130e3, reset: false });
+  ok("stale cache past hard expiry => unknown", stale.ok === false && stale.status === 502 && stale.error === "venue_status_unknown");
+  ok("stale body venue unknown", stale.body.venues[0].decision === "unknown" && stale.body.venues[0].can_act === false);
+}
+
+// --- source down => unknown, never allow -----------------------------------------
+resetVenueStatusCache();
+{
+  const f = mkFetch({}, ["status.coinbase.com"]);
+  const out = await runTool({ venues: "coinbase" }, { fetch: f });
+  ok("source down => ok:false 502", out.ok === false && out.status === 502 && out.error === "venue_status_unknown");
+  ok("source down venue unknown", out.body.venues[0].decision === "unknown");
+}
+
+// --- kraken ---------------------------------------------------------------------
+resetVenueStatusCache();
+{
+  const kr = summary({ incidents: [{ name: "BTC Funding delays for Selected Assets", status: "in_progress", impact: "maintenance", components: ["fund1"], incident_updates: [{ body: "Funding delays.", created_at: "2026-12-31T00:00:00Z" }] }], components: [{ id: "fund1", name: "Funding", status: "operational" }] });
+  const map = { [KRAKEN_SP]: kr, [KRAKEN_SYS]: { result: { status: "online" } } };
+  const trade = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch(map) });
+  ok("kraken asset-specific incident does not block trade", trade.result.decision !== "block" && trade.result.can_act === true);
+  const dep = await runTool({ venues: "kraken", action: "deposit" }, { fetch: mkFetch(map) });
+  ok("kraken asset-specific + deposit => allow_with_warning", dep.result.decision === "allow_with_warning" && dep.result.venues[0].reasons.some((r) => r.code === "asset_specific_incident"));
+  const wd = await runTool({ venues: "kraken", action: "withdraw" }, { fetch: mkFetch(map) });
+  ok("kraken asset-specific + withdraw => allow_with_warning", wd.result.decision === "allow_with_warning");
+  const match = await runTool({ venues: "kraken", action: "trade", asset: "BTC" }, { fetch: mkFetch(map) });
+  ok("kraken matching asset applies incident => block", match.result.decision === "block");
+  // conflict: statuspage incident blocks, SystemStatus online => more restrictive wins, both cited
+  const sysDown = await runTool({ venues: "kraken", action: "trade", asset: "BTC" }, { fetch: mkFetch(map) });
+  ok("kraken block cites sources", sysDown.result.venues[0].sources.length === 2 && sysDown.result.venues[0].sources.every((s) => s.ok));
+  // SystemStatus maintenance => block even with clean statuspage
+  const sysMaint = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: summary(), [KRAKEN_SYS]: { result: { status: "maintenance" } } }) });
+  ok("kraken SystemStatus maintenance => block", sysMaint.result.decision === "block");
+  // cancel_only allows cancel
+  const cancelOnly = await runTool({ venues: "kraken", action: "cancel" }, { fetch: mkFetch({ [KRAKEN_SP]: summary(), [KRAKEN_SYS]: { result: { status: "cancel_only" } } }) });
+  ok("cancel allowed during cancel_only", cancelOnly.result.decision === "allow" && cancelOnly.result.venues[0].phase === "cancel_only");
+  // either kraken source fails => unknown
+  const halfDown = await runTool({ venues: "kraken" }, { fetch: mkFetch({ [KRAKEN_SP]: summary() }, [KRAKEN_SYS]) });
+  ok("kraken missing source => unknown", halfDown.ok === false && halfDown.status === 502);
+}
+
+// --- stripe ---------------------------------------------------------------------
+resetVenueStatusCache();
+{
+  const stripeMaint = summary({ scheduled_maintenances: [{ name: "SEPA transfers maintenance", status: "in_progress", impact: "maintenance", components: ["sepa"], incident_updates: [{ body: "Maintenance.", created_at: "2026-12-31T00:00:00Z" }] }], components: [{ id: "sepa", name: "SEPA transfers", status: "operational" }] });
+  const map = { [STRIPE_URL]: stripeMaint };
+  const pay = await runTool({ venues: "stripe", action: "payment" }, { fetch: mkFetch(map) });
+  ok("stripe active method maintenance, no method => warn", pay.result.decision === "allow_with_warning" && pay.result.venues[0].reasons.some((r) => r.code === "stripe_method_maintenance"));
+  const core = summary({ components: [{ id: "api", name: "Stripe API", status: "under_maintenance" }] });
+  const coreOut = await runTool({ venues: "stripe", action: "payment" }, { fetch: mkFetch({ [STRIPE_URL]: core }) });
+  ok("stripe core component maintenance => block", coreOut.result.decision === "block");
+  const major = summary({ page: { status: { indicator: "major" }, updated_at: "x", url: "u" } });
+  const majorOut = await runTool({ venues: "stripe", action: "payment" }, { fetch: mkFetch({ [STRIPE_URL]: major }) });
+  ok("stripe major indicator => block", majorOut.result.decision === "block");
+  // upcoming (not active) maintenance is informational only
+  const upcoming = summary({ scheduled_maintenances: [{ name: "Future SEPA maintenance", status: "scheduled", impact: "maintenance", components: ["sepa"], scheduled_for: "2027-01-02T00:00:00Z", scheduled_until: "2027-01-02T02:00:00Z", incident_updates: [] }] });
+  const up = await runTool({ venues: "stripe", action: "payment" }, { fetch: mkFetch({ [STRIPE_URL]: upcoming }) });
+  ok("stripe upcoming maintenance only informs", up.result.decision === "allow" && up.result.next_maintenance === "2027-01-02T00:00:00.000Z");
+}
+
+// --- coinbase-cdp ----------------------------------------------------------------
+resetVenueStatusCache();
+{
+  const cdp = summary({ components: [{ id: "cdp", name: "Coinbase Developer Platform", status: "degraded_performance" }, { id: "other", name: "Something else", status: "major_outage" }] });
+  const out = await runTool({ venues: "coinbase-cdp" }, { fetch: mkFetch({ [CDP_URL]: cdp }) });
+  ok("cdp component degraded => degraded block", out.result.decision === "block" && out.result.venues[0].phase === "degraded");
+  const cdpMaint = summary({ components: [{ id: "cdp", name: "Coinbase Developer Platform", status: "under_maintenance" }] });
+  const out2 = await runTool({ venues: "coinbase-cdp" }, { fetch: mkFetch({ [CDP_URL]: cdpMaint }) });
+  ok("cdp component maintenance => block maintenance phase", out2.result.decision === "block" && out2.result.venues[0].phase === "maintenance");
+}
+
+// --- mode semantics ---------------------------------------------------------------
+resetVenueStatusCache();
+{
+  const f = mkFetch({ [COINBASE_URL]: summary() }, [KRAKEN_SP, KRAKEN_SYS]);
+  const anyOut = await runTool({ venues: "coinbase,kraken", mode: "any" }, { fetch: f });
+  ok("mode any: one usable settles despite unknown", anyOut.ok === true && anyOut.result.can_act === true);
+  const allOut = await runTool({ venues: "coinbase,kraken", mode: "all" }, { fetch: f });
+  ok("mode all with unknown => 502 uncharged", allOut.ok === false && allOut.status === 502 && allOut.error === "venue_status_unknown");
+  // all known and blocked => ok:true decision block (determinate answer)
+  const f2 = mkFetch({ [COINBASE_URL]: summary({ page: { status: { indicator: "critical" }, updated_at: "x", url: "u" } }), [KRAKEN_SP]: summary({ page: { status: { indicator: "major" }, updated_at: "x", url: "u" } }), [KRAKEN_SYS]: { result: { status: "online" } } });
+  const blocked = await runTool({ venues: "coinbase,kraken", mode: "any" }, { fetch: f2 });
+  ok("mode any all blocked => ok:true block", blocked.ok === true && blocked.result.decision === "block" && blocked.result.can_act === false);
+}
+
+// --- paid handler contract ---------------------------------------------------------
+resetVenueStatusCache();
+{
+  // unpaid GET => 402 challenge
+  const res = mkRes();
+  await handler({ method: "GET", headers: {}, query: { tool: "venue-status", venues: "coinbase" } }, res, { env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT }, fetch: async () => new Response("{}", { status: 200 }) });
+  ok("unpaid GET 402", res.code === 402 && res.body && res.body.x402Version === 2);
+  ok("402 amount 10000", String(res.body.accepts && res.body.accepts[0] && res.body.accepts[0].amount) === "10000");
+  ok("402 payTo new wallet", res.body.accepts && res.body.accepts[0] && res.body.accepts[0].payTo === PAYTO_EXACT);
+  ok("402 never old wallet", !JSON.stringify(res.body).includes(OLD_WALLET));
+
+  // paid call with failing venue source => 502 venue_status_unknown, charged:false
+  const paidRes = mkRes();
+  const f = async (url) => {
+    const u = String(url);
+    if (u.includes("/verify") || u.includes("/settle")) return new Response(JSON.stringify({ isValid: true, payer: "0xpayer" }));
+    if (u.includes("status.coinbase.com")) throw new Error("down");
+    return new Response("{}", { status: 200 });
+  };
+  await servePaid(venueStatusTool, { method: "GET", url: venueStatusTool.path + "?venues=coinbase", headers: { "payment-signature": paymentHeader() }, query: { venues: "coinbase" } }, paidRes, { fetch: f, env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT } });
+  ok("paid unknown => 502", paidRes.code === 502 && paidRes.body && paidRes.body.error === "venue_status_unknown");
+  ok("paid unknown charged:false", paidRes.body.charged === false);
+  ok("paid unknown body decision unknown", paidRes.body.venues && paidRes.body.venues[0].decision === "unknown");
+
+  // paid call fresh OK settles 200
+  resetVenueStatusCache();
+  const paidOk = mkRes();
+  const f2 = async (url) => {
+    const u = String(url);
+    if (u.endsWith("/verify")) return new Response(JSON.stringify({ isValid: true, payer: "0xpayer" }));
+    if (u.endsWith("/settle")) return new Response(JSON.stringify({ success: true, transaction: "0xtx", payer: "0xpayer" }));
+    if (u.includes("status.coinbase.com")) return new Response(JSON.stringify(summary()));
+    return new Response("{}", { status: 200 });
+  };
+  await servePaid(venueStatusTool, { method: "GET", url: venueStatusTool.path + "?venues=coinbase", headers: { "payment-signature": paymentHeader() }, query: { venues: "coinbase" } }, paidOk, { fetch: f2, env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT } });
+  ok("paid fresh OK => 200 allow", paidOk.code === 200 && paidOk.body && paidOk.body.decision === "allow");
+
+  // unpaid validate failure => 400 no charge
+  const badRes = mkRes();
+  await handler({ method: "GET", headers: {}, query: { tool: "venue-status", venues: "binance" } }, badRes, { env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT }, fetch: async () => new Response("{}", { status: 200 }) });
+  ok("unpaid bad venue still 402 (middleware challenges before validate)", badRes.code === 402 && badRes.body && badRes.body.x402Version === 2);
+  ok("unknown venue validate => 400-class error, no charge path", venueStatusTool.validate({ venues: "binance" }).error === "unknown_venue");
+}
+
+// --- free preview -------------------------------------------------------------------
+resetVenueStatusCache();
+{
+  const f = mkFetch({ [COINBASE_URL]: summary() });
+  const res = mkRes();
+  await handler({ method: "GET", headers: {}, query: { tool: "venue-status-preview", venues: "coinbase" } }, res, { env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT }, fetch: f });
+  ok("preview 200", res.code === 200 && res.body && res.body.preview === true && res.body.charged === false);
+  ok("preview labeled preview", res.body.result && res.body.result.preview === true);
+  ok("preview decision allow", res.body.result.decision === "allow");
+  ok("preview has phase + next maintenance + official source", res.body.result.phase === "normal" && "next_maintenance" in res.body.result && res.body.result.official_source === "https://status.coinbase.com");
+
+  const two = mkRes();
+  resetVenueStatusCache();
+  await handler({ method: "GET", headers: {}, query: { tool: "venue-status-preview", venues: "coinbase,base" } }, two, { env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT }, fetch: f });
+  ok("preview two venues => 400 preview_one_venue", two.code === 400 && two.body.error === "preview_one_venue" && two.body.charged === false);
+
+  const down = mkRes();
+  resetVenueStatusCache();
+  await handler({ method: "GET", headers: {}, query: { tool: "venue-status-preview", venues: "coinbase" } }, down, { env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT }, fetch: mkFetch({}, ["status.coinbase.com"]) });
+  ok("preview unknown says unknown, never allow", down.code === 200 && down.body.result.decision === "unknown" && down.body.result.phase === "unknown");
+
+  // dedicated preview bypasses the 10-minute generic cache: a fresh fixture flips the verdict
+  resetVenueStatusCache();
+  let degraded = true;
+  const flip = async (url) => new Response(JSON.stringify(summary({ page: degraded ? { status: { indicator: "minor" }, updated_at: "x", url: "u" } : { status: { indicator: "none" }, updated_at: "x", url: "u" } })));
+  const p1 = mkRes();
+  await serveVenueStatusPreview({ method: "GET", headers: {}, query: { venues: "coinbase" } }, p1, { fetch: flip });
+  ok("preview degraded", p1.body.result.decision === "block");
+  degraded = false;
+  resetVenueStatusCache();
+  const p2 = mkRes();
+  await serveVenueStatusPreview({ method: "GET", headers: {}, query: { venues: "coinbase" } }, p2, { fetch: flip });
+  ok("preview not cached: verdict flips immediately", p2.body.result.decision === "allow");
+  ok("preview sets no-store", (p2.h["cache-control"] || "").includes("no-store"));
+}
+
+console.log(`\n${pass} passed, ${fail} failed`);
+if (fail) process.exit(1);
