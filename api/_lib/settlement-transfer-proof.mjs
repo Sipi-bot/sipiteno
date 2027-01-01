@@ -369,18 +369,13 @@ export async function beginReplaySettlement(reservation, env = process.env, fetc
   try {
     const retained = await within((signal) => retainBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
     if (!retained) throw new Error("replay_retention_failed");
-    reservation.persistenceReady = true;
+    reservation.settlementStarted = true;
     return true;
   } catch {
     console.error("[replay-store] settlement retention failed; no settlement sent");
     await releaseReplaySlot(reservation, env, fetchImpl);
     return false;
   }
-}
-
-// Synchronous marker immediately before sending a settlement request.
-export function markReplaySettlementStarted(reservation) {
-  if (reservation && reservation.state === "reserved") reservation.settlementStarted = true;
 }
 
 export async function releaseReplaySlot(reservation, env = process.env, fetchImpl = fetch) {
