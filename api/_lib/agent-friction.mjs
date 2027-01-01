@@ -212,7 +212,7 @@ async function fetchPage(url, ctx, method = "GET") {
         }
         text = Buffer.concat(chunks).toString("utf8");
       }
-      return { ok: true, status: res.status, text, truncated, headers: res.headers, url: clean };
+      return { ok: true, status: res.status, text, truncated: truncated || res.status === 206, headers: res.headers, url: clean };
     }
     return failed("redirect");
   } catch (e) {
@@ -267,6 +267,10 @@ export function detectBotWall(r) {
   if (r.status === 403) return true;
   const cf = r.headers?.get("cf-mitigated");
   if (cf && /challenge|block|captcha/i.test(cf)) return true;
+  // Server errors and timeouts are failed fetches, unless an explicit challenge header says otherwise.
+  // 503 and 429 are also used to serve actual bot challenges.
+  if (r.status >= 500 && r.status !== 503) return false;
+  if (r.status === 408) return false;
   const text = r.text || "";
   const title = decodeEntities((text.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "").replace(/\s+/g, " ").trim();
   if (/^(just a moment|attention required|access denied|security check|security verification|robot check|are you a robot|verify you are human|pardon our interruption|request rejected)/i.test(title)) return true;
@@ -282,6 +286,13 @@ function isParked(html) {
   const visible = visibleText(html);
   const text = title + " " + visible;
   if (visible.length > 5000) return false;
+  const localized = text.replace(/&(aacute|eacute|iacute|oacute|uacute|egrave|auml|ouml|uuml|szlig);/gi, (_, e) => ({
+    aacute: "á", eacute: "é", iacute: "í", oacute: "ó", uacute: "ú", egrave: "è", auml: "ä", ouml: "ö", uuml: "ü", szlig: "ß"
+  })[e.toLowerCase()] || _);
+  if (/(?:(?:este|el)\s+(?:dominio|sitio\s+web)|dominio)\s+(?:(?:est[aá]|se\s+encuentra)\s+)?(?:actualmente\s+)?(?:en\s+venta|aparcado|estacionado)|compra\s+este\s+dominio|(?:esta|este)\s+(?:p[aá]gina|sitio)\s+est[aá]\s+en\s+mantenimiento/i.test(localized)) return true;
+  if (/(?:(?:dit|deze)\s+(?:domein(?:naam)?|website)|domein(?:naam)?)\s+(?:(?:is|staat|wordt)\s+)?(?:momenteel\s+)?(?:te\s+koop|geparkeerd)|koop\s+(?:dit|deze)\s+domein(?:naam)?|(?:deze\s+)?website\s+(?:is|staat)\s+(?:tijdelijk\s+)?(?:in|onder)\s+onderhoud/i.test(localized)) return true;
+  if (/(?:diese|die)\s+(?:domain|webseite|website)\s+(?:(?:steht|ist|wird)\s+)?(?:derzeit\s+)?(?:zum\s+verkauf|zu\s+verkaufen|verka[uü]uflich|geparkt|parkend)|(?:kaufen\s+sie\s+diese\s+domain|diese\s+domain\s+kaufen)|(?:diese\s+)?(?:webseite|website)\s+(?:wird\s+(?:gerade\s+)?gewartet|befindet\s+sich\s+in\s+wartung)/i.test(localized)) return true;
+  if (/(?:(?:questo|il)\s+(?:dominio|sito(?:\s+web)?)|dominio)\s+(?:(?:[eè]|si\s+trova)\s+)?(?:attualmente\s+)?(?:in\s+vendita|parcheggiato)|acquista\s+questo\s+dominio|(?:questo\s+)?sito(?:\s+web)?\s+(?:[eè]\s+)?(?:temporaneamente\s+)?in\s+manutenzione/i.test(localized)) return true;
   return /\b(?:(?:this|the)\s+(?:domain|website|web\s*site)(?:\s+name)?\s+(?:is|may\s+be)\s+(?:currently\s+)?(?:parked|for\s+sale)|domain\s+(?:name\s+)?(?:is\s+)?(?:parked|for\s+sale)|parked\s+(?:domain|free)|buy\s+this\s+domain|(?:domain|website)\s+is\s+available\s+for\s+purchase|get\s+this\s+domain|[a-z0-9-]+(?:\.[a-z0-9-]+)+\s+is\s+(?:parked|for\s+sale))\b/i.test(text);
 }
 
@@ -289,6 +300,8 @@ function readable(r) {
   if (!r || !r.ok || r.status < 200 || r.status >= 300 || detectBotWall(r)) return false;
   try { if (isLoginUrl(new URL(r.url))) return false; } catch { return false; }
   if (!r.text.trim() || isParked(r.text)) return false;
+  const title = decodeEntities((r.text.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "").trim();
+  if (/^(?:log\s?in|sign\s?in|login)(?:\s*[-–—|:].*)?$/i.test(title)) return false;
   const ct = r.headers?.get("content-type") || "";
   return !ct || /text\/html|application\/xhtml\+xml/i.test(ct);
 }
@@ -472,9 +485,10 @@ function shippingLinks(pages, host) {
   const out = [];
   for (const p of pages) {
     for (const l of collectLinks(p.text, p.url, host)) {
-      const path = new URL(l.url).pathname;
-      if (/shipping|delivery|shipping-policy|versand|livraison|spedizion|consegna|consegne|доставка/i.test(l.label) ||
-          /(^|\/)(?:[^/]*[-_])?(shipping|delivery|versand|livraison|spedizioni|spedizione|consegna|consegne)(?:[-_][^/]*)?(?:\/|$)/i.test(path)) {
+      let path = new URL(l.url).pathname;
+      try { path = decodeURIComponent(path); } catch {}
+      if (/shipping|delivery|shipping-policy|versand|livraison|spedizion|consegna|consegne|доставка|env[ií]os?|entregas?|verzend|bezorg|levering|lieferung|lieferbedingungen|lieferzeit/i.test(l.label.normalize("NFC")) ||
+          /(^|\/)(?:[^/]*[-_])?(shipping|delivery|versand|livraison|spedizioni|spedizione|consegna|consegne|env[ií]os?|entregas?|verzending|verzendkosten|verzendinformatie|bezorging|levering|lieferung|lieferbedingungen|lieferzeiten)(?:[-_][^/]*)?(?:\/|$)/i.test(path.normalize("NFC"))) {
         if (!isProductUrl(l.url) && !out.some((x) => x.url === l.url)) out.push(l);
       }
     }
@@ -514,7 +528,7 @@ function detectPlatform(pages) {
 
 function loginPage(r) {
   if (r?.reason === "login" || r?.status === 401) return true;
-  if (!r?.ok) return false;
+  if (!r?.ok || r.status < 200 || r.status >= 300) return false;
   const title = (r.text.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
   return /^(log\s?in|sign\s?in|login)\b/i.test(title.trim());
 }
@@ -568,7 +582,11 @@ async function checkCart(ctx, pages, platform) {
     ctx.cartResponses.push(f);
     const j = parseJson(f);
     if (f.ok && f.status === 200 && !detectBotWall(f) && j && j.fragments && typeof j.fragments === "object" && !Array.isArray(j.fragments)) return "pass";
-    return classify(f);
+    const verdict = classify(f);
+    const firstMissing = r.ok && [404, 410].includes(r.status);
+    // An unreadable first response cannot be disproved by a missing fallback endpoint.
+    if (verdict === "fail" && !firstMissing && !loginPage(f)) return "unknown";
+    return verdict;
   }
 
   const links = pages.flatMap((p) => collectLinks(p.text, p.url, ctx.host));
@@ -599,7 +617,8 @@ async function checkShipping(ctx, pages) {
       const text = visibleText(r.text);
       // Require more than a navigation label repeating the word "shipping".
       const content = visibleText(withoutCode(r.text).replace(/<(nav|header|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " "));
-      if (/\b(shipping|delivery|deliver|ship|dispatch|versand|livraison|spedizioni|spedizione|spediamo|consegna|consegne|доставка)\b/i.test(content) && content.length >= 20) return "pass";
+      const policyText = content.replace(/&(aacute|iacute|oacute);/gi, (_, e) => ({ aacute: "á", iacute: "í", oacute: "ó" })[e.toLowerCase()]).normalize("NFC");
+      if (/(?<![\p{L}\p{N}_])(shipping|delivery|deliver|ship|dispatch|versand|versandkosten|lieferung|lieferzeit|lieferzeiten|livraison|spedizioni|spedizione|spediamo|consegna|consegne|доставка|env[ií]o|env[ií]os|entrega|entregas|verzending|verzendkosten|verzenden|bezorging|levering)(?![\p{L}\p{N}_])/iu.test(policyText) && content.length >= 20) return "pass";
       if (SHIPPING_INFO.test(text)) return "pass";
       return r.truncated ? "unknown" : "fail";
     }
@@ -721,6 +740,7 @@ export async function runAgentFriction(input, deps = {}) {
         const c = await fetchPage(catalog, ctx);
         ctx.discoveryResponse = c;
         const data = c.ok && c.status >= 200 && c.status < 300 && !detectBotWall(c) ? parseJson(c) : null;
+        ctx.discoveryFailed = !(data && (Array.isArray(data) || Array.isArray(data.products)));
         const entries = Array.isArray(data) ? data : Array.isArray(data?.products) ? data.products : [];
         const urls = entries.map((p) => {
           if (!p || typeof p !== "object") return null;
@@ -728,6 +748,7 @@ export async function runAgentFriction(input, deps = {}) {
           return typeof p.handle === "string" && p.handle ? safeSameStoreUrl(origin + "/products/" + encodeURIComponent(p.handle), origin, domain) : null;
         }).filter(Boolean);
         const chosen = urls.find((u) => !/gift[-_ ]?card/i.test(u)) || urls[0];
+        if (entries.length && !chosen) ctx.discoveryFailed = true;
         if (chosen) {
           productResponse = await fetchPage(chosen, ctx);
           if (readable(productResponse)) {
@@ -740,27 +761,35 @@ export async function runAgentFriction(input, deps = {}) {
 
     const platform = detectPlatform(pages);
     ctx.platform = platform;
+    const discoveryFailed = Boolean(ctx.discoveryResponse && !product && (ctx.discoveryFailed || !ctx.discoveryResponse.ok || ctx.discoveryResponse.status < 200 || ctx.discoveryResponse.status >= 300 || detectBotWall(ctx.discoveryResponse)));
+    const productMissing = (!product && Boolean(productResponse)) || discoveryFailed;
     const productPages = product ? [product] : [];
-    if (!product && products(jsonLd(home.text)).length) productPages.push(home);
+    if (!product && products(jsonLd(home.text, true)).length) productPages.push(home);
 
     for (const [key, fn] of [["price", hasPrice], ["availability", hasAvailability]]) {
-      if (productPages.some((p) => fn(p.text))) statuses[key] = "pass";
+      if (productMissing) statuses[key] = "unknown";
+      else if (productPages.some((p) => fn(p.text))) statuses[key] = "pass";
       else if (productPages.length && !productPages.some((p) => p.truncated)) statuses[key] = "fail";
       else statuses[key] = "unknown";
     }
 
     await Promise.all([
       checkShipping(ctx, pages).then((v) => {
-        const discoveryFailed = Boolean(ctx.discoveryResponse && !product && (!ctx.discoveryResponse.ok || ctx.discoveryResponse.status < 200 || ctx.discoveryResponse.status >= 300 || detectBotWall(ctx.discoveryResponse)));
-        const productMissing = (!product && Boolean(productResponse)) || discoveryFailed;
-        statuses.shipping = v === "fail" && productMissing ? "unknown" : v;
+        const foreign = [...pages, ctx.shippingResponse].filter(Boolean).some((p) => {
+          const tag = (String(p.text || "").match(/<html\b[^>]*>/i) || [])[0];
+          return tag && /^(es|nl|de|it)(?:[-_]|$)/i.test(attributes(tag).lang || "");
+        });
+        statuses.shipping = v === "fail" && (productMissing || foreign) ? "unknown" : v;
       }),
-      checkCart(ctx, pages, platform).then((v) => { statuses.cart = v; }),
+      checkCart(ctx, pages, platform).then((v) => {
+        // The unread product page may identify a different platform and cart endpoint.
+        statuses.cart = v === "fail" && productMissing && platform === "other" ? "unknown" : v;
+      }),
     ]);
 
     const responses = [home, ctx.discoveryResponse, productResponse, ctx.shippingResponse, ...ctx.cartResponses].filter(Boolean);
     if (responses.some(detectBotWall)) statuses.botwall = "fail";
-    else if (responses.some((r) => !r.ok || r.status >= 500 || r.status === 429)) statuses.botwall = "unknown";
+    else if (responses.some((r) => !r.ok || r.status >= 500 || r.status === 429 || r.status === 408)) statuses.botwall = "unknown";
     else statuses.botwall = "pass";
     return result(domain, statuses, ctx.platform);
   }

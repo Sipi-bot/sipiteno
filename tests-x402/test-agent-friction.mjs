@@ -408,6 +408,197 @@ await test("P2-6 Agent friction title is a second-level heading", async () => {
   assert.equal(ui.headings[0].textContent, "Agent friction");
 });
 
+const r3ld = (o) => '<script type="application/ld+json">' + JSON.stringify(o) + '<\/script>';
+const r3Shopify = '<script src="https://cdn.shopify.com/s/x.js"><\/script>';
+const r3Woo = '<link rel="stylesheet" href="/wp-content/plugins/woocommerce/style.css">';
+const r3ItemList = r3ld({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: [{ "@type": "ListItem", position: 1, item: { "@type": "Product", name: "Example", offers: { price: "25.00", availability: "https://schema.org/InStock" } } }],
+});
+const r3Home = (extra = r3Shopify + r3ItemList, links = '<a href="/products/example">Example</a>') =>
+  () => html('<html><head>' + extra + '</head><body><h1>Shop</h1>' + links + '</body></html>');
+const r3Raw = (body, status = 200) => () => new Response(body, { status, headers: { "content-type": "application/json" } });
+const r3BigCatalog = () => new Response('{"products":[' + ' '.repeat(2 * 1024 * 1024) + ']}', { headers: { "content-type": "application/json" } });
+
+for (const [name, response] of [["500", () => html("error", 500)], ["timeout", never]]) {
+  await test("P1-2 ItemList homepage: product " + name + " gives unknown price and availability and no CTA", async () => {
+    const r = await run({ "/": r3Home(), "/products/example": response });
+    assert.equal(r.result.platform, "shopify");
+    assert.ok(r.calls.some((c) => c.url === BASE + "/products/example"));
+    for (const k of ["price", "availability", "shipping"]) assert.equal(r.status(k), "unknown", k);
+    assert.equal((await renderAgentFriction(r.result)).ctas.length, 0);
+
+    const main = r3ld({ "@type": "Product", name: "Main" });
+    const withMain = await run({ "/": r3Home(r3Shopify + main), "/products/example": response });
+    assert.equal(withMain.status("price"), "unknown");
+    assert.equal(withMain.status("availability"), "unknown");
+    assert.equal((await renderAgentFriction(withMain.result)).ctas.length, 0);
+  });
+}
+
+await test("ItemList-only homepage without a product page gives unknown", async () => {
+  const r = await run({ "/": r3Home(r3ItemList, "") });
+  assert.equal(r.status("price"), "unknown");
+  assert.equal(r.status("availability"), "unknown");
+  const readableProduct = await run({
+    "/": r3Home(),
+    "/products/example": () => html(product({ price: null, availability: null })),
+  });
+  assert.equal(readableProduct.status("price"), "fail");
+  assert.equal(readableProduct.status("availability"), "fail");
+  assert.equal((await renderAgentFriction(readableProduct.result)).ctas.length, 1);
+});
+
+for (const [name, response] of [
+  ["invalid JSON", r3Raw("not json")],
+  ["truncated body", r3BigCatalog],
+  ["unexpected object", () => json({ error: "unavailable" })],
+  ["204", () => new Response(null, { status: 204 })],
+  ["unusable entries", () => json({ products: [{ name: "Example" }] })],
+]) {
+  await test("unreadable Shopify catalog discovery gives unknown: " + name, async () => {
+    const main = r3ld({ "@type": "Product", name: "Main" });
+    const r = await run({ "/": r3Home(r3Shopify + main, ""), "/products.json?limit=5": response });
+    for (const k of ["price", "availability", "shipping"]) assert.equal(r.status(k), "unknown", k);
+    assert.equal((await renderAgentFriction(r.result)).ctas.length, 0);
+    const shipping = await run({
+      "/": r3Home(r3Shopify, "<p>Free shipping on all orders</p>"),
+      "/products.json?limit=5": response,
+    });
+    assert.equal(shipping.status("shipping"), "pass");
+  });
+}
+
+await test("unreadable WooCommerce catalog discovery gives unknown shipping", async () => {
+  for (const response of [r3Raw("bad json"), () => json({ code: "error" })]) {
+    const r = await run({
+      "/": r3Home(r3Woo, ""),
+      "/wp-json/wc/store/v1/products?per_page=5": response,
+      "/wp-json/wc/store/v1/cart": () => json({ items: [], totals: {} }),
+    });
+    for (const k of ["price", "availability", "shipping"]) assert.equal(r.status(k), "unknown", k);
+  }
+});
+
+await test("product or shipping page returning a login page is not a product failure", async () => {
+  const login = () => html("<html><head><title>Sign in</title></head><body><p>Please use your account.</p></body></html>");
+  const r = await run({ "/": r3Home(r3Shopify), "/products/example": login });
+  for (const k of ["price", "availability", "shipping"]) assert.equal(r.status(k), "unknown", k);
+  assert.equal((await renderAgentFriction(r.result)).ctas.length, 0);
+  const shipping = await run({
+    "/products/example": () => html(noShipping('<a href="/policies/shipping-policy">Shipping</a>')),
+    "/policies/shipping-policy": login,
+  });
+  assert.equal(shipping.status("shipping"), "unknown");
+});
+
+await test("partial HTTP responses do not turn missing data into failures", async () => {
+  const r = await run({ "/products/example": () => html(product({ price: null, availability: null, shipping: null }), 206) });
+  for (const k of ["price", "availability", "shipping"]) assert.equal(r.status(k), "unknown", k);
+});
+
+await test("cart server errors with a login title give unknown", async () => {
+  for (const status of [408, 429, 500, 502, 503]) {
+    const error = () => html("<html><head><title>Login service unavailable</title></head><body>Try again later</body></html>", status);
+    const shopify = await run({ "/cart.js": error });
+    assert.equal(shopify.status("cart"), "unknown", "shopify " + status);
+    const woo = await run({
+      "/": r3Home(r3Woo),
+      "/products/example": () => html(product().replace("https://cdn.shopify.com/shopify.js", "/wp-content/plugins/woocommerce/x.js")),
+      "/wp-json/wc/store/v1/cart": error,
+    });
+    assert.equal(woo.status("cart"), "unknown", "woo " + status);
+    const other = await run({
+      "/": r3Home("", '<a href="/products/example">Example</a><a href="/cart">Cart</a>'),
+      "/products/example": () => html(product().replace("https://cdn.shopify.com/shopify.js", "/assets/app.js")),
+      "/cart": error,
+    });
+    assert.equal(other.status("cart"), "unknown", "other " + status);
+  }
+});
+
+await test("unreadable WooCommerce cart followed by missing fallback gives unknown", async () => {
+  const wooProduct = product().replace("https://cdn.shopify.com/shopify.js", "/wp-content/plugins/woocommerce/x.js");
+  const base = { "/": r3Home(r3Woo), "/products/example": () => html(wooProduct) };
+  for (const first of [r3Raw("bad json"), () => json({ unexpected: true }), r3Raw("", 400)]) {
+    const r = await run({ ...base, "/wp-json/wc/store/v1/cart": first, "/?wc-ajax=get_refreshed_fragments": () => html("missing", 404) });
+    assert.equal(r.status("cart"), "unknown");
+    const fallback = await run({ ...base, "/wp-json/wc/store/v1/cart": first, "/?wc-ajax=get_refreshed_fragments": () => json({ fragments: {} }) });
+    assert.equal(fallback.status("cart"), "pass");
+  }
+  const missing = await run({
+    ...base,
+    "/wp-json/wc/store/v1/cart": () => html("missing", 404),
+    "/?wc-ajax=get_refreshed_fragments": () => html("missing", 404),
+  });
+  assert.equal(missing.status("cart"), "fail");
+});
+
+await test("cart is unknown when an unread product could identify the store platform", async () => {
+  for (const response of [() => html("error", 500), never]) {
+    const routes = {
+      "/": r3Home("", '<a href="/products/example">Example</a><a href="/cart">Cart</a><p>Free shipping on all orders</p>'),
+      "/products/example": response,
+      "/cart": () => html("missing", 404),
+    };
+    assert.equal((await run(routes)).status("cart"), "unknown");
+    const goodCart = await run({ ...routes, "/cart": () => html("<html><body>Your cart is empty</body></html>") });
+    assert.equal(goodCart.status("cart"), "pass");
+  }
+  const independent = await run({
+    "/": r3Home(r3Shopify),
+    "/products/example": () => html("error", 500),
+    "/cart.js": () => redirect("/account/login"),
+  });
+  assert.equal(independent.status("cart"), "fail");
+});
+
+await test("server error pages do not cause a bot-wall failure", async () => {
+  for (const status of [408, 500, 502, 504]) {
+    const error = () => html('<html><head><title>Access denied</title></head><body><div id="captcha-form"></div>Internal error</body></html>', status);
+    for (const route of ["/", "/products/example", "/cart.js"]) {
+      const r = await run({ [route]: error });
+      assert.equal(r.status("botwall"), "unknown", route + " " + status);
+    }
+  }
+  const challenge = await run({ "/cart.js": () => html("blocked", 500, { "cf-mitigated": "challenge" }) });
+  assert.equal(challenge.status("botwall"), "fail");
+});
+
+const r3Languages = [
+  { lang: "es-ES", label: "Envíos", path: "/pages/envíos", content: "Envíos gratuitos para pedidos superiores a 50 euros.", parked: "Este dominio está en venta" },
+  { lang: "nl", label: "Verzending", path: "/pages/verzending", content: "Verzending is gratis bij bestellingen boven 50 euro.", parked: "Deze domeinnaam staat te koop" },
+  { lang: "de", label: "Lieferung", path: "/pages/lieferung", content: "Die Lieferung dauert drei bis fünf Werktage.", parked: "Diese Domain steht zum Verkauf" },
+  { lang: "it", label: "Consegna", path: "/pages/consegna", content: "Consegna gratuita per ordini superiori a 50 euro.", parked: "Questo dominio è in vendita" },
+];
+await test("Spanish, Dutch, German and Italian shipping policies are recognized", async () => {
+  for (const l of r3Languages) {
+    for (const [label, path] of [[l.label, "/pages/info"], ["Info", l.path]]) {
+      const key = encodeURI(path);
+      const r = await run({
+        "/products/example": () => html(noShipping('<a href="' + path + '">' + label + '</a>')),
+        [key]: () => html("<html><body><main>" + l.content + "</main></body></html>"),
+      });
+      assert.equal(r.status("shipping"), "pass", l.lang + " " + path);
+    }
+    const unclear = await run({
+      "/products/example": () => html(noShipping("<p>...</p>").replace("<html>", '<html lang="' + l.lang + '">')),
+    });
+    assert.equal(unclear.status("shipping"), "unknown", l.lang);
+  }
+});
+
+await test("Spanish, Dutch, German and Italian parked pages give unknown", async () => {
+  for (const l of r3Languages) {
+    const parked = () => html("<html><head><title>shop.example.com</title></head><body><h1>" + l.parked + "</h1></body></html>");
+    const home = await run({ "/": parked });
+    assert.ok(Object.values(home.result.checks).every((c) => c.status === "unknown"), l.lang);
+    const p = await run({ "/": r3Home(r3Shopify), "/products/example": parked });
+    for (const k of ["price", "availability", "shipping"]) assert.equal(p.status(k), "unknown", l.lang);
+  }
+});
+
 assert.equal(networkCalls, 0);
 console.log("Agent friction: " + count + " tests passed");
 if (failures) {
