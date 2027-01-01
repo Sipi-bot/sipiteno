@@ -1562,6 +1562,9 @@
     }
   ],
   "functions": {
+    "api/mcp-lite.mjs": {
+      "maxDuration": 30
+    },
     "api/research-list.mjs": {
       "maxDuration": 30
     },

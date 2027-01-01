@@ -114,6 +114,51 @@ function assertInnerSanitized(fp, expected) {
   assert.equal(JSON.stringify(fp.payload), JSON.stringify(expected), "byte-level signed field identity");
 }
 
+// Serve a receipt for the authorization actually forwarded to the facilitator.
+// Do not replace the proof's inputs: these tests also exercise payer extraction.
+const proofStores = ["SOS_SUPABASE_URL", "SOS_SUPABASE_KEY", "SOS_DB_KEY", "KV_REST_API_URL", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"];
+for (const key of proofStores) delete process.env[key];
+const PROOF_RPCS = ["https://base-rpc.publicnode.com", "https://base.drpc.org", "https://mainnet.base.org"];
+
+function fixturePayer(b) {
+  const inner = b.paymentPayload && b.paymentPayload.payload;
+  const signed = inner && (inner.authorization || inner.permit2Authorization);
+  return signed && typeof signed.from === "string" ? signed.from : PAYER_BSC;
+}
+
+function fixtureReceipt(url, init, bodies, tx) {
+  if (!PROOF_RPCS.includes(String(url))) return null;
+  const { method } = JSON.parse(init.body);
+  const b = [...bodies].reverse().find((entry) => entry.endpoint === "settle");
+  const req = b.paymentRequirements;
+  const topic = (a) => "0x" + String(a).slice(2).toLowerCase().padStart(64, "0");
+  const receipt = {
+    status: "0x1",
+    transactionHash: tx,
+    blockNumber: "0x10",
+    from: "0x" + "9".repeat(40),
+    logs: [{
+      address: USDC_BASE,
+      topics: [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        topic(fixturePayer(b)),
+        topic(req.payTo),
+      ],
+      data: "0x" + BigInt(req.amount).toString(16).padStart(64, "0"),
+    }],
+  };
+  return new Response(JSON.stringify({ result: method === "eth_chainId" ? "0x2105" : receipt }), { status: 200, headers: { "content-type": "application/json" } });
+}
+
+function assertMixedRejected(res) {
+  // Ambiguous payments must not deliver paid content or request another payment.
+  assert.equal(res.code, 503, JSON.stringify(res.body));
+  assert.equal(res.body.charged, "unknown");
+  assert.equal(res.body.detail, "invalid_payer");
+  assert.equal(res.h["payment-response"], undefined);
+  assert.equal(res.h["payment-required"] || undefined, undefined);
+}
+
 function facilitatorRecorder(extra) {
   const bodies = [];
   const fetchImpl = async (url, init = {}) => {
@@ -121,8 +166,10 @@ function facilitatorRecorder(extra) {
     if (/\/(verify|settle)$/.test(u)) {
       const b = JSON.parse(init.body);
       bodies.push({ endpoint: u.split("/").pop(), ...b });
-      return new Response(JSON.stringify(u.endsWith("/verify") ? { isValid: true, payer: PAYER_BSC } : { success: true, transaction: "0x" + "1".repeat(64), network: BASE_CHAIN, payer: PAYER_BSC }), { status: 200, headers: { "content-type": "application/json" } });
+      return new Response(JSON.stringify(u.endsWith("/verify") ? { isValid: true, payer: fixturePayer(b) } : { success: true, transaction: "0x" + "1".repeat(64), network: b.paymentRequirements.network, payer: fixturePayer(b) }), { status: 200, headers: { "content-type": "application/json" } });
     }
+    const receipt = fixtureReceipt(u, init, bodies, "0x" + "1".repeat(64));
+    if (receipt) return receipt;
     if (extra) { const r = await extra(u, init); if (r) return r; }
     return new Response(JSON.stringify({}), { status: 200 });
   };
@@ -163,7 +210,7 @@ await test("research-list: single Permit2 inner on Base (accepts either format) 
 
 await test("research-list: mixed EIP-3009 + Permit2 inner on Base drops both authorizations, keeps signature", async () => {
   const { res, bodies } = await researchPaid({ x402Version: 2, scheme: "exact", network: BASE_CHAIN, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "50000000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: { ...PERMIT2_INNER.permit2Authorization, from: "BUYER-unused" } } });
-  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assertMixedRejected(res);
   assert.equal(bodies.length, 2);
   for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
 });
@@ -206,14 +253,14 @@ await test("store-check: mixed EIP-3009 + Permit2 inner on BSC Permit2 rail drop
 
 await test("store-check: mixed EIP-3009 + Permit2 inner on Base drops both authorizations, keeps signature", async () => {
   const { res, bodies } = await storePaid({ x402Version: 2, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "50000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: { ...PERMIT2_INNER.permit2Authorization, from: "BUYER-unused" } } });
-  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assertMixedRejected(res);
   assert.equal(bodies.length, 2);
   for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
 });
 
 await test("store-check: v1 EIP-3009 header keeps v1 forwarding shape with a sanitized inner payload", async () => {
-  const inner = { signature: "0xv1sig", authorization: { from: "0xabc", to: PAYTO, value: "50000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1", extra: "drop-me", meta: { z: [1] } } };
-  const expected = { signature: "0xv1sig", authorization: { from: "0xabc", to: PAYTO, value: "50000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1" } };
+  const inner = { signature: "0xv1sig", authorization: { from: SIGNED_AUTH.from, to: PAYTO, value: "50000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1", extra: "drop-me", meta: { z: [1] } } };
+  const expected = { signature: "0xv1sig", authorization: { from: SIGNED_AUTH.from, to: PAYTO, value: "50000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1" } };
   const { res, bodies } = await storePaid({ x402Version: 1, scheme: "exact", network: "base", payload: inner });
   assert.equal(res.code, 200, JSON.stringify(res.body));
   for (const b of bodies) {
@@ -286,14 +333,14 @@ await test("shared handler: wrong-rail Permit2 inner on Celo EIP-3009 rail drops
 await test("shared handler: mixed EIP-3009 + Permit2 inner on Base drops both authorizations, keeps signature", async () => {
   const { bodies, fetchImpl } = facilitatorRecorder();
   const res = await servePaidCall({ x402Version: 2, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "5000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: { ...PERMIT2_INNER.permit2Authorization, from: "BUYER-unused" } } }, fetchImpl);
-  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assertMixedRejected(res);
   assert.equal(bodies.length, 2);
   for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
 });
 
 await test("shared handler: v1 EIP-3009 header keeps v1 forwarding shape with a sanitized inner payload", async () => {
-  const inner = { scheme: "exact", network: "celo", signature: "0xv1shared", authorization: { from: "0xcelo", to: PAYTO, value: "5000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1s", junk: { nested: [1] } } };
-  const expected = { signature: "0xv1shared", authorization: { from: "0xcelo", to: PAYTO, value: "5000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1s" } };
+  const inner = { scheme: "exact", network: "celo", signature: "0xv1shared", authorization: { from: SIGNED_AUTH.from, to: PAYTO, value: "5000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1s", junk: { nested: [1] } } };
+  const expected = { signature: "0xv1shared", authorization: { from: SIGNED_AUTH.from, to: PAYTO, value: "5000", validAfter: "1700000000", validBefore: "1700003600", nonce: "0xv1s" } };
   const { bodies, fetchImpl } = facilitatorRecorder();
   const res = await servePaidCall({ x402Version: 1, scheme: "exact", network: "celo", payload: inner }, fetchImpl);
   assert.equal(res.code, 200, JSON.stringify(res.body));
@@ -316,13 +363,15 @@ await test("shared handler: fallback facilitator settle also receives only the s
     if (/\/settle$/.test(u)) {
       bodies.push({ endpoint: "settle", host: new URL(u).host, ...JSON.parse(init.body) });
       settles++;
-      if (settles > 1) return new Response(JSON.stringify({ success: true, transaction: "0x" + "2".repeat(64), network: BASE_CHAIN, payer: PAYER_BSC }), { status: 200, headers: { "content-type": "application/json" } });
+      if (settles > 1) return new Response(JSON.stringify({ success: true, transaction: "0x" + "2".repeat(64), network: BASE_CHAIN, payer: SIGNED_AUTH.from }), { status: 200, headers: { "content-type": "application/json" } });
       return new Response("upstream gateway error", { status: 502 });
     }
     if (/\/verify$/.test(u)) {
       bodies.push({ endpoint: "verify", host: new URL(u).host, ...JSON.parse(init.body) });
-      return new Response(JSON.stringify({ isValid: true, payer: PAYER_BSC }), { status: 200, headers: { "content-type": "application/json" } });
+      return new Response(JSON.stringify({ isValid: true, payer: SIGNED_AUTH.from }), { status: 200, headers: { "content-type": "application/json" } });
     }
+    const receipt = fixtureReceipt(u, init, bodies, "0x" + "2".repeat(64));
+    if (receipt) return receipt;
     return new Response(JSON.stringify({}), { status: 200 });
   };
   const res = await servePaidCall({ x402Version: 2, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "5000", asset: USDC_BASE }, payload: EIP3009_INNER }, fetchImpl);

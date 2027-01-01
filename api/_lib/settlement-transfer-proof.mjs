@@ -1,6 +1,7 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
 import { configuredPayTo } from "./pay-to.mjs";
 import { getBillingStore } from "./billing-store.mjs";
+import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
@@ -20,30 +21,23 @@ function nonEmpty(o) {
   return o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length > 0;
 }
 
-function hasScalar(o, keys) {
-  return o && typeof o === "object" && !Array.isArray(o) &&
-    keys.some((k) => k in o && (typeof o[k] === "string" || typeof o[k] === "number"));
-}
-
 // x402 exact EVM: EIP-3009 payer is authorization.from.
 // Permit2 payer (the token owner) is permit2Authorization.from.
-// The spender is the x402 Permit2 proxy, not the payer.
-export function settlementPayer(payload, verified) {
-  const inner = payload && payload.payload;
-  let auth = inner && nonEmpty(inner.authorization) ? inner.authorization : null;
-  let permit = inner && nonEmpty(inner.permit2Authorization) ? inner.permit2Authorization : null;
-  if (auth && permit) {
-    // The facilitator filter drops a second authorization that contains none of
-    // the signed fields. Read the same single authorization that was forwarded.
-    const authSigned = hasScalar(auth, ["from", "to", "value", "validAfter", "validBefore", "nonce"]);
-    const permitSigned = hasScalar(permit, ["from", "spender", "nonce", "deadline"]) ||
-      hasScalar(permit.permitted, ["token", "amount"]) ||
-      hasScalar(permit.witness, ["to", "validAfter"]);
-    if (authSigned && !permitSigned) permit = null;
-    else if (permitSigned && !authSigned) auth = null;
-  }
-  if (auth && permit) return null;
-  const signed = auth || permit;
+// Use the same sanitizer that builds the payload forwarded to the facilitator.
+export function settlementPayer(payload, verified, requirements) {
+  const original = payload && payload.payload;
+  const inner = original && typeof original === "object" && !Array.isArray(original) ? original : null;
+  const auth = inner && sanitizeInnerPaymentPayload({ authorization: inner.authorization }, "eip3009");
+  const permit = inner && sanitizeInnerPaymentPayload({ permit2Authorization: inner.permit2Authorization }, "permit2");
+  if (auth && auth.authorization && permit && permit.permit2Authorization) return null;
+
+  const forwarded = sanitizeInnerPaymentPayload(
+    inner,
+    requirements ? innerSchemeForRequirements(requirements) : "either",
+  );
+  const signed = forwarded && (forwarded.authorization || forwarded.permit2Authorization);
+  // A supplied but discarded authorization must not fall back to the facilitator's payer.
+  if (!signed && inner && (nonEmpty(inner.authorization) || nonEmpty(inner.permit2Authorization))) return null;
   const payer = address(signed ? signed.from : verified && verified.payer);
   if (!payer) return null;
   if (signed && verified && verified.payer != null && verified.payer !== "") {
@@ -141,7 +135,7 @@ export async function verifyBaseSettlement({
   // Same source as the 402 challenge: SIPI_X402_PAY_TO_WALLET.
   const payTo = configuredPayTo(env);
   if (!address(payTo) || address(requirements.payTo) !== address(payTo)) return invalid("wrong_pay_to");
-  const payer = settlementPayer(payload, verified);
+  const payer = settlementPayer(payload, verified, requirements);
   if (!payer) return invalid("invalid_payer");
   const tx = settlementTransaction(settled);
   if (typeof tx !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(tx)) return unknown("transaction_unavailable");

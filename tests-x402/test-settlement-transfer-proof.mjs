@@ -52,6 +52,10 @@ function logsFor(req, scenario = current.scenario || "correct") {
 }
 
 let combinedSuccess = null;
+function optionsRecorderEnabled(state) {
+  return Boolean(state.options && state.options.recordForwarded);
+}
+
 async function mockFetch(url, opts = {}) {
   const u = String(url);
   if (current.storage && (u === "https://kv.test" || u === "https://db.test/rest/v1/rpc/sos_sipiteno_pg")) {
@@ -62,6 +66,7 @@ async function mockFetch(url, opts = {}) {
         const timer = realSetTimeout(() => reject(new Error("test storage timeout")), 3500);
         timer.unref();
       });
+      if (st.http500 && "body" in st) return json(st.body, 500);
       if (st.fail) return json({ error: "storage unavailable" }, 500);
       assert.equal(body[0], "SET");
       assert.equal(body[3], "NX");
@@ -133,6 +138,10 @@ async function mockFetch(url, opts = {}) {
   }
   if (u.endsWith("/verify") || u.endsWith("/settle")) {
     const body = JSON.parse(opts.body);
+    if (optionsRecorderEnabled(current)) {
+      current.forwarded = current.forwarded || [];
+      current.forwarded.push(body.paymentPayload.payload);
+    }
     current.requirements = body.paymentRequirements;
     if (u.endsWith("/verify")) return json({ isValid: true, payer: PAYER });
     settlements++;
@@ -240,7 +249,7 @@ async function call(gate, scenario, options = {}) {
   settlements = 0;
   const res = response();
   const network = options.network || "eip155:8453";
-  const p = payment(gate === "store" ? "50000" : gate === "research" ? "50000000" : "5000", network, options.permit2);
+  const p = payment(gate === "store" || gate === "mcp-store" ? "50000" : gate === "research" ? "50000000" : "5000", network, options.permit2);
   if (options.extraInner) Object.assign(p.payload, options.extraInner);
   if (options.mutateInner) options.mutateInner(p.payload);
   const headers = { "payment-signature": Buffer.from(JSON.stringify(p)).toString("base64") };
@@ -254,6 +263,9 @@ async function call(gate, scenario, options = {}) {
       await storeCheck({ method: "GET", url: "/api/x402-store-check?domain=mudwtr.com", headers, query: { domain: "mudwtr.com" } }, res, deps);
     } else if (gate === "research") {
       await researchList({ method: "GET", url: "/api/research-list", headers, query: {} }, res);
+    } else if (gate === "mcp-store") {
+      const out = await callPaidTool("store_check", { domain: "mudwtr.com" }, { "x402/payment": p }, deps);
+      return { mcp: out };
     } else if (gate === "mcp") {
       const out = await callPaidTool("iban_check", { iban: "GB29NWBK60161331926819" }, { "x402/payment": p }, deps);
       return { mcp: out };
@@ -592,7 +604,7 @@ await check("research: hanging storage and logging still return 503", async () =
 
 await check("paid functions have an explicit matching maxDuration", async () => {
   const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
-  for (const file of ["api/research-list.mjs", "api/x402/[tool].mjs", "api/x402-store-check.mjs", "api/mcp-x402.mjs"]) {
+  for (const file of ["api/research-list.mjs", "api/x402/[tool].mjs", "api/x402-store-check.mjs", "api/mcp-x402.mjs", "api/mcp-lite.mjs"]) {
     assert.equal(config.functions[file]?.maxDuration, 30, file);
   }
 });
@@ -660,6 +672,93 @@ for (const gate of ["http", "store", "research"]) {
     });
     assertWithheld(missing.res);
     assert.equal(missing.res.body.detail, "invalid_payer");
+  });
+}
+
+
+for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
+  const isMcp = gate === "mcp" || gate === "mcp-store";
+  const accepted = (out) => {
+    if (isMcp) {
+      assert.ok(out.mcp, JSON.stringify(out));
+      assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
+    } else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+  };
+  const rejected = (out, detail) => {
+    if (isMcp) {
+      assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+      assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
+      assert.equal(out.mcp.structuredContent.charged, "unknown");
+      assert.equal(out.mcp.structuredContent.detail, detail, JSON.stringify(out.mcp));
+      assert.equal(out.mcp._meta, undefined);
+    } else {
+      assertWithheld(out.res);
+      assert.equal(out.res.body.detail, detail, JSON.stringify(out.res.body));
+    }
+  };
+
+  for (const permit2 of [false, true]) {
+    const kind = permit2 ? "Permit2" : "EIP-3009";
+    const primary = permit2 ? "permit2Authorization" : "authorization";
+    const companion = permit2 ? "authorization" : "permit2Authorization";
+    await check(gate + ": QA " + kind + " with junk companion authorization delivers content", async () => {
+      for (const junk of [
+        {},
+        { extra: "BUYER-unused" },
+        { from: ["array"], permitted: {}, witness: { to: { nested: true } } },
+        { from: null, to: false, nested: { metadata: true } },
+      ]) {
+        const out = await call(gate, "correct", {
+          permit2,
+          extraInner: { [companion]: junk },
+          recordForwarded: true,
+        });
+        accepted(out);
+        assert.equal(settlements, 1);
+        assert.ok(current.forwarded.length >= 2);
+        for (const forwarded of current.forwarded) {
+          assert.equal(forwarded[primary].from, PAYER);
+          assert.equal(forwarded[companion], undefined);
+        }
+      }
+    });
+
+    await check(gate + ": QA " + kind + " rejects two real authorizations and mismatched payers", async () => {
+      const second = permit2
+        ? { from: PAYER, to: PAYTO, value: "5000", nonce: "0x01" }
+        : { from: PAYER, permitted: { token: USDC, amount: "5000" }, witness: { to: PAYTO } };
+      rejected(await call(gate, "correct", {
+        permit2,
+        extraInner: { [companion]: second },
+      }), "invalid_payer");
+      rejected(await call(gate, "correct", {
+        permit2,
+        extraInner: { [companion]: { extra: "BUYER-unused" } },
+        mutateInner: (inner) => { inner[primary].from = OTHER; },
+      }), "invalid_payer");
+      rejected(await call(gate, "wrong-payer", {
+        permit2,
+        extraInner: { [companion]: { extra: "BUYER-unused" } },
+      }), "transfer_not_found");
+      rejected(await call(gate, "correct", {
+        permit2,
+        mutateInner: (inner) => {
+          for (const key of Object.keys(inner)) delete inner[key];
+          inner[primary] = { extra: "BUYER-unused" };
+        },
+      }), "invalid_payer");
+    });
+  }
+
+  await check(gate + ": KV HTTP 500 without an error field is replay_store_unavailable", async () => {
+    const storage = newStorage("kv");
+    storage.http500 = true;
+    storage.body = {};
+    rejected(await call(gate, "correct", { storage }), "replay_store_unavailable");
+    assert.equal(storage.used.size, 0);
+    storage.http500 = false;
+    accepted(await call(gate, "correct", { storage }));
+    rejected(await call(gate, "correct", { storage }), "transaction_already_used");
   });
 }
 
