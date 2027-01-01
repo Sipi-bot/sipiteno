@@ -277,18 +277,23 @@ export function shortServiceName(name) {
   // Descriptive tail after "(" or ":" is dropped whole, never cut mid-word.
   const head = s.split(/\s*[(::]/)[0].trim();
   if (head && head !== s && head.length >= 8 && head.length <= 32) return head;
-  // Keep whole words plus initials of the dropped words, so near-identical
-  // names (Threshold Fit vs Threshold Optimizer) stay distinct within 32.
-  const words = s.split(" ");
-  for (let keep = words.length - 1; keep >= 1; keep--) {
-    const h = words.slice(0, keep).join(" ");
-    const initials = words.slice(keep).filter((w) => /^[A-Za-z0-9]/.test(w)).map((w) => w[0].toUpperCase()).join(" ");
-    const cand = (h + " " + initials).trim();
-    if (cand.length <= 32) return cand;
+  // x402 Bazaar discards service names longer than 32 characters. Drop only
+  // the redundant brand prefix, keeping the descriptive whole words.
+  const descriptive = s.startsWith("Sipiteno ") && s.length > "Sipiteno ".length
+    ? s.slice("Sipiteno ".length).trim()
+    : s;
+  if (descriptive.length <= 32) return descriptive;
+  const words = descriptive.split(" ");
+  let kept = "";
+  for (const word of words) {
+    const candidate = kept ? kept + " " + word : word;
+    if (candidate.length > 32) break;
+    kept = candidate;
   }
-  const cut = s.slice(0, 32);
-  const sp = cut.lastIndexOf(" ");
-  return sp > 0 ? cut.slice(0, sp) : cut;
+  // A single word longer than the limit cannot preserve a word boundary.
+  if (!kept) return words[0].slice(0, 32);
+  kept = kept.replace(/(?:[\s,;:&\-]+|\s+(?:and|of|the|for|to|with|in|on|a|an))+$/i, "").trim();
+  return kept || words[0];
 }
 
 export function discoveryFor(tool) {

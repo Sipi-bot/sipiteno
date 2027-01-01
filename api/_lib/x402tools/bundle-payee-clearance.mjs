@@ -106,7 +106,7 @@ export const bundlePayeeClearanceTool = {
     vat: { description: "Optional EU VAT number with country prefix, e.g. DE811128135" },
     bic: { description: "Optional BIC/SWIFT, e.g. COBADEFFXXX" },
     eori: { description: "Optional EU EORI number" },
-    type: { description: "Sanctions entity type: individual|entity|vessel|aircraft|any" },
+    type: { description: "Sanctions entity type: individual|entity|vessel|aircraft|any", enum: sanctionsScreenTool.params.type.enum },
   },
   required: ["name", "iban"],
   exampleQuery: { name: "Google Ireland Limited", iban: "IE29AIBK93115212345678", vat: "IE6388047V" },
