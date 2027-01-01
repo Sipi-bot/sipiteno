@@ -2,6 +2,7 @@
 // Same x402 setup as /api/x402-store-check (402 challenge -> verify+settle via facilitator).
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
+import { settleOutcomeUncertain } from "./_lib/x402-paid.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 const SAMPLE_ROWS = [
   {
@@ -197,15 +198,40 @@ export default async function handler(req, res) {
       }),
     });
     const body = await r.text();
-    try { return JSON.parse(body); } catch { return { transportError: "facilitator_http_" + r.status, detail: body.slice(0, 400) }; }
+    let parsed;
+    try { parsed = JSON.parse(body); } catch { return { transportError: "facilitator_http_" + r.status, detail: body.slice(0, 400) }; }
+    if (endpoint !== "settle") return parsed;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { transportError: "facilitator_http_" + r.status, detail: "malformed settlement response" };
+    }
+    return { ...parsed, facilitatorHttpStatus: r.status };
   }
 
   const verified = await facilitator("verify");
   if (!verified.isValid) {
     return res.status(402).json({ error: verified.invalidReason || verified.transportError || "payment_verification_failed" });
   }
-  const settled = await facilitator("settle");
+  // Settlement may already have happened if this request fails: never invite a new payment.
+  let settled;
+  try {
+    settled = await facilitator("settle");
+  } catch {
+    settled = { transportError: "facilitator_unavailable" };
+  }
   if (!settled.success) {
+    if (settleOutcomeUncertain(settled)) {
+      res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        x402Version: 2,
+        error: "Facilitator unavailable",
+        code: "facilitator_unavailable",
+        charged: "unknown",
+        retry_after: 60,
+        note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        ...(settled.transaction ? { transaction: settled.transaction } : {}),
+        detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
+      });
+    }
     return res.status(402).json({ error: settled.errorReason || settled.transportError || "payment_settlement_failed" });
   }
 

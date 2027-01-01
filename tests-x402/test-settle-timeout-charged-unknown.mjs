@@ -322,5 +322,93 @@ async function mcpCall({ fetchImpl, args, env }) {
   ok(Boolean(r && r.description.includes('charged: "unknown"; retry after 60')), "OpenAPI: Store Check 503 documents unknown settlement");
 }
 
+// --- Research List: pending, unknown and malformed settlement responses -------
+{
+  const researchList = (await import("../api/research-list.mjs")).default;
+  const cases = [
+    { name: "settlement_pending HTTP 500", status: 500, body: { success: false, errorReason: "settlement_pending", transaction: "0xresearchpending", network: BASE_CHAIN } },
+    { name: "settlement_pending HTTP 200", status: 200, body: { success: false, errorReason: "settlement_pending", transaction: "0xresearchpending", network: BASE_CHAIN } },
+    { name: "settlement_pending without transaction", status: 200, body: { success: false, errorReason: "settlement_pending" } },
+    { name: "processing", status: 200, body: { success: false, errorReason: "processing" } },
+    { name: "unexpected_settle_error", status: 200, body: { success: false, errorReason: "unexpected_settle_error" } },
+    { name: "unknown reason", status: 200, body: { success: false, errorReason: "portal_glitched_42" } },
+    { name: "facilitator fault", status: 200, body: { success: false, errorReason: "invalid_exact_evm_facilitator_insufficient_balance" } },
+    { name: "HTTP 502 with rejection reason", status: 502, body: { success: false, errorReason: "insufficient_funds" } },
+    { name: "HTTP 504 JSON", status: 504, body: { success: false, errorReason: "gateway_timeout" } },
+    { name: "rejection with transaction", status: 200, body: { success: false, errorReason: "insufficient_funds", transaction: "0xresearchpending" } },
+    { name: "empty object", status: 200, body: {} },
+    { name: "JSON null", status: 200, body: null },
+    { name: "JSON array", status: 200, body: [1, 2, 3] },
+    { name: "JSON primitive", status: 200, body: "unexpected" },
+    { name: "JSON boolean", status: 200, body: false },
+    { name: "non-JSON", status: 502, raw: "<html>Bad Gateway</html>" },
+    { name: "timeout", throws: true },
+    { name: "response body read failure", bodyThrows: true },
+    { name: "definite insufficient funds", status: 200, body: { success: false, errorReason: "insufficient_funds" }, rejected: true },
+    { name: "definite invalid payload", status: 400, body: { success: false, errorReason: "invalid_payload" }, rejected: true },
+    { name: "success", status: 200, body: { success: true, transaction: "0x" + "1".repeat(64), network: BASE_CHAIN, payer: "0xpayer" }, success: true },
+    { name: "verification rejected", status: 200, verifyRejected: true },
+  ];
+
+  const realFetch = globalThis.fetch;
+  const oldWallet = process.env.SIPI_X402_PAY_TO_WALLET;
+  const oldFacilitator = process.env.AGENTMAIL_X402_FACILITATOR;
+  process.env.SIPI_X402_PAY_TO_WALLET = PAYTO;
+  delete process.env.AGENTMAIL_X402_FACILITATOR;
+  try {
+    for (const c of cases) {
+      let settleCalls = 0;
+      globalThis.fetch = async (url) => {
+        const u = String(url);
+        if (u.endsWith("/verify")) {
+          return new Response(JSON.stringify(c.verifyRejected ? { isValid: false, invalidReason: "insufficient_funds" } : { isValid: true, payer: "0xpayer" }));
+        }
+        if (u.endsWith("/settle")) {
+          settleCalls++;
+          if (c.throws) throw new Error("abort (settle timeout)");
+          if (c.bodyThrows) return { status: 200, text: async () => { throw new Error("connection reset"); } };
+          return new Response(c.raw !== undefined ? c.raw : JSON.stringify(c.body), { status: c.status });
+        }
+        return new Response("{}");
+      };
+      const res = mkRes();
+      const label = "Research List: " + c.name;
+      try {
+        await researchList({
+          method: "GET", url: "/api/research-list", headers: { "payment-signature": paymentHeader() }, query: {},
+        }, res);
+        const body = res.body || {};
+        let passed;
+        if (c.success) {
+          passed = settleCalls === 1 && res.code === 200 && Boolean(body.sample)
+            && body.paid && body.paid.amount === "50" && Boolean(res.h["payment-response"]);
+        } else if (c.verifyRejected) {
+          passed = settleCalls === 0 && res.code === 402 && body.error === "insufficient_funds";
+        } else if (c.rejected) {
+          passed = settleCalls === 1 && res.code === 402 && body.error === c.body.errorReason
+            && body.charged === undefined && !body.sample;
+        } else {
+          passed = settleCalls === 1 && res.code === 503 && body.code === "facilitator_unavailable"
+            && body.charged === "unknown" && body.retry_after === 60 && res.h["retry-after"] === "60"
+            && typeof body.note === "string" && body.note.includes("do not re-sign")
+            && body.accepts === undefined && res.h["payment-required"] === undefined
+            && res.h["payment-response"] === undefined && !body.sample && !body.paid
+            && (c.body && c.body.transaction ? body.transaction === c.body.transaction : body.transaction === undefined);
+        }
+        ok(Boolean(passed), label + (c.success ? " => 200" : c.rejected || c.verifyRejected ? " => 402" : " => 503 charged unknown, no new challenge")
+          + (passed ? "" : " (got " + res.code + " " + JSON.stringify(body).slice(0, 250) + ")"));
+      } catch (e) {
+        ok(false, label + " threw: " + e.message);
+      }
+    }
+  } finally {
+    globalThis.fetch = realFetch;
+    if (oldWallet === undefined) delete process.env.SIPI_X402_PAY_TO_WALLET;
+    else process.env.SIPI_X402_PAY_TO_WALLET = oldWallet;
+    if (oldFacilitator === undefined) delete process.env.AGENTMAIL_X402_FACILITATOR;
+    else process.env.AGENTMAIL_X402_FACILITATOR = oldFacilitator;
+  }
+}
+
 console.log(`\n${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);
