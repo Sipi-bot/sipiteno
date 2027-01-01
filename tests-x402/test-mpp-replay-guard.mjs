@@ -145,6 +145,63 @@ for (const [name, spt] of [["deactivated token", "spt_deactivated"], ["expired t
   ok(a.status === 200 && a.pi === 1 && toolRunInvoked === 1 && a.body.x402 && a.body.x402.paid === true, "valid SPT (unix-seconds expiry): 200, tool ran once, exactly one PaymentIntent", { status: a.status, pi: a.pi, runs: toolRunInvoked });
 }
 
+// -- round 3 P2.4: MPP fails closed when the replay store is down
+{
+  const downStores = [
+    ["throwing store", () => ({ rememberEvent: async () => { throw new Error("store down"); }, forgetEvent: async () => {} })],
+    ["hanging store", () => ({ rememberEvent: () => new Promise(() => {}), forgetEvent: async () => {} })],
+  ];
+  for (const [name, make] of downStores) {
+    const ch = await stripeChallenge();
+    resetCounters();
+    const auth = ser(ch, { spt: "spt_ok_1" });
+    const a = await stripeCall(auth, { billingStore: make() });
+    ok(a.status === 503 && a.body.charged === false && a.body.error === "billing_store_unavailable" && toolRunInvoked === 0 && a.pi === 0,
+      "Stripe MPP " + name + ": 503 charged:false, tool not run, no PaymentIntent", a);
+    resetCounters();
+    const retry = await stripeCall(auth, { billingStore: createMemoryBillingStore() });
+    ok(retry.status === 200 && toolRunInvoked === 1 && retry.pi === 1, "Stripe MPP retry after " + name + " recovers: 200", retry);
+  }
+
+  const callWithEnv = async (e, auth, billingStore = null, tl = stripeTool, query = { domain: "stripe.com" }) => {
+    mppGuardTestReset();
+    const r = mkRes();
+    const deps = { env: e, log: async () => {} };
+    if (billingStore) deps.billingStore = billingStore;
+    await servePaid(tl, { method: "GET", url: tl.path + "?" + new URLSearchParams(query), query, headers: { authorization: auth } }, r, deps);
+    return { status: r.code, body: r.body || {} };
+  };
+  {
+    const ch = await stripeChallenge();
+    resetCounters();
+    const a = await callWithEnv({ ...process.env, VERCEL_ENV: "production" }, ser(ch, { spt: "spt_ok_1" }));
+    ok(a.status === 503 && a.body.charged === false && toolRunInvoked === 0 && a.status !== 200,
+      "Stripe MPP production without a store: 503 charged:false, tool not run", a);
+  }
+
+  // -- round 3 P2.2: livemode must be present and match
+  const { precheckStripeMppPayment, stripeMppChallengeFor } = await import("../api/_lib/x402-stripe-mpp.mjs");
+  for (const live of [false, true]) {
+    const key = live ? ["sk", "live", "placeholder", "round3"].join("_") : process.env.STRIPE_SECRET_KEY;
+    const e = { ...process.env, STRIPE_SECRET_KEY: key };
+    for (const mode of [true, false, undefined]) {
+      const c = await stripeMppChallengeFor(stripeTool, { method: "GET", url: stripeTool.path, headers: {} }, e);
+      assert.ok(c && c.value, "stripe challenge for livemode test");
+      const ch = Challenge.deserialize(c.value);
+      const token = grantedToken({ livemode: mode });
+      if (mode === undefined) delete token.livemode;
+      const req = { method: "GET", url: stripeTool.path, headers: { authorization: ser(ch, { spt: "spt_ok_1" }) } };
+      const out = await precheckStripeMppPayment(stripeTool, req, e, { fetch: async (url, init) => {
+        assert.equal(init.method, "GET");
+        return new Response(JSON.stringify(token), { status: 200 });
+      } });
+      const should = mode === live;
+      ok(Boolean(out && out.ok) === should, "Stripe MPP " + (live ? "live" : "test") + " key with token livemode " + String(mode) + (should ? ": accepted" : ": rejected"), out);
+    }
+  }
+  mppGuardTestReset();
+}
+
 // -- rate limiting by IP (forged garbage credentials, no challenge id)
 {
   await stripeChallenge();
@@ -260,50 +317,70 @@ const xrplTool = {
 let xrplRunCount = 0;
 let xrplRunImpl = async () => { xrplRunCount++; return { ok: true, result: { verdict: "ok" } }; };
 xrplTool.run = async (v) => xrplRunImpl(v);
-const memoData = Buffer.from("sipiteno:" + xrplTool.slug, "utf-8").toString("hex").toUpperCase();
-const rpcResult = {
+const utf8Hex = (s) => Buffer.from(String(s), "utf-8").toString("hex").toUpperCase();
+// P1-1 fixtures: every XRPL redemption needs a nonce + private redemption
+// secret from a fresh ?rail=xrpl 402.
+let xrplExtra = null;
+async function xrplChallenge() {
+  mppGuardTestReset();
+  const r = mkRes();
+  await servePaid(xrplTool, { method: "GET", url: xrplTool.path + "?rail=xrpl", query: { rail: "xrpl" }, headers: {} }, r, { env: process.env, fetch: globalThis.fetch });
+  const x = (r.body.accepts || []).find((a) => a.scheme === "xrpl-payment");
+  assert.ok(x && x.extra && x.extra.nonce && x.extra.redemption_secret, "xrpl challenge issues a nonce + secret");
+  xrplExtra = x.extra;
+  return x.extra;
+}
+const rpcResult = () => ({
   validated: true, TransactionType: "Payment",
   Account: "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
   Destination: "rD4t4buhHhJmVk6kyrerAwqTQbArH7SFJ6",
+  Flags: 0,
   Amount: "800",
-  Memos: [{ Memo: { MemoType: Buffer.from("sipiteno", "utf-8").toString("hex").toUpperCase(), MemoData: memoData } }],
-};
+  meta: { TransactionResult: "tesSUCCESS", delivered_amount: "800" },
+  Memos: [{ Memo: { MemoType: utf8Hex("sipiteno"), MemoData: utf8Hex(xrplTool.slug + ":" + (xrplExtra ? xrplExtra.nonce : "missing")) } }],
+});
 globalThis.fetch = async (url) => {
   const u = String(url);
   if (u.startsWith("https://xrplcluster.com") || u.includes("xrpl")) {
-    return new Response(JSON.stringify({ result: rpcResult }), { status: 200 });
+    return new Response(JSON.stringify({ result: rpcResult() }), { status: 200 });
   }
   if (u.includes("posthog")) return new Response("{}", { status: 200 });
   return new Response("{}", { status: 404 });
 };
 
-async function xrplCall(hash, { billingStore = null } = {}) {
+async function xrplCall(hash, { billingStore = null, secret = null } = {}) {
   const r = mkRes();
   const deps = { env: process.env, log: async () => {} };
   if (billingStore) deps.billingStore = billingStore;
-  await servePaid(xrplTool, { method: "GET", url: xrplTool.path, query: {}, headers: { "x-rppl-tx": hash } }, r, deps);
+  const headers = { "x-rppl-tx": hash };
+  if (secret) headers["x-rppl-secret"] = secret;
+  await servePaid(xrplTool, { method: "GET", url: xrplTool.path, query: {}, headers }, r, deps);
   return { status: r.code, body: r.body || {} };
 }
 
 // -- sequential replay + case-insensitivity
 {
+  await xrplChallenge();
+  const secret = xrplExtra.redemption_secret;
   const store = createMemoryBillingStore();
   xrplRunCount = 0;
-  const a = await xrplCall(XRPL_HASH_A, { billingStore: store });
+  const a = await xrplCall(XRPL_HASH_A, { billingStore: store, secret });
   ok(a.status === 200 && xrplRunCount === 1, "XRPL first claim delivers", { status: a.status, runs: xrplRunCount });
-  const b = await xrplCall(XRPL_HASH_A, { billingStore: store });
+  const b = await xrplCall(XRPL_HASH_A, { billingStore: store, secret });
   ok(b.status === 409 && b.body.error === "transaction_already_used" && xrplRunCount === 1, "XRPL same tx rejected with transaction_already_used, no second delivery", b);
-  const c = await xrplCall(XRPL_HASH_A.toUpperCase(), { billingStore: store });
+  const c = await xrplCall(XRPL_HASH_A.toUpperCase(), { billingStore: store, secret });
   ok(c.status === 409 && xrplRunCount === 1, "XRPL different hex letter case also blocked", c.status);
 }
 
 // -- concurrent same tx (different case): exactly one delivery
 {
+  await xrplChallenge();
+  const secret = xrplExtra.redemption_secret;
   const store = createMemoryBillingStore();
   xrplRunCount = 0;
   const [p, q] = await Promise.all([
-    xrplCall(XRPL_HASH_B, { billingStore: store }),
-    xrplCall(XRPL_HASH_B.toUpperCase(), { billingStore: store }),
+    xrplCall(XRPL_HASH_B, { billingStore: store, secret }),
+    xrplCall(XRPL_HASH_B.toUpperCase(), { billingStore: store, secret }),
   ]);
   const statuses = [p.status, q.status].sort();
   ok(statuses[0] === 200 && statuses[1] === 409 && xrplRunCount === 1, "XRPL concurrent same tx: one delivery, one transaction_already_used", { statuses, runs: xrplRunCount });
@@ -311,8 +388,10 @@ async function xrplCall(hash, { billingStore = null } = {}) {
 
 // -- store unavailable -> 503 charged:true, no delivery
 {
+  await xrplChallenge();
+  const secret = xrplExtra.redemption_secret;
   xrplRunCount = 0;
-  const a = await xrplCall(XRPL_HASH_C); // no billingStore, no SOS/KV env
+  const a = await xrplCall(XRPL_HASH_C, { secret }); // no billingStore, no SOS/KV env
   ok(a.status === 503 && a.body.charged === true && a.body.error === "xrpl_replay_store_unavailable" && xrplRunCount === 0, "XRPL store unavailable: 503 charged:true, refused before tool.run()", a);
   ok(/sales@sipiteno\.com/.test(String(a.body.note || "")), "unavailable response names the support contact");
   ok(!/deliver your result manually|redelivery/.test(String(a.body.note || "")), "no manual delivery promise in customer text");
@@ -321,17 +400,21 @@ async function xrplCall(hash, { billingStore = null } = {}) {
 // -- store throws -> 503 charged:true
 {
   const throwingStore = { kind: "memory", rememberEvent: async () => { throw new Error("boom"); }, forgetEvent: async () => {}, hasEvent: async () => false };
+  await xrplChallenge();
+  const secret = xrplExtra.redemption_secret;
   xrplRunCount = 0;
-  const a = await xrplCall(XRPL_HASH_C, { billingStore: throwingStore });
+  const a = await xrplCall(XRPL_HASH_C, { billingStore: throwingStore, secret });
   ok(a.status === 503 && a.body.charged === true && xrplRunCount === 0, "XRPL store throws: 503 charged:true, no delivery", a);
 }
 
 // -- store hangs -> 503 within the guard timeout (no multi-second stalls)
 {
   const hangingStore = { kind: "memory", rememberEvent: () => new Promise(() => {}), forgetEvent: async () => {} };
+  await xrplChallenge();
+  const secret = xrplExtra.redemption_secret;
   xrplRunCount = 0;
   const t0 = Date.now();
-  const a = await xrplCall(XRPL_HASH_C, { billingStore: hangingStore });
+  const a = await xrplCall(XRPL_HASH_C, { billingStore: hangingStore, secret });
   const dt = Date.now() - t0;
   ok(a.status === 503 && a.body.charged === true && xrplRunCount === 0 && dt < 10000, "XRPL store hang: 503 within guard timeout (" + dt + "ms)", a);
 }
@@ -340,9 +423,11 @@ async function xrplCall(hash, { billingStore = null } = {}) {
 {
   mppGuardTestReset(); // simulate the end of the store outage
   const store = createMemoryBillingStore();
+  await xrplChallenge();
+  const secret = xrplExtra.redemption_secret;
   xrplRunImpl = async () => { xrplRunCount++; return { ok: false, status: 424, error: "store_unreachable" }; };
   xrplRunCount = 0;
-  const a = await xrplCall(XRPL_HASH_C, { billingStore: store });
+  const a = await xrplCall(XRPL_HASH_C, { billingStore: store, secret });
   ok(a.status === 424 && a.body.charged === true, "XRPL tool failure: 424 charged:true (documented)", a);
   ok(/sales@sipiteno\.com/.test(String(a.body.note || "")) && !/Retry the same request|redelivery/.test(String(a.body.note || "")), "tool-failure text: support contact, no same-tx retry promise");
   xrplRunImpl = async () => { xrplRunCount++; return { ok: true, result: { verdict: "ok" } }; };
@@ -351,13 +436,15 @@ async function xrplCall(hash, { billingStore = null } = {}) {
 // -- invalid input does NOT consume the tx claim (claim happens after validation)
 {
   const store = createMemoryBillingStore();
+  await xrplChallenge();
+  const secret = xrplExtra.redemption_secret;
   xrplRunCount = 0;
   xrplTool.validate = () => ({ ok: false, error: "invalid_input" });
-  const a = await xrplCall(XRPL_HASH_C, { billingStore: store });
+  const a = await xrplCall(XRPL_HASH_C, { billingStore: store, secret });
   ok(a.status === 400 && a.body.charged === false, "invalid input: 400 charged:false before claim", a);
   xrplTool.validate = () => ({ ok: true, value: {} });
   xrplRunImpl = async () => { xrplRunCount++; return { ok: true, result: { verdict: "ok" } }; };
-  const b = await xrplCall(XRPL_HASH_C, { billingStore: store });
+  const b = await xrplCall(XRPL_HASH_C, { billingStore: store, secret });
   ok(b.status === 200 && xrplRunCount === 1, "same tx still claimable after the invalid (unclaimed) attempt", b);
 }
 
