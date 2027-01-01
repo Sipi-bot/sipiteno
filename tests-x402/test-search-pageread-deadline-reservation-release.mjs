@@ -6,7 +6,11 @@ const root = process.cwd();
 const load = (p) => import(pathToFileURL(root + "/" + p).href);
 const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-const PAYER = "0x" + "3".repeat(40);
+import { createRequire } from "node:module";
+const { privateKeyToAccount } = createRequire(pathToFileURL(root + "/package.json"))("viem/accounts");
+// Throwaway test account; some release branches verify the signature locally.
+const account = privateKeyToAccount("0x" + "11".repeat(32));
+const PAYER = account.address.toLowerCase();
 const RELAYER = "0x" + "9".repeat(40);
 const TX = "0x" + "a".repeat(64);
 const TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
@@ -57,7 +61,28 @@ if (typeof proofMod.reserveReplaySlot !== "function") {
 let current = pageReadTool;
 let n = 7;
 const env = { SIPI_X402_PAY_TO_WALLET: PAYTO, KV_REST_API_URL: "https://kv.test", KV_REST_API_TOKEN: "test-token", VERCEL_ENV: "production" };
+async function callSigned(hdr) {
+  const p = JSON.parse(Buffer.from(hdr, "base64").toString("utf8"));
+  const a = p.payload.authorization;
+  a.validAfter = "0";
+  a.validBefore = String(Math.floor(Date.now() / 1000) + 3600);
+  p.payload.signature = await account.signTypedData({
+    domain: { name: "USD Coin", version: "2", chainId: 8453, verifyingContract: USDC },
+    types: { TransferWithAuthorization: [
+      { name: "from", type: "address" }, { name: "to", type: "address" },
+      { name: "value", type: "uint256" }, { name: "validAfter", type: "uint256" },
+      { name: "validBefore", type: "uint256" }, { name: "nonce", type: "bytes32" },
+    ] },
+    primaryType: "TransferWithAuthorization",
+    message: { from: a.from, to: a.to, value: BigInt(a.value), validAfter: BigInt(a.validAfter), validBefore: BigInt(a.validBefore), nonce: a.nonce },
+  });
+  return Buffer.from(JSON.stringify(p)).toString("base64");
+}
+const signedHeaders = new Map();
+
 async function call(tool, ago, hdr) {
+  if (!signedHeaders.has(hdr)) signedHeaders.set(hdr, await callSigned(hdr));
+  hdr = signedHeaders.get(hdr);
   current = tool;
   const res = mkRes();
   const query = tool.exampleQuery;
