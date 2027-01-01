@@ -185,13 +185,15 @@ export function releaseClaim(sub, week, path) {
   }
 }
 
-// The existing unsubscribe route marks the contact unsubscribed in the Resend audience.
+// The existing unsubscribe route stores every opt-out in the Resend audience,
+// creating an unsubscribed contact when the subscriber was not there yet.
 async function isUnsubscribed(sub, apiKey) {
   const audience = process.env.RESEND_SIPITENO_AUDIENCE_ID || AUDIENCE_ID;
   const r = await fetch(RESEND + "/audiences/" + encodeURIComponent(audience) + "/contacts/" + encodeURIComponent(sub.email), {
     method: "GET",
     headers: { Authorization: "Bearer " + apiKey },
   });
+  // A 404 means not opted out, because /api/unsubscribe creates a contact for every opt-out.
   if (r.status === 404) return false;
   if (!r.ok) throw new Error("resend unsubscribe check " + r.status);
   const c = await r.json();

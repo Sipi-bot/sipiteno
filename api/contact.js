@@ -82,7 +82,7 @@ function leadKind(body) {
   const svc = body.service.trim().toLowerCase();
   if (svc === CHECKLIST_SERVICE) return "checklist";
   if (svc === FLEET_SERVICE) return "fleet";
-  if (/shopify script-tag checklist/i.test(svc)) return "shopify";
+  if (svc === "shopify script-tag checklist") return "shopify";
   return "";
 }
 
@@ -106,9 +106,23 @@ function leadRateLimited(req) {
   return hitLimit("ip:" + clientIp(req));
 }
 
+function recipientKey(email) {
+  // Only the rate-limit key is normalised; mail still goes to the address as given.
+  const v = email.trim().slice(0, MAX_LEN.email).toLowerCase();
+  const at = v.lastIndexOf("@");
+  if (at < 0) return v;
+  let local = v.slice(0, at).split("+")[0];
+  let domain = v.slice(at + 1).replace(/\.+$/, "");
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    local = local.replace(/\./g, "");
+    domain = "gmail.com";
+  }
+  return local + "@" + domain;
+}
+
 function recipientRateLimited(email) {
   if (!email) return false;
-  return hitLimit("email:" + email.trim().slice(0, MAX_LEN.email).toLowerCase());
+  return hitLimit("email:" + recipientKey(email));
 }
 
 function _resetLeadRateLimit() { LEAD_HITS.clear(); }

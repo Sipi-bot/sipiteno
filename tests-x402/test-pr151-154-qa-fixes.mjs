@@ -561,6 +561,142 @@ await t("Shopify form sends marketing_consent", async () => {
   assert.ok(!/id="consent"[^>]*\bchecked\b/.test(html));
 });
 
+
+// ---------- PR #158 third review ----------
+const unsubCopy = join(mkdtempSync(join(tmpdir(), "unsubscribe-")), "unsubscribe.mjs");
+writeFileSync(unsubCopy, readFileSync(new URL("../api/unsubscribe.js", import.meta.url)));
+const unsubscribe = (await import(pathToFileURL(unsubCopy).href)).default;
+
+await t("#154 a Stripe-only subscriber unsubscribes, and --send then skips them", async () => {
+  const contacts = new Map(); // Alice, Bob and Carol are not in the Resend audience.
+  const created = [];
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url);
+    if (!u.includes("/audiences/")) return prev(url, init);
+    const body = init.body ? JSON.parse(init.body) : null;
+    const audience = "20e999c8-10ce-443b-b96a-70761bbdb607";
+    assert.ok(u.startsWith("https://api.resend.com/audiences/" + audience + "/contacts"), u);
+    if (init.method === "POST") {
+      created.push(body);
+      contacts.set(body.email, body.unsubscribed);
+      return new Response(JSON.stringify({ id: "c1" }), { status: 201 });
+    }
+    const who = decodeURIComponent(u.split("/contacts/")[1] || "");
+    if (!contacts.has(who)) return new Response("{}", { status: 404 });
+    if (init.method === "PATCH") contacts.set(who, body.unsubscribed);
+    return new Response(JSON.stringify({ unsubscribed: contacts.get(who) }), { status: 200 });
+  };
+  const html = digest.digestHtml({ name: "Seller Watch", email: "alice@alpha.example", id: "sub_a" }, "2026-W53");
+  const link = new URL(html.match(/href="([^"]+)"[^>]*>Unsubscribe<\/a>/)[1].replaceAll("&amp;", "&"));
+  try {
+    const first = await runDigest([]);
+    assert.ifError(first.err);
+    const before = await runDigest(["--send"]);
+    assert.deepEqual(before.sends.map((x) => x.body.to[0]), ["alice@alpha.example", "bob@other.example", "carol@third.example"], "404 before any opt-out means not opted out");
+
+    const call = async (req) => {
+      const res = mockRes();
+      res.send = (b) => { res.body = b; return res; };
+      await unsubscribe(req, res);
+      return res;
+    };
+    const get = await call({ method: "GET", query: Object.fromEntries(link.searchParams) });
+    assert.ok(!String(get.body).includes("You have been unsubscribed"));
+    assert.equal(contacts.size, 0, "unsigned GET does not change state");
+
+    const done = await call({ method: "POST", query: {}, body: Object.fromEntries(link.searchParams) });
+    assert.match(String(done.body), /You have been unsubscribed/);
+    assert.equal(contacts.get("alice@alpha.example"), true);
+    assert.deepEqual(created, [{ email: "alice@alpha.example", unsubscribed: true }]);
+
+    const after = await runDigest(["--send"]);
+    assert.ifError(after.err);
+    assert.equal(after.code, 0);
+    assert.deepEqual(after.sends.map((x) => x.body.to[0]), ["bob@other.example", "carol@third.example"]);
+
+    contacts.set("bob@other.example", false);
+    const existing = await call({ method: "POST", query: {}, body: { email: "bob@other.example", audience: link.searchParams.get("audience") } });
+    assert.match(String(existing.body), /You have been unsubscribed/);
+    assert.equal(contacts.get("bob@other.example"), true);
+    assert.equal(created.length, 1, "existing contact is updated, not recreated");
+  } finally {
+    globalThis.fetch = prev;
+  }
+});
+
+await t("#154 unsubscribe shows an error, never success, when the opt-out cannot be stored", async () => {
+  const prev = globalThis.fetch;
+  const audience = "20e999c8-10ce-443b-b96a-70761bbdb607";
+  const cases = [
+    { patch: 404, create: 500 },
+    { patch: 404, create: 403 },
+    { patch: 404, create: 422 },
+    { patch: 404, create: 409 },
+    { patch: 404, create: "throw" },
+    { patch: 500, create: 201 },
+    { patch: "throw", create: 201 },
+  ];
+  try {
+    for (const c of cases) {
+      globalThis.fetch = async (url, init = {}) => {
+        const status = init.method === "POST" ? c.create : c.patch;
+        if (status === "throw") throw new Error("storage unavailable alice@alpha.example");
+        return new Response(JSON.stringify({ message: "failure alice@alpha.example" }), { status });
+      };
+      const res = mockRes();
+      res.send = (b) => { res.body = b; return res; };
+      captureLogs();
+      try {
+        await unsubscribe({ method: "POST", query: {}, body: { email: "alice@alpha.example", audience } }, res);
+      } finally { restoreLogs(); }
+      const body = String(res.body);
+      assert.ok(!body.includes("You have been unsubscribed"), JSON.stringify(c));
+      assert.match(body, /We could not save your unsubscribe/, JSON.stringify(c));
+      assert.match(body, /reply to our email or email sales@sipiteno\.com/, JSON.stringify(c));
+      assert.ok(!logs.join("\n").includes("alice@alpha.example"), logs.join("\n"));
+    }
+  } finally {
+    restoreLogs();
+    globalThis.fetch = prev;
+  }
+});
+
+await t("recipient rate limit normalises case, +tags, Gmail dots and trailing domain dots", async () => {
+  const groups = [
+    ["victim@example.org", "VICTIM+1@example.org", "victim+2@example.org.", "victim+3+4@EXAMPLE.org", "Victim@example.org", "victim+5@example.org."],
+    ["first.last@gmail.com", "firstlast+1@gmail.com", "F.I.R.S.T.L.A.S.T@gmail.com.", "firstlast@googlemail.com", "first.last+tag@googlemail.com", "firstlast@gmail.com"],
+  ];
+  for (const g of groups) {
+    reset();
+    const codes = [];
+    for (let i = 0; i < g.length; i++) codes.push((await post(request(FLEET, { email: g[i] }), { "x-real-ip": "192.0.2." + (120 + i) })).statusCode);
+    assert.deepEqual(codes, [200, 200, 200, 200, 200, 429], g[0]);
+    assert.equal(visitorMail().length, 5);
+    assert.equal(visitorMail()[1].body.to[0], g[1], "delivered address is not rewritten");
+  }
+  reset();
+  for (let i = 0; i < 5; i++) await post(request(FLEET, { email: "a.b@example.org" }), { "x-real-ip": "192.0.2." + (140 + i) });
+  const other = await post(request(FLEET, { email: "ab@example.org" }), { "x-real-ip": "192.0.2.150" });
+  assert.equal(other.statusCode, 200, "dots remain significant outside Gmail");
+});
+
+await t("Shopify checklist email requires the exact service, case-normalised", async () => {
+  reset();
+  let i = 0;
+  for (const service of ["Shopify script-tag checklist extra", "x Shopify script-tag checklist", "Shopify script-tag"]) {
+    calls = [];
+    const r = await post(request(service, { marketing_consent: true }), { "x-real-ip": "192.0.2." + (160 + i++) });
+    assert.equal(r.statusCode, 200);
+    assert.equal(visitorMail().length, 0, service);
+    assert.equal(audience().length, 0, service);
+  }
+  calls = [];
+  await post(request("  SHOPIFY Script-Tag Checklist ", { marketing_consent: true }), { "x-real-ip": "192.0.2.170" });
+  assert.equal(visitorMail().length, 1);
+  assert.equal(audience().length, 1);
+});
+
 globalThis.fetch = realFetch;
 console.log(pass + " passed, " + fail + " failed");
 realProcessExit(fail ? 1 : 0);
