@@ -62,6 +62,23 @@ ok(/medium\/large apply from 2026-12-30/.test(rNoSize.action), "no size: action 
 const rDays = (await T.run(T.validate({ commodity: "soy", company_size: "medium", now: "2026-12-30", placed_on: "2027-01-01" }).value)).result;
 ok(rDays.days_to_deadline === 0, "days: application day -> 0");
 
+// hs-prefix strictness (Agorean bug report 2027-01-01: 0902 tea -> coffee, 0101 horses -> cattle)
+const rTea = (await T.run(T.validate({ hs: "0902", company_size: "large" }).value)).result;
+ok(rTea.in_scope === false && rTea.scope_status === "hs_out_of_scope", "hs: 0902 tea -> out of scope");
+const rHorses = (await T.run(T.validate({ hs: "0101", company_size: "large" }).value)).result;
+ok(rHorses.in_scope === false && rHorses.scope_status === "hs_out_of_scope", "hs: 0101 horses -> out of scope");
+const rCoffee = (await T.run(T.validate({ hs: "0901", company_size: "large" }).value)).result;
+ok(rCoffee.in_scope === true && rCoffee.scope_status === "in_scope", "hs: 0901 coffee still in scope");
+const rPeanut = (await T.run(T.validate({ hs: "1202", company_size: "large" }).value)).result;
+ok(rPeanut.in_scope === false && rPeanut.scope_status === "hs_out_of_scope", "hs: 1202 peanuts -> out of scope");
+const rSoy = (await T.run(T.validate({ hs: "1201", company_size: "large" }).value)).result;
+ok(rSoy.in_scope === true, "hs: 1201 soybeans still in scope");
+const rWoodCh = (await T.run(T.validate({ hs: "44", company_size: "large" }).value)).result;
+ok(rWoodCh.in_scope === true, "hs: 2-digit 44 stays chapter-level");
+const rPigs = (await T.run(T.validate({ hs: "0103", company_size: "large" }).value)).result;
+ok(rPigs.in_scope === false && rPigs.scope_status === "hs_out_of_scope", "hs: 0103 pigs -> out of scope");
+ok(rTea.deadline === null && rTea.requirements.length === 0, "hs_out_of_scope: no deadline, no requirements");
+
 // output hygiene
 ok(T.description.includes("eudr-scope-check"), "desc: slug present");
 ok(T.description.length <= 500, `desc: <=500 chars (${T.description.length})`);
