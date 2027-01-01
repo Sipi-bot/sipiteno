@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // charged:"unknown" for uncertain settlement outcomes (settle timeout/fault
 // after verification) in both the HTTP path and the MCP path. Pre-settlement
 // failures keep charged:false. Run: node tests-x402/test-settle-timeout-charged-unknown.mjs

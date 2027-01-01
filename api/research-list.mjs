@@ -3,6 +3,8 @@
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
 import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreMissing, sendReplayStoreUnavailable } from "./_lib/settlement-transfer-proof.mjs";
+import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
 const SAMPLE_ROWS = [
@@ -99,6 +101,7 @@ const SAMPLE_ROWS = [
 ];
 
 export default async function handler(req, res) {
+  const requestStartedAt = Date.now();
   const PAY_TO = (process.env.SIPI_X402_PAY_TO_WALLET || "").trim();
   const PRICE_USD = 50;
   const PUBLIC_URL = "https://sipiteno.com";
@@ -208,6 +211,11 @@ export default async function handler(req, res) {
     return { ...parsed, facilitatorHttpStatus: r.status };
   }
 
+  // Research List settles on Base only. Refuse before verify/settle when a deployment needs a replay store and none is complete.
+  if (replayStoreMissing(process.env)) {
+    return sendReplayStoreUnavailable(res);
+  }
+
   const verified = await facilitator("verify");
   if (!verified.isValid) {
     return res.status(402).json({ error: verified.invalidReason || verified.transportError || "payment_verification_failed" });
@@ -236,9 +244,23 @@ export default async function handler(req, res) {
     return res.status(402).json({ error: settled.errorReason || settled.transportError || "payment_settlement_failed" });
   }
 
+  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements, fetch, env: process.env, startedAt: requestStartedAt });
+  if (!proof.ok) {
+    await recordSettlementProofFailure(() => logCall({
+      route: "/api/research-list",
+      http_status: 503,
+      billed: isHealthProbe(req) ? "health" : "settlement_unverified",
+      amount: null,
+      network: requirements.network,
+      tx_hash: settlementTransaction(settled) || null,
+      payer: verified.payer || null,
+    }, { env: process.env, fetch, req }), requestStartedAt);
+    return sendSettlementProofError(res, proof, settled);
+  }
+
   const q = req.query || {};
   const clip = (v) => String(v || "").slice(0, 120);
-  const tx = settled.transaction || settled.payout || null;
+  const tx = settlementTransaction(settled) || settled.payout || null;
   res.setHeader("Payment-Response", Buffer.from(JSON.stringify({ success: settled.success, transaction: tx })).toString("base64"));
   const paidBody = await attachPaidReceipt({
     req, res, env: process.env, fetch,

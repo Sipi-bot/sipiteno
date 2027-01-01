@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Unpaid POST x402 routes must return a v2 402 quickly, including when the
 // client declares a body and never finishes sending it.
 // Run: node tests-x402/test-post-unpaid-402.mjs

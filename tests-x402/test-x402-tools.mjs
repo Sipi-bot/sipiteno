@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 import { DETAILED_INPUT_HEADER_B64_MAX, DETAILED_INPUT_HEADER_ROUTES, PREFLIGHT_OUTPUT_HEADER_B64_MAX } from "../api/_lib/x402-paid.mjs";
 // Tests for api/x402/[tool].mjs: payment flow (mocked facilitator) + tool logic (mocked and live upstreams).
 // Run: node tests/test-x402-tools.mjs   (live=1 env runs the live-upstream cases too)

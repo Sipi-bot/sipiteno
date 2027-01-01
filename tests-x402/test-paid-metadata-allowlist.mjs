@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Regression tests (PR #144 review): paid-path facilitator payloads must carry
 // ONLY server-owned resource/bazaar discovery metadata and an allowlist of the
 // payment protocol fields. Buyer-supplied resource, description, mimeType,

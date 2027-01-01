@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Facilitator-fault classifier + ONE fallback settle (spec v2 s.9; Dec 2026
 // outage where the public facilitator ran out of gas and buyers re-signed).
 // Run: node tests-x402/test-facilitator-fault-fallback.mjs

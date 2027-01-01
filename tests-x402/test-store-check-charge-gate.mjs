@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Offline regression tests: Store Check settles only on a real result, on every rail.
 // Run: node tests-x402/test-store-check-charge-gate.mjs
 import assert from "node:assert/strict";

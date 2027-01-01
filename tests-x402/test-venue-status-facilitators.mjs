@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Facilitator venues (payai / cdp / roundhouse / x402.org) in venue-status.
 // Offline checks: all upstream feeds are mocked, time is injected.
 // Run: node tests-x402/test-venue-status-facilitators.mjs

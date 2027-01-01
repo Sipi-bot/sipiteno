@@ -23,6 +23,7 @@ function norm(a) {
   try { return getAddress(a).toLowerCase(); } catch { return null; }
 }
 import { getAddress } from "viem";
+import { decodeBaseUsdcTransfers, readBaseChainReceipt, usdcDecimalBounds } from "../settlement-transfer-proof.mjs";
 
 export const paymentProofTool = {
   slug: "payment-proof",
@@ -78,30 +79,31 @@ export const paymentProofTool = {
       min = Number(String(q.min_amount).trim());
       if (!isFinite(min) || min <= 0 || min > 1e9) return { ok: false, error: "invalid_min_amount", hint: "positive USDC amount, e.g. 25" };
     }
-    return { ok: true, value: { tx, payee, min } };
+    return { ok: true, value: { tx, payee, min, min_decimal: min === null ? null : String(q.min_amount).trim() } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;
     let receipt, block = null;
     try {
-      receipt = await rpc("eth_getTransactionReceipt", [v.tx]);
+      const chainRead = await readBaseChainReceipt(RPCS, v.tx, fetch);
+      receipt = chainRead.receipt;
+      if (chainRead.wrongChain) return { ok: false, status: 502, error: "wrong_chain", note: "no payment was taken" };
       if (!receipt) return { ok: false, status: 404, error: "tx_not_found", note: "no payment was taken", hint: "is this a Base tx? wait a few seconds for confirmations" };
       block = await rpc("eth_getBlockByNumber", [receipt.blockNumber, false]).catch(() => null);
     } catch (e) {
       return { ok: false, status: 502, error: "rpc_unreachable", note: "no payment was taken", detail: String(e).slice(0, 60) };
     }
-    const usdcLogs = (receipt.logs || []).filter((l) => (l.address || "").toLowerCase() === USDC.toLowerCase() && (l.topics || [])[0] === TRANSFER_TOPIC);
     const transfers = [];
-    let verified = false;
-    let match = null;
-    for (const l of usdcLogs) {
-      const from = "0x" + (l.topics[1] || "").slice(26);
-      const to = "0x" + (l.topics[2] || "").slice(26);
-      const amount = Number(BigInt(l.data)) / 1e6;
-      transfers.push({ from, to, amount });
-      const amtOk = v.min === null || amount >= v.min;
-      if (to.toLowerCase() === v.payee && amtOk && !verified) { verified = true; match = { from, to, amount }; }
+    const matches = [];
+    const minimum = v.min === null ? null : usdcDecimalBounds(v.min_decimal ?? v.min, "ceil");
+    for (const t of decodeBaseUsdcTransfers(receipt.logs)) {
+      const transfer = { from: t.from, to: t.to, amount: Number(t.value) / 1e6 };
+      transfers.push(transfer);
+      const amtOk = v.min === null || (minimum !== null && t.value >= minimum);
+      if (t.to === v.payee.toLowerCase() && amtOk) matches.push(transfer);
     }
+    const verified = receipt.status === "0x1" && matches.length === 1;
+    const match = verified ? matches[0] : null;
     const ts = block ? new Date(Number(BigInt(block.timestamp)) * 1000).toISOString() : null;
     return {
       ok: true,

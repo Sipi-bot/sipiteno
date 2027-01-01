@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Tests for api/mcp-x402.mjs (MCP streamable HTTP + x402 MCP transport). Run: node tests-x402/test-mcp-x402.mjs
 import handler, { handleRpc, toolList, PAID } from "../api/mcp-x402.mjs";
 const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";

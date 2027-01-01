@@ -33,7 +33,7 @@ const payer = "0x" + "3".repeat(40);
 
 const liveFor = (amountAtomic, toAddr = PAYEE, over = {}) => ({
   status: "0x1",
-  logs: [{ address: USDC, topics: [TRANSFER_TOPIC, padTopic(payer), padTopic(toAddr)], data: String(amountAtomic) }],
+  logs: [{ address: USDC, topics: [TRANSFER_TOPIC, padTopic(payer), padTopic(toAddr)], data: "0x" + BigInt(amountAtomic).toString(16).padStart(64, "0") }],
   block_number: 999,
   block_time: new Date(Date.now() - 3600 * 1000).toISOString(),
   ...over,

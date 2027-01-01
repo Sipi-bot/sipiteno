@@ -5,6 +5,8 @@
 // exhibit + dispute note a support or chargeback team can paste into a case. Charged
 // $0.05 only when the receipt resolves (unknown tx hash costs nothing).
 
+import { readBaseChainReceipt, usdcDecimalBounds } from "../settlement-transfer-proof.mjs";
+
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"; // native USDC on Base
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 const RPCS = ["https://base-rpc.publicnode.com", "https://base.drpc.org", "https://mainnet.base.org"];
@@ -35,21 +37,23 @@ export function receiptVerdict({ tx, pay_to, amount, max_age_hours }, live) {
   const r2 = (x) => Math.round(x * 100) / 100;
   const r4 = (x) => Math.round(x * 10000) / 10000;
   const payToLc = String(pay_to).toLowerCase();
-  const expectedAtomic = Math.round(Number(amount) * 1e6);
+  const expectedAtomic = usdcDecimalBounds(amount, "exact");
   const windowHours = Number.isFinite(Number(max_age_hours)) && Number(max_age_hours) > 0 ? Number(max_age_hours) : 720;
 
   if (!live.status) {
     // status 0x0 = reverted; caller routes this as receipt_reverted with zero payment claim
   }
   const settled = live.status === "0x1";
-  const transfers = (live.logs || []).filter(
-    (lg) => (lg.address || "").toLowerCase() === USDC.toLowerCase() && (lg.topics?.[0] || "").toLowerCase() === TRANSFER_TOPIC && (lg.topics?.[2] || "") === padAddr(payToLc)
+  const transfers = (Array.isArray(live.logs) ? live.logs : []).filter(
+    (lg) => lg && lg.removed !== true && String(lg.address || "").toLowerCase() === USDC.toLowerCase() && Array.isArray(lg.topics) && lg.topics.length === 3 &&
+      String(lg.topics[0] || "").toLowerCase() === TRANSFER_TOPIC && /^0x0{24}[0-9a-fA-F]{40}$/.test(String(lg.topics[1] || "")) &&
+      String(lg.topics[2] || "").toLowerCase() === padAddr(payToLc) && typeof lg.data === "string" && /^0x[0-9a-fA-F]{64}$/.test(lg.data)
   );
   const atomicToPayTo = transfers.reduce((s, lg) => s + BigInt(lg.data), 0n);
   const usdcToPayTo = Number(atomicToPayTo) / 1e6;
   const tokenOk = transfers.length > 0;
   const recipientOk = tokenOk;
-  const amountExact = atomicToPayTo === BigInt(expectedAtomic);
+  const amountExact = expectedAtomic !== null && transfers.filter((lg) => BigInt(lg.data) === expectedAtomic).length === 1 && transfers.length === 1;
   const blockTime = live.block_time ? new Date(live.block_time) : null;
   const ageHours = blockTime ? (Date.now() - blockTime.getTime()) / 3.6e6 : null;
   const withinWindow = ageHours === null ? false : ageHours <= windowHours;
@@ -84,7 +88,7 @@ export function receiptVerdict({ tx, pay_to, amount, max_age_hours }, live) {
     tx,
     block_number: live.block_number,
     block_time: live.block_time || null,
-    payer: transfers[0] ? "0x" + transfers[0].topics[1].slice(24) : null,
+    payer: transfers[0] ? "0x" + transfers[0].topics[1].slice(26).toLowerCase() : null,
     payee: payToLc,
     amount_usdc: r4(usdcToPayTo),
     token: USDC,
@@ -220,7 +224,9 @@ export const receiptVerdictTool = {
     const q = _q || {};
     let receipt, block;
     try {
-      receipt = await rpc("eth_getTransactionReceipt", [q.tx], f);
+      const chainRead = await readBaseChainReceipt(RPCS, q.tx, f, UA);
+      if (chainRead.wrongChain) return { ok: false, status: 502, error: "wrong_chain", note: "no payment was taken" };
+      receipt = chainRead.receipt;
     } catch {
       return { ok: false, status: 502, error: "chain_unresolved", note: "no payment was taken" };
     }

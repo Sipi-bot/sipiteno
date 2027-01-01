@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Tests for source-search: usefulness rule, charge decision, paid flow (mocked facilitator), live upstream corpus.
 // Run: node tests-x402/test-source-search.mjs   (live=1 adds real Wikipedia/Crossref/OpenAlex calls)
 import handler from "../api/x402/[tool].mjs";

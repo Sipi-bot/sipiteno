@@ -1,3 +1,4 @@
+import "./fixtures/legacy-settlement-proof.mjs";
 // Focused vertical MCP slices. Run: node tests-x402/test-mcp-slices.mjs
 import fullHandler, { handleRpc, toolList, PAID } from "../api/mcp-x402.mjs";
 import osintHandler from "../api/mcp-osint.mjs";
