@@ -7,7 +7,6 @@
 //   payment     -> params._meta["x402/payment"] = PaymentPayload
 //   settled     -> result._meta["x402/payment-response"] = SettlementResponse
 import toolHandler, { TOOLS as HTTP_TOOLS } from "./x402/[tool].mjs";
-import { clientIpOf } from "./_lib/mpp-guard.mjs";
 import storeCheckHandler from "./x402-store-check.mjs";
 import {
   getSkillResult,
@@ -260,6 +259,8 @@ export async function handleRpc(msg, deps = {}, lite = false) {
 
 export default async function handler(req, res, deps = {}) {
   const requestStartedAt = deps.requestStartedAt ?? Date.now();
+  const { clientIpOf } = await import("./_lib/mpp-guard.mjs");
+  deps = { ...deps, mppClientIp: clientIpOf(req) };
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID");
@@ -318,7 +319,7 @@ export default async function handler(req, res, deps = {}) {
     return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
   }
   const out = [];
-  const rpcDeps = { ...deps, requestStartedAt, mppClientIp: clientIpOf(req), authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+  const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
   for (const m of msgs) { const r = await handleRpc(m, rpcDeps); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json; charset=utf-8");
