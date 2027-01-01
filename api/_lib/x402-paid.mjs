@@ -655,7 +655,85 @@ export function slimProtocolHeader(challenge, { rich = true, desc = 160 } = {}) 
   };
 }
 
-export function slimChallengeHeader(challenge) {
+// These routes were reported by a directory as declaring no inputs: with three
+// payment rails, the 1750-byte header kept only a generic input schema and dropped
+// the service name. For these routes only, publish the handler's input schema and
+// allow a bounded larger header. The header is sent twice (PAYMENT-REQUIRED and
+// WWW-Authenticate), so the limit stays well below typical 16 KB proxy limits.
+export const DETAILED_INPUT_HEADER_B64_MAX = 3200;
+export const DETAILED_INPUT_HEADER_ROUTES = new Set([
+  "vendor-legal-audit",
+  "list402",
+  "bundle-x402-seller-audit",
+  "bundle-vendor-onboarding",
+  "x402-readiness-verdict",
+  "lookalike-domain-scan",
+  "bundle-payee-clearance",
+  "x402-refund-promise-verdict",
+  "fatca-giin-check",
+]);
+
+const encodedLength = (obj) => Buffer.from(JSON.stringify(obj)).toString("base64").length;
+
+function detailedInputHeader(challenge) {
+  const prefix = PUBLIC_URL + "/api/x402/";
+  const url = String((challenge && challenge.resource && challenge.resource.url) || "");
+  if (!url.startsWith(prefix) || !DETAILED_INPUT_HEADER_ROUTES.has(url.slice(prefix.length))) return null;
+  const bazaar = challenge.extensions && challenge.extensions.bazaar;
+  const info = bazaar && bazaar.info;
+  const input = info && info.input;
+  if (!input) return null;
+  const key = input.method === "POST" ? "body" : "queryParams";
+  const full = bazaar.schema && bazaar.schema.properties && bazaar.schema.properties.input
+    && bazaar.schema.properties.input.properties && bazaar.schema.properties.input.properties[key];
+  if (!full || !full.properties || !Object.keys(full.properties).length) return null;
+
+  const typed = structuredClone(full);
+  for (const prop of Object.values(typed.properties)) delete prop.description;
+
+  const original = input[key] && typeof input[key] === "object" ? input[key] : {};
+  const required = new Set(full.required || []);
+  // Keep complete example values; never publish a truncated URL or address.
+  const requiredExamples = Object.fromEntries(Object.entries(original).filter(([k]) => required.has(k)));
+  const makeInfo = (example) => ({
+    input: {
+      type: input.type || "http",
+      method: input.method,
+      ...(input.method === "POST" ? { bodyType: input.bodyType || "json", body: structuredClone(example) } : { queryParams: structuredClone(example) }),
+    },
+  });
+  const fits = (obj) => encodedLength(obj) <= DETAILED_INPUT_HEADER_B64_MAX;
+  const build = (desc, rich, schema, example, tags = true) => {
+    const slim = slimProtocolHeader(challenge, { rich, desc });
+    if (!tags) delete slim.resource.tags;
+    const header = withBazaar(slim, makeInfo(example), {});
+    header.extensions.bazaar.schema.properties.input.properties[key] = structuredClone(schema);
+    return header;
+  };
+
+  // Keep the specific service name: without it directories show a generic title.
+  // Input schema and a valid example come before tags and the route description.
+  const candidates = [];
+  for (const tags of [true, false]) {
+    candidates.push([60, true, full, original, tags]);
+    candidates.push([60, true, full, requiredExamples, tags]);
+  }
+  for (const desc of [60, false]) {
+    candidates.push([desc, true, typed, requiredExamples, false]);
+    if (desc === false) candidates.push([desc, true, full, requiredExamples, false]);
+  }
+  candidates.push([false, false, typed, requiredExamples, false]);
+  if (!required.size) candidates.push([false, false, typed, {}, false]);
+  // Last resort: keep the declared input schema even if the example cannot fit.
+  candidates.push([false, true, typed, {}, false]);
+  for (const candidateArgs of candidates) {
+    const candidate = build(...candidateArgs);
+    if (fits(candidate)) return candidate;
+  }
+  return null;
+}
+
+function compactChallengeHeader(challenge) {
   const bazaar = challenge && challenge.extensions && challenge.extensions.bazaar;
   const info = bazaar && bazaar.info;
   const compact = compactBazaarInfo(info);
@@ -704,6 +782,10 @@ export function slimChallengeHeader(challenge) {
   }
   return withBazaar(slimProtocolHeader(challenge, { rich: false, desc: false }), minimal, {});
 }
+export function slimChallengeHeader(challenge) {
+  return detailedInputHeader(challenge) || compactChallengeHeader(challenge);
+}
+
 const b64Slim = (challenge) => Buffer.from(JSON.stringify(slimChallengeHeader(challenge))).toString("base64");
 
 // Some tools return their result object directly (no {ok:true, result} wrapper).

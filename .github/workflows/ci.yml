@@ -64,6 +64,8 @@ jobs:
         run: node tests-x402/test-all-access-billing.mjs
       - name: Bazaar compact header tests
         run: node tests-x402/test-bazaar-header.mjs
+      - name: Per-route Bazaar input schema tests
+        run: node tests-x402/test-bazaar-input-schemas.mjs
       - name: Source Search CDP facilitator tests
         run: node tests-x402/test-source-search-cdp.mjs
       - name: Base PayAI facilitator tests

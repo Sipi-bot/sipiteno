@@ -2,7 +2,7 @@
 // Run: node tests-x402/test-bazaar-header.mjs
 import handler, { TOOLS } from "../api/x402/[tool].mjs";
 import { discoveryFor } from "../api/_lib/x402-discovery-meta.mjs";
-import { HEADER_B64_MAX } from "../api/_lib/x402-paid.mjs";
+import { HEADER_B64_MAX, DETAILED_INPUT_HEADER_B64_MAX, DETAILED_INPUT_HEADER_ROUTES } from "../api/_lib/x402-paid.mjs";
 
 const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 const ROUTES = [
@@ -55,8 +55,12 @@ for (const slug of ROUTES) {
   );
   ok(res.code === 402, `${slug}: unpaid returns 402`);
   const b64 = String(res.h["payment-required"] || "");
-  ok(b64.length > 0 && b64.length < 1800, `${slug}: PAYMENT-REQUIRED header ${b64.length} bytes < 1.8KB`);
-  ok(b64.length <= HEADER_B64_MAX, `${slug}: header base64 ${b64.length} <= ${HEADER_B64_MAX}`);
+  if (DETAILED_INPUT_HEADER_ROUTES.has(slug)) {
+    ok(b64.length > 0 && b64.length <= DETAILED_INPUT_HEADER_B64_MAX, slug + ": detailed input header " + b64.length + " bytes <= " + DETAILED_INPUT_HEADER_B64_MAX);
+  } else {
+    ok(b64.length > 0 && b64.length < 1800, slug + ": PAYMENT-REQUIRED header " + b64.length + " bytes < 1.8KB");
+    ok(b64.length <= HEADER_B64_MAX, slug + ": header base64 " + b64.length + " <= " + HEADER_B64_MAX);
+  }
   const hdr = JSON.parse(Buffer.from(b64, "base64").toString());
   ok(hdr.extensions && hdr.extensions.bazaar && hdr.extensions.bazaar.info, `${slug}: header contains bazaar info`);
   if (hdr.extensions && hdr.extensions.bazaar && hdr.extensions.bazaar.info) {
