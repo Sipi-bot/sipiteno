@@ -157,6 +157,6 @@ for (const m of ucpCodes) {
   assert.ok(!m[2].includes('<br'), 'code must not force line breaks');
 }
 assert.ok(ucpCodes[3][2] === 'search_<wbr>shop_<wbr>policies_<wbr>and_<wbr>faqs', 'legacy tool name break points');
-assert.ok(ucpCodes[2][2] === 'https://<wbr>{shop-domain}/<wbr>api/<wbr>ucp/<wbr>mcp', 'UCP endpoint break points');
+assert.ok(ucpCodes[2][2] === 'https://<wbr><span style="white-space:nowrap">{shop-domain}</span>/<wbr>api/<wbr>ucp/<wbr>mcp', 'UCP endpoint break points');
 
 console.log('OK: all shopify-agent-ready copy regression checks passed');
