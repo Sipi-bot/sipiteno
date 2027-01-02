@@ -2,6 +2,8 @@
 // Analog of MrScraper ($0.001) & Hugen Content Intelligence ($0.01-$0.02) at $0.001 USDC. SSRF-guarded, fail-closed ($0 charged on errors).
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 import { UA, UPSTREAM_TIMEOUT_MS } from "./common.mjs";
+import { botWall, genericBlockPage } from "./page-read.mjs";
+import { classifyContent, noChargeNote, stripHiddenHtml } from "./content-classifier.mjs";
 
 const MAX_BYTES = 1_500_000;
 
@@ -44,6 +46,7 @@ function extractJsonLd(html) {
 
 function htmlToMarkdown(html, baseUrl) {
   let clean = String(html || "")
+    .replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, (form) => stripHiddenHtml(form))
     .replace(/<!--([\s\S]*?)-->/g, "")
     .replace(/<(script|style|noscript|svg|iframe|template|canvas|nav|footer|aside)[^>]*>[\s\S]*?<\/\1>/gi, " ");
 
@@ -139,11 +142,14 @@ export const webPageMarkdownTool = {
     let res;
     const redirectChain = [current];
     try {
+      const fetchStartedAt = Date.now();
       for (let hop = 0; ; hop++) {
+        const hopBudget = UPSTREAM_TIMEOUT_MS * 2 - (Date.now() - fetchStartedAt);
+        if (hopBudget <= 0) throw new Error("upstream_timeout");
         res = await fetchImpl(current, {
           method: "GET",
           headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1" },
-          signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+          signal: AbortSignal.timeout(Math.min(UPSTREAM_TIMEOUT_MS, hopBudget)),
           redirect: "manual",
         });
         if (res.status >= 300 && res.status < 400 && res.headers.get("location") && hop < 4) {
@@ -202,7 +208,23 @@ export const webPageMarkdownTool = {
       }
     }
 
+    const isHtml = !contentType.includes("text/plain") && !contentType.includes("application/json");
+    if (isHtml || contentType.includes("text/plain")) {
+      // HTTP 200 pages that merely mention CAPTCHA (articles, contact forms with a
+      // reCAPTCHA script) are judged by classifyContent on visible text instead.
+      // HTTP 200 CAPTCHA mentions and the passive Cloudflare jsd script are judged by
+    // classifyContent; only cf-mitigated, cf-chl or _cf_chl_opt mark an active challenge.
+    const wall = botWall(res.status, rawText, res.headers).filter((w) => !(w === "cloudflare_challenge" && res.status < 400 && !/challenge/i.test(String(res.headers.get("cf-mitigated") || "")) && !/cf-chl|_cf_chl_opt|just a moment/i.test(rawText))).filter((w) => !(w === "captcha_or_robot_check" && res.status < 400 && isHtml));
+      if (wall.length) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block/challenge page instead of content, so no payment was taken", details: wall };
+    }
     const markdownFull = contentType.includes("text/plain") ? rawText.trim() : htmlToMarkdown(rawText, current);
+    const bodyMatch = isHtml ? rawText.match(/<body[^>]*>([\s\S]*)<\/body>/i) : null;
+    const bodyContent = isHtml
+      ? htmlToMarkdown(bodyMatch ? bodyMatch[1] : rawText.replace(/<head[^>]*>[\s\S]*?<\/head>/i, ""), current)
+      : markdownFull;
+    if (genericBlockPage(bodyContent)) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block page instead of content, so no payment was taken", details: ["waf_block_page"] };
+    const verdict = classifyContent({ status: res.status, contentType, raw: rawText, title, text: bodyContent, headers: res.headers });
+    if (!verdict.ok) return { ok: false, status: 424, error: verdict.error, note: noChargeNote(verdict), details: [verdict.reason] };
     const truncated = markdownFull.length > maxChars;
     const markdown = truncated ? markdownFull.slice(0, maxChars) : markdownFull;
     const words = markdownFull ? markdownFull.split(/\s+/).filter(Boolean).length : 0;

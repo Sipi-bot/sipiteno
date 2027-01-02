@@ -52,6 +52,14 @@ jobs:
         run: node tests-x402/test-settle-timeout-charged-unknown.mjs
       - name: Partner marketplace auth tests
         run: node tests-x402/test-partner-auth.mjs
+      - name: Search and page-read no-charge regression tests
+        run: node tests-x402/test-search-pageread-nocharge.mjs
+      - name: Search and page-read deadline tests (real Base verifier)
+        run: node tests-x402/test-search-pageread-deadline-real-verifier.mjs
+      - name: Search and page-read settlement budget and content tests
+        run: node tests-x402/test-search-pageread-settlement-content.mjs
+      - name: Search and page-read deadline reservation release test (runs when merged with the release branch)
+        run: node tests-x402/test-search-pageread-deadline-reservation-release.mjs
       - name: Upstream fail-closed regression tests
         run: |
           node tests-x402/test-upstream-fail-closed.mjs
