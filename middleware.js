@@ -136,6 +136,9 @@ export default async function middleware(request) {
 
   if (url.pathname === "/.well-known/x402" && host !== "checks.sipiteno.com" && (request.method === "GET" || request.method === "HEAD")) {
     const ua = request.headers.get("user-agent") || "";
+    // Preserve the existing 64 KiB-compatible paths-only response for ?compact=1 and
+    // x402-verified validators. The default /.well-known/x402 is now under 512 KB but is
+    // still much larger than 64 KiB, so it cannot replace this variant for those clients.
     if (url.searchParams.get("compact") === "1" || ua.startsWith("x402-verified/")) {
       let upstream = null;
       let compactText = null;

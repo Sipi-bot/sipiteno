@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Compact discovery index for validators that read only the first 64 KiB.
-// The full /.well-known/x402 remains unchanged for existing consumers.
+// The full multi-network manifest remains at /.well-known/x402.json.
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -17,7 +17,7 @@ export function compactManifest(d) {
     default_asset: d.default_asset,
     accepts: d.accepts,
     repository: d.repository,
-    full_manifest: 'https://sipiteno.com/.well-known/x402',
+    full_manifest: 'https://sipiteno.com/.well-known/x402.json',
     openapi: d.openapi,
     count: paths.length,
     resources: paths,

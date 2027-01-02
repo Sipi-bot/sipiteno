@@ -96,6 +96,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 
 - MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp
 - x402 manifest: https://sipiteno.com/.well-known/x402 (Base facilitator: https://api.cdp.coinbase.com/platform/v2/x402)
+- Full multi-network x402 manifest (all payment networks): https://sipiteno.com/.well-known/x402.json
 - OpenAPI: https://sipiteno.com/openapi.json
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
 - Full tool list (1058 tools with price): https://sipiteno.com/llms-full.txt
