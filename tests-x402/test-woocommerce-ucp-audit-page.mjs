@@ -59,6 +59,21 @@ const ld = [...visible.matchAll(/<script type="application\/ld\+json">([\s\S]*?)
 const product = ld.find(x => x["@type"] === "Product");
 assert.ok(product);
 assert.equal(product.offers, undefined);
+
+const meta = visible.match(/<meta name="description" content="([^"]*)">/)?.[1];
+const og = visible.match(/<meta property="og:description" content="([^"]*)">/)?.[1];
+const lead = visible.match(/<p class="lead">([\s\S]*?)<\/p>/)?.[1];
+for (const [name, text] of [["meta", meta], ["og", og], ["product", product.description], ["lead", lead]]) {
+  assert.ok(text, name);
+  assert.match(text, /WooPayments/, name + ": WooPayments");
+  assert.match(text, /(three|3) (WooPayments )?security checks/, name + ": three checks");
+  assert.match(text, /only with (the )?owner('s)? permission/, name + ": permission");
+}
+assert.ok(meta.length <= 160, "meta description length: " + meta.length);
+assert.ok(og.length <= 160, "OG description length: " + og.length);
+assert.ok(section[1].includes("We treat <code>requires_escalation</code> as the normal handover only when the response says the buyer must complete payment at <code>continue_url</code>. If it asks for missing buyer details, we report that separately."));
+assert.ok(!section[1].includes("We treat that status as the normal handover"));
+
 assert.ok(!JSON.stringify(ld).includes('"Offer"'));
 assert.doesNotMatch(visible, /buy\.stripe\.com|href=["'](?:https?:\/\/(?:www\.)?sipiteno\.com)?\/checkout\//);
 const ctas = [...visible.matchAll(/<a\b[^>]*class="cta"[^>]*>/g)].map(m => m[0]);
