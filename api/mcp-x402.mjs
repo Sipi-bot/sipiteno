@@ -172,8 +172,8 @@ export async function callPaidTool(name, args, meta, deps = {}) {
   const req = p.method === "POST"
     ? { method: "POST", headers: { ...headers, "content-type": "application/json" }, query: { tool: p.slug }, body: args }
     : { method: "GET", headers, query: p.slug === "store-check" ? { ...stringify(args) } : { ...stringify(args), tool: p.slug } };
-  if (deps.mppClientIp) req.mppClientIp = deps.mppClientIp;
   const res = fakeRes();
+  if (deps.mppClientIp) req.mppClientIp = deps.mppClientIp;
   if (p.slug === "store-check") await storeCheckHandler(req, res, deps);
   else await toolHandler(req, res, deps);
   const body = res.body;
