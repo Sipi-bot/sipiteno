@@ -24,6 +24,9 @@ const NOINDEX_PAGES = ['terms', 'privacy', 'thanks', 'embed', 'vs', 'for', 'bill
 // (64 chars of text in a 1.5KB page). Never submit it.
 NOINDEX_PAGES.push('widget');
 
+// Explicit exclusions: pages held back from search until their checkout is ready.
+const SITEMAP_EXCLUDE = [];
+
 // (2026-11-25 repositioning): the current product is the /research-list offer.
 // The legacy 28-country AI-consulting pages — static /{country}/{service} and
 // prerendered /locations/{country}[/{service}] — are noindex,follow now (meta
@@ -196,6 +199,9 @@ function lastmodFor(urlPath) {
 
   // Unmapped clusters (vs/, for/, alternatives-to/, glossary/{term}, learn/,
   // dream100, expansion-system, free, affiliates, etc.)
+  if (path === '/woocommerce-agent-ready') {
+    return gitDate('public/woocommerce-agent-ready/index.html') || gitDate(FALLBACK_FILE);
+  }
   return gitDate(FALLBACK_FILE);
 }
 
@@ -264,6 +270,8 @@ for (const filePath of htmlFiles) {
   if (urlPath !== '/' && urlPath.endsWith('/')) {
     urlPath = urlPath.slice(0, -1);
   }
+
+  if (SITEMAP_EXCLUDE.includes(urlPath.replace(/^\//, ''))) continue;
 
   // Skip API and internal routes
   if (urlPath.startsWith('/api/') || urlPath.startsWith('/dashboard')) continue;
