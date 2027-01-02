@@ -8,7 +8,7 @@ const html = readFileSync(join(root, 'public', 'shopify-agent-ready', 'index.htm
 
 // New title and meta description (also used for og:title / og:description)
 const title = 'Can AI Shopping Agents Understand Your Shopify Store? | Sipiteno';
-const metaDesc = 'See what AI shopping agents hear when they ask your Shopify store about shipping, returns and payment. Get rewritten product titles and descriptions, a competitor view and a prioritized fix list for €149, one time.';
+const metaDesc = 'See what AI shopping agents hear when they ask your Shopify store about shipping, returns and payment. Get a 14-point audit with rewritten titles and descriptions for your top 20 SKUs, a competitor view and a prioritized fix list for €149, one time.';
 assert.ok(html.includes(`<title>${title}</title>`), 'new <title> missing');
 assert.ok(html.includes(`<meta name="description" content="${metaDesc}">`), 'meta description missing');
 assert.ok(html.includes(`<meta property="og:title" content="${title}">`), 'og:title missing');
@@ -41,7 +41,7 @@ const auditItems = [
   'Old seasonal pages that contradict current policy',
   'Schema.org markup spot-check for Google AI Mode',
   'Competitor view: which stores agents recommend instead of you',
-  'Prioritized fix list your team can ship in one afternoon',
+  'Prioritized fix list for your team',
 ];
 for (const item of auditItems) assert.ok(coverage.includes(item), `audit item missing: ${item}`);
 assert.ok(coverage.includes('PayPal Store Sync'), 'additional item missing: PayPal Store Sync');
@@ -95,6 +95,7 @@ for (const p of fortuneParagraphs) {
   assert.ok(p.includes('<a class="free" href="' + fortuneLink + '">Fortune, 1 Jan 2027</a>'), "Fortune paragraph missing source");
 }
 assert.ok(html.includes("It does not review your product feed."));
+assert.ok(!/product[- ]feed gaps/i.test(html), 'page must not promise to check product-feed gaps');
 assert.ok(html.includes('<p id="audit-guarantee"><b class="g">Guarantee: if we find no fixable blockers in your store\'s AI-agent answers, you get a full refund. No questions. This guarantee covers both the EUR 149 audit and the EUR 49 Express Scan.</b></p>'));
 
 // Match the existing CTA markup: a CTA inside <p> gets an underline from ux-polish.css.
