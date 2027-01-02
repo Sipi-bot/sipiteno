@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>x402 and VAT: what a buyer in the EU will ask you for</title><meta name="description" content="EU buyers need more than a transaction hash. Which seller details VAT invoice rules ask for, where the EUR 100 simplified invoice stops, and what to publish."><link rel="canonical" href="https://sipiteno.com/payee-card/guides/x402-vat-invoice">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap"><link rel="stylesheet" href="/payee-card/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "x402 and VAT: what a buyer in the EU will ask you for", "description": "EU buyers need more than a transaction hash. Which seller details VAT invoice rules ask for, where the EUR 100 simplified invoice stops, and what to publish.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": "https://sipiteno.com/payee-card/guides/x402-vat-invoice", "author": {"@type": "Organization", "name": "Sipiteno", "url": "https://sipiteno.com"}}</script></head><body>
+<header><nav><a class="logo" href="/payee-card">Payee Card</a><a href="/payee-card#guides">Guides</a></nav></header>
+<main><article><h1>x402 and VAT: what a buyer in the EU will ask you for</h1><p class="small">Checked 2 January 2027 by Sipiteno</p>
+<p class="ans">A business buyer will usually ask for your legal name, address, VAT number, an invoice number and date, what you sold, and the VAT treatment. An x402 receipt on its own rarely has all of that.</p>
+<h2>What a full EU invoice carries</h2>
+<p>The list is in <a href="https://www.legislation.gov.uk/eudr/2006/112/title/XI/chapter/3/section/4">Article 226 of the VAT Directive</a>. For a small API sale, these are the parts that x402 sellers tend to miss:</p>
+<ul><li>a sequential invoice number and the issue date</li><li>the seller's VAT number</li><li>the name and address of both sides</li><li>the taxable amount, the rate and the VAT amount, or the reason there is none</li></ul>
+<h2>Does the EUR 100 rule solve it?</h2>
+<p>Only partly. <a href="https://www.legislation.gov.uk/eudr/2006/112/article/220a/2014-01-01/data.html">Article 220a</a> lets a seller use a shorter, simplified invoice up to EUR 100. The same article excludes some cross-border cases, including some where the buyer is the one who owes the VAT. Many API sales to companies abroad may fall there, so check your case before you rely on it.</p>
+<h2>One invoice for many small payments</h2>
+<p>Nobody wants a thousand invoices for a cent each. The Directive allows summary invoices, and each country sets its own conditions. A practical setup is one invoice per buyer per month, with the transaction hashes attached. Ask your accountant whether your country accepts it for your sales.</p>
+<h2>What you can do today</h2>
+<ol><li>Put your legal name, address and VAT number on a normal page on your domain.</li><li><a href="/payee-card#seller">Make a payee.json card</a> so a buyer's software can read the same details.</li><li>Give one email address for invoice requests and answer it.</li></ol>
+<p>Payee Card checks only the format of a VAT number. To see if a number is active, use the <a href="https://ec.europa.eu/taxation_customs/vies/">official VIES service</a>.</p>
+<p class="small">The links show the Directive as held by legislation.gov.uk, which stopped at the end of 2020. National rules differ and change. This is general information, not tax advice.</p>
+<h2>More guides</h2><ul><li><a href="/payee-card/guides/book-x402-payments">How to book x402 payments when the supplier is only a wallet</a></li><li><a href="/payee-card/guides/x402-receipt-tools">x402 receipt and invoice tools compared</a></li><li><a href="/payee-card/guides/x402-bazaar-listing">Why your x402 API is missing from the Bazaar</a></li></ul></article></main>
+<footer><div class="w">Made by <a href="https://sipiteno.com">Sipiteno</a>. General information, not tax advice.</div></footer></body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payee Card: who did your agent pay?</title>
+<meta name="description" content="Paste your agent's x402 payments and see which suppliers your bookkeeper cannot name yet. Get a ready request for each one. Free, runs in your browser.">
+<link rel="canonical" href="https://sipiteno.com/payee-card">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="/payee-card/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Payee Card","url":"https://sipiteno.com/payee-card","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Groups agent payments by supplier, shows which suppliers have no legal name on file, and creates payee.json cards for sellers.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"}}</script>
+</head><body>
+<header><nav><a class="logo" href="/payee-card">Payee Card</a><a href="#seller">For sellers</a><a href="#guides">Guides</a></nav></header>
+<main>
+<section class="top"><div class="w">
+<h1>Your agent paid. Your bookkeeper sees only a wallet.</h1>
+<p class="lead">Paste the payments. You get one line per supplier, and a ready request for every supplier you can't name yet.</p>
+<div class="two">
+<div><label for="csv">Payments, with a header row</label>
+<textarea id="csv" spellcheck="false" rows="11">date,url,amount,tx,pay_to,legal_name
+2026-12-02,https://api.weather.example/v1/now,0.01,0xa1,0x1111111111111111111111111111111111111111,Example Weather GmbH
+2026-12-03,https://api.weather.example/v1/now,0.01,0xa2,0x1111111111111111111111111111111111111111,
+2026-12-05,https://search.example/q,0.25,0xb1,0x2222222222222222222222222222222222222222,
+2026-12-09,https://search.example/q,0.25,0xb2,0x3333333333333333333333333333333333333333,
+2026-12-11,https://render.example/shot,1.40,0xc1,0x4444444444444444444444444444444444444444,</textarea>
+<p class="small">Made-up sample. Needs a supplier column (domain or url) and amount. Useful too: tx, pay_to, legal_name. The list stays in this browser and is not uploaded.</p>
+<label class="btn alt" for="file">Open a CSV file<input id="file" type="file" accept=".csv,.tsv,.txt"></label></div>
+<div id="out" aria-live="polite"></div>
+</div></div></section>
+
+<section class="letter" id="ask" hidden><div class="w"><h2 id="askh">Ask the supplier</h2><textarea id="msg" rows="12" aria-label="Request to the supplier"></textarea><button id="cpm">Copy request</button></div></section>
+
+<section id="seller"><div class="w"><h2>You sell to agents? Answer the question before finance asks.</h2>
+<p>Fill in the card, save it as <code>payee.json</code>, and publish it at <code>/.well-known/payee.json</code> on your domain. It is a simple format we propose, not an official standard, so also show the same details on a normal page.</p>
+<div class="two"><form id="f">
+<label for="ln">Legal name</label><input id="ln" autocomplete="organization">
+<label for="ad">Business address</label><input id="ad" autocomplete="street-address">
+<div class="pair"><div><label for="cc">Country code</label><input id="cc" maxlength="2" placeholder="DE"></div><div><label for="vt">VAT number, if any</label><input id="vt"></div></div>
+<label for="dm">Domain you sell from</label><input id="dm" placeholder="api.example.com">
+<label for="nw">Payment network</label><select id="nw"><option value="eip155:8453">Base</option><option value="eip155:56">BNB Chain</option><option value="eip155:42220">Celo</option><option value="solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp">Solana</option></select>
+<label for="wa">Receiving wallet</label><input id="wa" spellcheck="false" placeholder="0x…">
+<label for="em">Email for invoice requests</label><input id="em" type="email">
+</form><div><div id="chk"></div><pre id="json"></pre><button id="cpj">Copy payee.json</button></div></div>
+<p class="small">The card is what you say about yourself. It does not prove who owns the wallet, and it does not replace an invoice.</p></div></section>
+
+<section class="green"><div class="w"><h2>Want someone to chase the missing details?</h2><p>Send the list of supplier domains, without payment data, to <a href="mailto:sales@sipiteno.com?subject=Payee%20Card">sales@sipiteno.com</a>. Tell us how many suppliers have no name. We'll say what we can find before you pay for anything.</p></div></section>
+
+<section id="guides"><div class="w"><h2>Guides</h2><ul class="links">
+<li><a href="/payee-card/guides/book-x402-payments">How to book x402 payments when the supplier is only a wallet</a></li>
+<li><a href="/payee-card/guides/x402-vat-invoice">x402 and VAT: what a buyer in the EU will ask you for</a></li>
+<li><a href="/payee-card/guides/x402-receipt-tools">x402 receipt and invoice tools compared</a></li>
+<li><a href="/payee-card/guides/x402-bazaar-listing">Why your x402 API is missing from the Bazaar</a></li></ul></div></section>
+</main>
+<footer><div class="w">Made by <a href="https://sipiteno.com">Sipiteno</a>, which also sells paid checks for agents. General information, not tax advice.</div></footer>
+<script src="/payee-card/payee.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const usd=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6});
+const copy=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select the text and copy it'}setTimeout(()=>b.textContent=o,1800)};
+const draw=()=>{const o=$('out'),r=Payee.report($('csv').value);o.replaceChildren();
+ if(r.error){o.append(el('p',r.error,'err'));return}
+ o.append(el('p',r.unnamed?usd(r.unnamed_total)+' of '+usd(r.total)+' USDC':'Every supplier has a name','big'),el('p',r.unnamed?'went to '+r.unnamed+(r.unnamed===1?' supplier':' suppliers')+' with no legal name on file':usd(r.total)+' USDC across '+r.suppliers.length+' suppliers','sub'));
+ const u=el('ul',null,'rows');r.suppliers.slice(0,200).forEach(s=>{const li=el('li'),a=el('div');a.append(el('b',s.supplier),el('span',s.named?s.legal_name:'No legal name','tag'+(s.named?'':' no')));
+  if(s.moved)a.append(el('span',s.wallets.length+' different wallets, ask why','tag no'));
+  const d=el('div',null,'amt');d.append(el('b',usd(s.total)),el('span',s.payments+(s.payments===1?' payment':' payments')));li.append(a,d);
+  if(!s.named){const b=el('button','Write request','sm');b.onclick=()=>{$('ask').hidden=false;$('askh').textContent='Ask '+s.supplier;$('msg').value=Payee.letter(s);$('ask').scrollIntoView({block:'start'})};li.append(b)}u.append(li)});
+ o.append(u);const n=[];if(r.suppliers.length>200)n.push('Showing the 200 largest of '+r.suppliers.length+' suppliers.');if(r.duplicates)n.push(r.duplicates+' repeated transaction rows were counted once.');if(r.skipped)n.push(r.skipped+' rows had no supplier or amount and were left out.');if(n.length)o.append(el('p',n.join(' '),'small'))};
+let card={};
+const make=()=>{const v=i=>$(i).value.trim();card={version:'0.1',legal_name:v('ln'),address:v('ad'),country:v('cc').toUpperCase(),domains:v('dm')?[Payee.host(v('dm'))]:[],pay_to:v('wa')?[{network:$('nw').value,address:v('wa')}]:[],contact_email:v('em'),updated:new Date().toLocaleDateString('en-CA')};if(v('vt'))card.vat_id=v('vt').toUpperCase().replace(/[\s.-]/g,'');
+ const r=Payee.checkCard(card),c=$('chk');c.replaceChildren(el('h3',r.errors.length?r.errors.length+' to fix':'Ready to publish'));const u=el('ul');[...r.errors,...r.warnings].forEach(x=>u.append(el('li',x)));c.append(u);$('json').textContent=JSON.stringify(card,null,2)};
+$('csv').oninput=draw;$('f').oninput=make;$('f').onsubmit=e=>e.preventDefault();
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){$('csv').value=await f.text();$('csv').dispatchEvent(new Event('input',{bubbles:true}))}e.target.value=''};
+$('cpm').onclick=e=>copy(e.currentTarget,$('msg').value);$('cpj').onclick=e=>copy(e.currentTarget,$('json').textContent);
+draw();make();
+}
+</script>
+
+</body></html>

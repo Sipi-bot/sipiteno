@@ -124,8 +124,12 @@ export default function AgentHome() {
                 </a>
               ))}
               <a href="/agent-payee-checks" className="block border rounded-lg p-4 bg-background hover:border-primary/40 transition-colors">
-                <span className="font-medium">Agent Payee Checks</span>
-                <span className="mt-1 block text-sm text-muted-foreground">$0.02 per payee</span>
+                <div className="font-semibold">Agent payee checks</div>
+                <div className="text-sm text-muted-foreground">Verify who an agent is paying before funds move.</div>
+              </a>
+              <a href="/payee-card" className="block border rounded-lg p-4 bg-background hover:border-primary/40 transition-colors">
+                <div className="font-semibold">Payee Card (free)</div>
+                <div className="text-sm text-muted-foreground">Paste x402 payments to see which suppliers have no legal name, copy a request, or generate a payee.json card.</div>
               </a>
             </div>
             <p className="mt-6">

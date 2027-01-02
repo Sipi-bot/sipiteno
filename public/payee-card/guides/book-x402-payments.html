@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to book x402 payments when the supplier is only a wallet</title><meta name="description" content="Group agent payments by supplier domain, match each transaction, then ask each seller for a legal name, address and VAT number. Steps and a free tool."><link rel="canonical" href="https://sipiteno.com/payee-card/guides/book-x402-payments">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap"><link rel="stylesheet" href="/payee-card/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to book x402 payments when the supplier is only a wallet", "description": "Group agent payments by supplier domain, match each transaction, then ask each seller for a legal name, address and VAT number. Steps and a free tool.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "mainEntityOfPage": "https://sipiteno.com/payee-card/guides/book-x402-payments", "author": {"@type": "Organization", "name": "Sipiteno", "url": "https://sipiteno.com"}}</script></head><body>
+<header><nav><a class="logo" href="/payee-card">Payee Card</a><a href="/payee-card#guides">Guides</a></nav></header>
+<main><article><h1>How to book x402 payments when the supplier is only a wallet</h1><p class="small">Checked 2 January 2027 by Sipiteno</p>
+<p class="ans">Group the payments by supplier domain, count each transaction once, then ask every supplier for a legal name, address and tax number. A wallet address tells you where the money went, not who you bought from.</p>
+<h2>Why this gets stuck at month end</h2>
+<p>An x402 purchase leaves a transaction and a web address. A bookkeeper needs a company. A use case filed with the x402 Foundation's identity group describes this exact block: accounts payable has <a href="https://github.com/x402-foundation/wg-identity/issues/22">no supplier to book the entry to</a>.</p>
+<h2>What to collect per payment</h2>
+<table class="stack"><thead><tr><th>Field</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td data-l="Field">Date, amount, token</td><td data-l="Source">Your agent's log, checked against the chain</td></tr>
+<tr><td data-l="Field">Transaction hash and network</td><td data-l="Source">The settlement response</td></tr>
+<tr><td data-l="Field">Web address that was called</td><td data-l="Source">Your agent's log. The chain does not hold it</td></tr>
+<tr><td data-l="Field">Receiving wallet</td><td data-l="Source">The 402 response and the chain</td></tr>
+<tr><td data-l="Field">What was bought, and for which task</td><td data-l="Source">Your agent's log</td></tr>
+<tr><td data-l="Field">Legal name, address, country, tax number</td><td data-l="Source">The supplier. Often the missing part</td></tr></tbody></table>
+<p>Start logging the web address and the purpose now. You cannot rebuild them later from the chain alone.</p>
+<h2>Do it in four steps</h2>
+<ol><li>Export the payments as CSV.</li><li><a href="/payee-card">Paste them into Payee Card</a>. It groups them by supplier and counts a repeated transaction once.</li><li>Send the ready request to each supplier without a name, largest total first.</li><li>Save the answer with the payments. If a supplier never answers, let your accountant decide how to book it.</li></ol>
+<h2>When one supplier has two wallets</h2>
+<p>It can be normal: another network, or a planned change. It can also mean that somebody swapped the address. Ask through a contact you already had, not one from the new response.</p>
+<h2>More guides</h2><ul><li><a href="/payee-card/guides/x402-vat-invoice">x402 and VAT: what a buyer in the EU will ask you for</a></li><li><a href="/payee-card/guides/x402-receipt-tools">x402 receipt and invoice tools compared</a></li><li><a href="/payee-card/guides/x402-bazaar-listing">Why your x402 API is missing from the Bazaar</a></li></ul></article></main>
+<footer><div class="w">Made by <a href="https://sipiteno.com">Sipiteno</a>. General information, not tax advice.</div></footer></body></html>
