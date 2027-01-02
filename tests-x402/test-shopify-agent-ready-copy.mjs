@@ -4,7 +4,8 @@ import { dirname, join } from 'node:path';
 import { strict as assert } from 'node:assert';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const html = readFileSync(join(root, 'public', 'shopify-agent-ready', 'index.html'), 'utf8');
+const dir = process.argv.includes('--dist') ? 'dist' : 'public';
+const html = readFileSync(join(root, dir, 'shopify-agent-ready', 'index.html'), 'utf8');
 
 // New title and meta description (also used for og:title / og:description)
 const title = 'Can AI Shopping Agents Understand Your Shopify Store? | Sipiteno';
@@ -166,4 +167,14 @@ for (const m of ucpCodes) {
 assert.ok(ucpCodes[3][2] === 'search_<wbr>shop_<wbr>policies_<wbr>and_<wbr>faqs', 'legacy tool name break points');
 assert.ok(ucpCodes[2][2] === 'https://<wbr><span style="white-space:nowrap">{shop-domain}</span>/<wbr>api/<wbr>ucp/<wbr>mcp', 'UCP endpoint break points');
 
-console.log('OK: all shopify-agent-ready copy regression checks passed');
+
+// dots readiness item in the EUR 149 audit contents.
+{
+  const visibleCoverage = coverage.replace(/<!--[\s\S]*?-->/g, "");
+  const list = visibleCoverage.match(/<ul>([\s\S]*)<\/ul>/)?.[1] ?? "";
+  const dotsItem = "<li>dots readiness: can OpenAI's dots agent find, buy and reorder from your store, and what pushes its buyers out of the chat</li>";
+  assert.ok(list.trimEnd().endsWith(dotsItem), "exact dots readiness item at the end of the audit contents");
+  assert.equal(html.split("dots readiness:").length - 1, 1, "one dots readiness item");
+}
+
+console.log('OK: all shopify-agent-ready copy regression checks passed (' + dir + ')');

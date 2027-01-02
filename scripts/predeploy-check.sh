@@ -80,6 +80,7 @@ if (!valid || !offerValid) process.exit(1);
 test -f dist/store-check/index.html || fail "dist/store-check/index.html missing - Store Check offer landing not in public/"
 node tests-x402/test-store-check-page.mjs --dist || fail "dist/store-check/index.html: Store Check CTAs, refund line and Offer ($19 USD) must match the approved Store Check payment link https://buy.stripe.com/9B6dR820z5peawC1by0x22V."
 node tests-x402/test-store-check-page.mjs || fail "public/store-check/index.html: Store Check source page failed validation."
+node tests-x402/test-shopify-agent-ready-copy.mjs --dist || fail "dist/shopify-agent-ready/index.html: Shopify audit copy must match the approved copy."
 test -f dist/sprint/index.html || fail "dist/sprint/index.html missing — flagship sprint page not in public/"
 test -f dist/agent-ready-checklist/index.html || fail "dist/agent-ready-checklist/index.html missing"
 test -f dist/utm.js || fail "dist/utm.js missing"
