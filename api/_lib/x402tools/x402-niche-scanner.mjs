@@ -104,6 +104,10 @@ export const nicheScannerTool = {
           : "no zero-match gaps among " + resolved.length + " niches")
         + (thin.length ? "; thin (1-2 tools): " + thin.join(", ") : "")
       : "catalog unreachable - no payment was taken" ;
+    // Fail closed (2 Jan 2027 API quality sweep): the verdict itself says "no payment was taken".
+    if (!resolved.length) {
+      return { ok: false, status: 502, error: "catalog_unreachable", note: "no payment was taken", hint: "the catalog did not answer; retry later" };
+    }
     return {
       ok: true,
       result: { scanned: resolved.length, gaps: gaps.length, gap_keywords: gaps, thin_keywords: thin, verdict },

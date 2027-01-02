@@ -113,6 +113,10 @@ export const llmsTxtVerdictTool = {
       fetchText(f, "https://" + v.domain + "/llms.txt"),
       fetchText(f, "https://" + v.domain + "/robots.txt"),
     ]);
+    // Fail closed (2 Jan 2027 API quality sweep): "Charged only when the domain answers HTTP".
+    if (llms.status === 0 && robotsRes.status === 0) {
+      return { ok: false, status: 502, error: "domain_unreachable", note: "no payment was taken", hint: "the domain did not answer HTTP; retry later" };
+    }
     const blocked = [];
     let robotsChecked = false;
     if (robotsRes.status === 200 && robotsRes.text) {

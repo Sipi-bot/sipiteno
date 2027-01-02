@@ -123,6 +123,10 @@ export const emailDnsVerdictTool = {
       dnsQuery(f, "_dmarc." + v.domain, "TXT"),
       ...SELECTORS.map((sel) => dnsQuery(f, sel + "._domainkey." + v.domain, "TXT")),
     ]);
+    // Fail closed (2 Jan 2027 API quality sweep): "Charged only when DNS answers".
+    if (!spf.checked && !dmarc.checked && dkimResults.every((r) => !r.checked)) {
+      return { ok: false, status: 502, error: "dns_unreachable", note: "no payment was taken", hint: "DNS over HTTPS did not answer; retry later" };
+    }
     const dkim = { selectors: dkimResults.map((r, i) => ({ selector: SELECTORS[i], found: r.checked && r.records.some((x) => x.includes("p=") || x.includes("k=")), records: r.checked ? r.records.slice(0, 1) : [], reason: r.checked ? null : r.reason })) };
     const out = emailDnsVerdict(now, spf, dmarc, dkim);
     const firstSpf = spf.checked ? spf.records.find((r) => r.toLowerCase().startsWith("v=spf1")) : null;
