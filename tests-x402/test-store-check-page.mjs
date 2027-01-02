@@ -130,7 +130,7 @@ assert.equal([...body.matchAll(/\/ai-read-check/g)].length, 1, "one AI Read Chec
 // Cloudflare 15 January 2027 and dots copy approved by Maryan on 2 Jan 2027.
 {
   const dates = section("dates-to-watch").replace(/<!--[\s\S]*?-->/g, "");
-  const cloudflareBlock = '<h3>15 January 2027: Cloudflare</h3>\n<p>' + "From 15 January 2027, Cloudflare starts telling search and AI services about every page of sites on Cloudflare: whether each page exists, loads and has changed (not the page content). If your store is behind Cloudflare, a broken page is now something AI services can learn about." + '</p>\n<p class="small">Source: <a class="free" href="https://blog.cloudflare.com/ai-discovery/">Cloudflare, 8 Dec 2026</a></p>\n<h3>1 March 2027: Shopify</h3>';
+  const cloudflareBlock = '<h3>15 January 2027: Cloudflare</h3>\n<p>' + "From 15 January 2027, Cloudflare starts telling search and AI services that follow its rules about the public pages of sites on Cloudflare, unless the owner turns this off: whether each page exists, loads and has changed (not the page content). If your store is behind Cloudflare, a broken page is now something AI services can learn about." + '</p>\n<p class="small">Source: <a class="free" href="https://blog.cloudflare.com/ai-discovery/">Cloudflare, 8 Dec 2026</a></p>\n<h3>1 March 2027: Shopify</h3>';
   const shopify = dates.indexOf("<h3>15 January 2027: Shopify</h3>");
   const cloudflare = dates.indexOf(cloudflareBlock);
   assert.ok(shopify >= 0 && cloudflare > shopify, "Cloudflare block follows the Shopify 15 January block");
@@ -140,7 +140,7 @@ assert.equal([...body.matchAll(/\/ai-read-check/g)].length, 1, "one AI Read Chec
   const report = section("what-you-get").replace(/<!--[\s\S]*?-->/g, "");
   const items = [...(report.match(/<ol>([\s\S]*?)<\/ol>/)?.[1] ?? "").matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1]);
   assert.equal(items.length, 4, "four report items");
-  assert.equal(items[2], "Whether ChatGPT's personal agent dots can find and reorder from your Shopify store (for example, monthly reorders the buyer approved in advance).", "exact dots item in the report list");
+  assert.equal(items[2], "Whether ChatGPT's personal agent dots is likely to find your Shopify store's products, as far as we can see from outside.", "exact dots item in the report list");
   assert.ok(items[1].includes("AI shoppers and agentic checkout:") && items[3].includes("Evidence and next steps:"), "dots item placement");
 }
 
