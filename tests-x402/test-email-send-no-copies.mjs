@@ -195,6 +195,7 @@ await test("success sends only to the caller recipient and stores settled paymen
   assert.equal(settlements(), 1);
   assert.equal("audit_bcc" in res.body, false);
   assert.match(res.body.note, /No copy is kept in the relay owner's mailbox/);
+  assert.ok(res.body.note.includes("Our application logs hold only content-free delivery and payment metadata, but GET request parameters (recipient, subject, body) can appear in our hosting provider's request logs."));
   assertEvents("accepted", "settled", TX);
   assert.equal(stored().length, 2);
   assert.equal(stored()[1].p_params[5], TX);
@@ -353,7 +354,17 @@ await test("published descriptions and examples no longer mention a copy", async
   for (const t of texts) {
     assert.equal(/audit copy to|audit_bcc|copy to the sender/i.test(t), false);
     assert.equal(t.includes("No copy is kept in the relay owner's mailbox"), true);
+    assert.equal(t.includes("only content-free delivery and payment metadata is logged"), false);
   }
+  const full = [emailSendTool.description, emailSendTool.outputExample.note];
+  for (const f of ["public/.well-known/x402", "public/.well-known/x402.json", "public/openapi.json", "public/x402-tools/email-send/index.html"]) {
+    full.push(readFileSync(new URL("../" + f, import.meta.url), "utf8"));
+  }
+  for (const t of full) assert.ok(t.includes("Our application logs hold only content-free delivery and payment metadata, but GET request parameters (recipient, subject, body) can appear in our hosting provider's request logs."));
+  const privacy = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8").replace(/&apos;/g, "'").replace(/\s+/g, " ");
+  assert.match(privacy, /Resend, retains sent messages for 30 days/);
+  assert.ok(privacy.includes("recipient's domain (not the full address), along with delivery and payment metadata"));
+  assert.match(privacy, /can appear in Vercel's request logs/);
 });
 
 stopCapture();

@@ -13,7 +13,7 @@
 import { recordEmailDelivery } from "../email-relay-log.mjs";
 
 const NOTE =
-  "One recipient per call, plain text only. No copy is kept in the relay owner's mailbox; only content-free delivery and payment metadata is logged. Daily limit applies per payer wallet.";
+  "One recipient per call, plain text only. No copy is kept in the relay owner's mailbox. Our application logs hold only content-free delivery and payment metadata, but GET request parameters (recipient, subject, body) can appear in our hosting provider's request logs. Daily limit applies per payer wallet.";
 const FROM = "Sipi Agent Relay <agent@sipiteno.com>";
 const MAX_TEXT = 10000;
 const MAX_SUBJECT = 200;
@@ -50,7 +50,7 @@ export const emailSendTool = {
   serviceName: "Sipiteno Email Send",
   tags: ["email", "send", "transactional", "smtp-relay", "notifications", "agents"],
   description:
-    "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. No copy is kept in the relay owner's mailbox; only content-free delivery and payment metadata is logged. Daily limit applies per payer wallet; spam is screened. Charged only when the relay accepts the message. $0.01 USDC on Base.",
+    "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: plain text to one recipient, reply_to supported. No copy is kept in the relay owner's mailbox. Our application logs hold only content-free delivery and payment metadata, but GET request parameters (recipient, subject, body) can appear in our hosting provider's request logs. Daily limit per payer wallet; spam is screened. Charged only when the relay accepts the message. $0.01 USDC on Base.",
   params: {
     to: { description: "One recipient e-mail address" },
     subject: { description: "Subject line, 1-200 chars" },

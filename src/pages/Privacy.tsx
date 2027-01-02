@@ -94,6 +94,10 @@ const Privacy = () => {
                 settled, latency, and an error code if any — again with a keyed hash of the wallet, never the raw
                 address. These two records do not yet have automatic deletion.
               </p>
+              <h3 className="text-xl font-semibold mb-2 mt-4">Email relay (email-send)</h3>
+              <p className="text-muted-foreground mb-3">
+                Our email provider, Resend, retains sent messages for 30 days. In our application logs we record the recipient&apos;s domain (not the full address), along with delivery and payment metadata. GET request parameters for email-send (recipient, subject, body and Reply-To) can appear in Vercel&apos;s request logs.
+              </p>
               <h3 className="text-xl font-semibold mb-2 mt-4">Hosting and on-chain payments</h3>
               <p className="text-muted-foreground mb-3">
                 The APIs run on Vercel. Vercel may keep its own platform request logs under Vercel&apos;s retention
@@ -148,7 +152,7 @@ const Privacy = () => {
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                 <li>Website hosting and maintenance</li>
-                <li>Email communication and marketing platforms</li>
+                <li>Email communication and marketing platforms. Resend delivers email-send messages and retains sent messages for 30 days.</li>
                 <li>Analytics and performance monitoring</li>
                 <li>Payment processing (when applicable)</li>
                 <li>Customer relationship management</li>
