@@ -25,9 +25,7 @@ const NOINDEX_PAGES = ['terms', 'privacy', 'thanks', 'embed', 'vs', 'for', 'bill
 NOINDEX_PAGES.push('widget');
 
 // Explicit exclusions: pages held back from search until their checkout is ready.
-// Remove woocommerce-agent-ready (and remove its noindex and the note that online
-// checkout is not open) once Maryan's approved WooCommerce Stripe link goes in.
-const SITEMAP_EXCLUDE = ['woocommerce-agent-ready'];
+const SITEMAP_EXCLUDE = [];
 
 // (2026-11-25 repositioning): the current product is the /research-list offer.
 // The legacy 28-country AI-consulting pages — static /{country}/{service} and

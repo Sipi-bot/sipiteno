@@ -1,4 +1,4 @@
-// Covers the pre-launch state of PR #165. Update the placeholder assertions when Maryan approves a WooCommerce Stripe link.
+// PR #165 with the WooCommerce Stripe payment link approved by Maryan.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
@@ -54,12 +54,13 @@ assert.ok(payments[1].includes("unauthorized access may leave no visible signs")
 assert.ok(payments[1].includes("the fix is to update WooPayments"));
 assert.doesNotMatch(payments[1], /your store is safe|was hacked/i);
 
-assert.match(visible, /<meta name="robots" content="noindex,nofollow">/);
+assert.doesNotMatch(visible, /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*(?:noindex|nofollow)/i);
 const ld = [...visible.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 const product = ld.find(x => x["@type"] === "Product");
 assert.ok(product);
-assert.equal(product.offers, undefined);
-
+const paymentLink = "https://buy.stripe.com/4gM3cuax52d248e2fC0x22N";
+assert.deepEqual(product.offers, {"@type":"Offer","price":"149","priceCurrency":"EUR","url":paymentLink,"availability":"https://schema.org/InStock"});
+assert.match(visible, /<p class="price">EUR 149<\/p>/);
 const meta = visible.match(/<meta name="description" content="([^"]*)">/)?.[1];
 const og = visible.match(/<meta property="og:description" content="([^"]*)">/)?.[1];
 const lead = visible.match(/<p class="lead">([\s\S]*?)<\/p>/)?.[1];
@@ -74,12 +75,15 @@ assert.ok(og.length <= 160, "OG description length: " + og.length);
 assert.ok(section[1].includes("We treat <code>requires_escalation</code> as the normal handover only when the response says the buyer must complete payment at <code>continue_url</code>. If it asks for missing buyer details, we report that separately."));
 assert.ok(!section[1].includes("We treat that status as the normal handover"));
 
-assert.ok(!JSON.stringify(ld).includes('"Offer"'));
-assert.doesNotMatch(visible, /buy\.stripe\.com|href=["'](?:https?:\/\/(?:www\.)?sipiteno\.com)?\/checkout\//);
+assert.deepEqual([...new Set([...visible.matchAll(/https?:\/\/[^"'\s<>]*stripe\.com[^"'\s<>]*/gi)].map(m => m[0]))], [paymentLink]);
+assert.doesNotMatch(visible, /href=["'](?:https?:\/\/(?:www\.)?sipiteno\.com)?\/checkout\//);
 const ctas = [...visible.matchAll(/<a\b[^>]*class="cta"[^>]*>/g)].map(m => m[0]);
 assert.equal(ctas.length, 1);
-assert.match(ctas[0], /href="mailto:sales@sipiteno\.com\?subject=/);
-assert.match(visible, /Online checkout for the WooCommerce audit is not open yet/);
+assert.equal(ctas[0], `<a class="cta" href="${paymentLink}">`);
+assert.ok(!ctas.some(tag => /mailto:/i.test(tag)));
+assert.doesNotMatch(visible, /Email us to book the audit/);
+assert.doesNotMatch(visible, /Online checkout for the WooCommerce audit is not open yet/);
+assert.ok(visible.includes("Guarantee: if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions."));
 const sitemap = readFileSync(new URL(`../${root}/sitemap.xml`, import.meta.url), "utf8");
-assert.ok(!sitemap.includes("/woocommerce-agent-ready"));
+assert.equal([...sitemap.matchAll(/<loc>https:\/\/sipiteno\.com\/woocommerce-agent-ready<\/loc>/g)].length, 1);
 console.log(`WooCommerce UCP audit page (${root}): all checks passed`);
