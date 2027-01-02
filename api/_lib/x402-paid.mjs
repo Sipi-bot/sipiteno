@@ -24,14 +24,16 @@ import { wrapFetch } from "./ssrf-guard.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
-import { authenticMppChallengeId, decodedMppChallengeId, rateKeyFromId, mppFailureLimited, mppRecordFailure, reserveMppChallenge, releaseMppChallenge, claimXrplTx, claimXrplNonce, releaseXrplTx } from "./mpp-guard.mjs";
+import { authenticMppChallengeId, decodedMppChallengeId, rateKeyFromId, mppFailureLimited, mppRecordFailure, reserveMppChallenge, releaseMppChallenge, claimXrplTx, claimXrplNonce, rollbackXrplTransaction, claimXrplDelivery } from "./mpp-guard.mjs";
 import { issueXrplNonce, verifyXrplNonce, xrplRailEnabled, acceptedXrplIous, compareDecimal } from "./xrpl-binding.mjs";
 import { logXrplRefusal } from "./xrpl-refusal-log.mjs";
 
-// QA r3 (P2-1): the tool has not run. Release only this request's transaction
-// claim; the immutable nonce owner makes a retry of the same transaction safe.
+const retryXrplNote = "your XRPL payment is on-chain and cannot be reversed from here, but NO result was delivered: wait 60 seconds and retry the SAME request with the same X-RPPL-TX and X-RPPL-SECRET headers. Do NOT resend the payment.";
+
+// QA r3 (P2-1): the tool has not run. Release this request's transaction claim,
+// or persist a single-use marker that lets the same buyer reclaim it.
 async function rollbackXrplClaims(xrplPaid, env, deps) {
-  const txReleased = Boolean((await releaseXrplTx(xrplPaid.hash, env, deps)).released);
+  const txReleased = Boolean(await rollbackXrplTransaction(xrplPaid.hash, env, deps));
   return { txReleased };
 }
 
@@ -1387,8 +1389,9 @@ export async function servePaid(tool, req, res, deps = {}) {
         charged: true,
         rail: "xrpl",
         tx_hash: xrplPaid.hash,
+        retryable: Boolean(xrplClaim.retryable),
         reconciliation: { logged: rec.logged, reference: rec.reference },
-        note: "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery is unavailable; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
+        note: xrplClaim.retryable ? retryXrplNote : "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery is unavailable; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
       });
     }
     if (!xrplClaim.claimed) {
@@ -1434,7 +1437,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         retryable: Boolean(rollback.txReleased),
         reconciliation: { logged: rec.logged, reference: rec.reference },
         note: rollback.txReleased
-          ? "your XRPL payment is on-chain and cannot be reversed from here, but NO result was delivered and the tx hash was released: wait 60 seconds and retry the SAME request with the same X-RPPL-TX and X-RPPL-SECRET headers. Do NOT resend the payment."
+          ? "your XRPL payment is on-chain and cannot be reversed from here, but NO result was delivered: wait 60 seconds and retry the SAME request with the same X-RPPL-TX and X-RPPL-SECRET headers. Do NOT resend the payment."
           : "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery failed while claiming the nonce and the tx hash could not be released; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
       });
     }
@@ -1456,6 +1459,23 @@ export async function servePaid(tool, req, res, deps = {}) {
         tx_hash: xrplPaid.hash,
         reconciliation: { logged: rec.logged, reference: rec.reference },
         note: "the nonce bound to this X-RPPL-TX payment was already used for a delivery, so no second delivery was made. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash.",
+      });
+    }
+    const deliveryClaim = await claimXrplDelivery(xrplPaid.hash, env, deps);
+    if (deliveryClaim.unavailable || !deliveryClaim.claimed) {
+      const status = deliveryClaim.unavailable ? 503 : 409;
+      const reason = deliveryClaim.unavailable ? "xrpl_replay_store_unavailable" : "transaction_already_used";
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool, reason, status,
+        payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(status, { billed: deliveryClaim.unavailable ? "xrpl-replay-store-unavailable" : "xrpl-replay", payer: xrplPaid.payer });
+      if (deliveryClaim.unavailable) res.setHeader("Retry-After", "60");
+      return res.status(status).json({
+        ok: false, error: reason, charged: true, rail: "xrpl", tx_hash: xrplPaid.hash,
+        retryable: Boolean(deliveryClaim.retryable),
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: deliveryClaim.retryable ? retryXrplNote : "no new result was delivered. Do not resend the payment. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
       });
     }
     let out;

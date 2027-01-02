@@ -536,9 +536,119 @@ await nonceRollbackCase("nonce claim times out (write applied)", "72", () => {
   };
   const out = await withAuditCapture(() => redeem(hashOf("73"), { secret, store }));
   ok(out.res.code === 503 && out.body.charged === true && toolRuns === 0, "rollback failed: 503 charged:true, no delivery", out.body);
-  ok(out.body.retryable === false && /do NOT resend the payment/.test(String(out.body.note)) && !/retry the SAME request/.test(String(out.body.note)),
-    "rollback failed: response does NOT claim the hash is retryable", { retryable: out.body.retryable, note: out.body.note });
+  const markers = await base.listAudit("xrpl-release-pending:" + hashOf("73"), 20);
+  ok(out.body.retryable === true && markers.length === 1,
+    "rollback failed: release-pending marker is stored and permits a retry", { retryable: out.body.retryable, markers });
   tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
+{
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  let runs = 0, failNonce = true, deletes = 0;
+  tool.run = async () => { runs++; return { ok: true, result: { verdict: "ok" } }; };
+  const base = createMemoryBillingStore();
+  const hash = hashOf("91");
+  const store = {
+    ...base,
+    async rememberEvent(key) {
+      if (failNonce && String(key).startsWith("xrpl-nonce:")) throw new Error("nonce_down");
+      return base.rememberEvent(key);
+    },
+    async forgetEvent() { deletes++; throw new Error("release_down"); },
+  };
+  await withAuditCapture(async () => {
+    const first = await redeem(hash, { secret, store });
+    ok(first.res.code === 503 && first.body.retryable === true && deletes === 3,
+      "failed release is retried three times and leaves a recovery marker", { code: first.res.code, deletes });
+    mppGuardTestReset();
+    const wrong = await redeem(hash, { secret: "wrong", store });
+    ok(wrong.res.code === 402 && runs === 0, "wrong secret cannot reclaim a release-pending claim");
+    failNonce = false;
+    mppGuardTestReset();
+    const results = await Promise.all([
+      redeem(hash, { secret, store }),
+      redeem(hash, { secret, store }),
+    ]);
+    const codes = results.map((r) => r.res.code).sort();
+    ok(codes[0] === 200 && codes[1] === 409 && runs === 1,
+      "only one concurrent retry reclaims a release-pending claim", { codes, runs });
+
+    // Simulate a delayed delete removing the transaction claim after delivery.
+    await base.forgetEvent("xrpl-tx:" + hash);
+    mppGuardTestReset();
+    const replay = await redeem(hash, { secret, store });
+    ok(replay.res.code === 409 && runs === 1, "final delivery claim prevents replay after a delayed delete", { code: replay.res.code, runs });
+  });
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
+{
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  let runs = 0;
+  tool.run = async () => { runs++; return { ok: true, result: { verdict: "ok" } }; };
+  const base = createMemoryBillingStore();
+  const hash = hashOf("92");
+  let slowOnce = true;
+  const store = {
+    ...base,
+    async rememberEvent(key) {
+      const result = await base.rememberEvent(key);
+      if (slowOnce && key === "xrpl-tx:" + hash) {
+        slowOnce = false;
+        await new Promise((r) => setTimeout(r, 2800));
+      }
+      return result;
+    },
+  };
+  await withAuditCapture(async () => {
+    const first = await redeem(hash, { secret, store });
+    ok(first.res.code === 503 && first.body.retryable === true && runs === 0,
+      "initial tx claim timeout after write releases the acquired claim", { code: first.res.code, retryable: first.body.retryable });
+    mppGuardTestReset();
+    const retry = await redeem(hash, { secret, store });
+    ok(retry.res.code === 200 && runs === 1, "retry after initial tx claim timeout delivers once", { code: retry.res.code, runs });
+
+    slowOnce = true;
+    mppGuardTestReset();
+    const duplicate = await redeem(hash, { secret, store });
+    mppGuardTestReset();
+    const replay = await redeem(hash, { secret, store });
+    ok(duplicate.res.code === 503 && duplicate.body.retryable === false && replay.res.code === 409 && runs === 1,
+      "timed-out duplicate claim does not release an already delivered payment",
+      { duplicate: duplicate.res.code, retryable: duplicate.body.retryable, replay: replay.res.code, runs });
+  });
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
+{
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  const base = createMemoryBillingStore();
+  const hash = hashOf("93");
+  let deletes = 0;
+  const store = {
+    ...base,
+    async rememberEvent(key) {
+      if (String(key).startsWith("xrpl-nonce:")) throw new Error("nonce_down");
+      return base.rememberEvent(key);
+    },
+    async forgetEvent() {
+      deletes++;
+      if (deletes === 1) return new Promise(() => {});
+      throw new Error("release_down");
+    },
+    async addAudit() { throw new Error("audit_down"); },
+  };
+  const out = await withAuditCapture(() => redeem(hash, { secret, store }));
+  ok(out.res.code === 503 && out.body.retryable === false && deletes === 3
+      && /do NOT resend the payment/.test(String(out.body.note)),
+    "release timeout is retried; if release and marker both fail, contact support",
+    { code: out.res.code, retryable: out.body.retryable, deletes });
 }
 
 // (d) nonce already used, NEW tx hash: 409, no tool run, no double delivery.

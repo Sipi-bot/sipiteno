@@ -19,6 +19,7 @@
 // store is skipped for 30 s and the bounded memory fallback takes over (for the
 // XRPL claim, which must never fall back to memory, the caller refuses).
 import { Challenge, Credential } from "mppx";
+import { randomUUID } from "node:crypto";
 import { createHash, createHmac } from "node:crypto";
 import { getBillingStore } from "./billing-store.mjs";
 
@@ -247,12 +248,79 @@ export function mppRecordFailure(req, rateKey) {
 // claimed, { unavailable: true } when no store is configured, the breaker is
 // open, or the store failed/timed out - callers must refuse (charged: true)
 // rather than deliver twice. NEVER falls back to memory.
+async function safeBounded(run, ms = STORE_TIMEOUT_MS) {
+  let timer;
+  try {
+    return await Promise.race([
+      Promise.resolve().then(run).then(
+        (value) => ({ ok: true, value }),
+        () => ({ ok: false }),
+      ),
+      new Promise((resolve) => { timer = setTimeout(() => resolve({ ok: false, timedOut: true }), ms); }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function readXrplRecovery(store, hash) {
+  if (!store || typeof store.listAudit !== "function") return [];
+  const rows = await store.listAudit("xrpl-release-pending:" + hash, 20);
+  const tokens = [];
+  for (const row of Array.isArray(rows) ? rows : []) {
+    try {
+      const data = JSON.parse(row.route);
+      if (data && data.event === "xrpl_release_pending" && typeof data.token === "string") tokens.push(data.token);
+    } catch { /* ignore unrelated audit rows */ }
+  }
+  return tokens;
+}
+
 export async function claimXrplTx(txHash, env = process.env, deps = {}) {
   const hash = String(txHash || "").trim().toLowerCase();
   if (!/^[0-9a-f]{64}$/.test(hash)) return { unavailable: true, hash };
-  const out = await storeCall(env, deps, (store) => store.rememberEvent("xrpl-tx:" + hash));
-  if (out.down) return { unavailable: true, hash };
-  return { claimed: Boolean(out.res), hash };
+  let operation = null;
+  const out = await storeCall(env, deps, (store) => {
+    operation = Promise.resolve().then(() => store.rememberEvent("xrpl-tx:" + hash));
+    return operation;
+  });
+  if (out.down) {
+    if (!operation) return { unavailable: true, hash };
+    // Only release if the underlying claim confirms that THIS request acquired
+    // the hash. A replay of an already delivered payment returns false and must
+    // never remove the earlier claim. This request will not deliver.
+    const cleanup = operation.then(async (acquired) => {
+      if (!acquired) return false;
+      return await releaseOrMarkXrplTx(hash, env, deps);
+    }).catch(() => false);
+    const waited = await safeBounded(() => cleanup, 1500);
+    return { unavailable: true, hash, retryable: Boolean(waited.ok && waited.value) };
+  }
+  if (out.res) return { claimed: true, hash };
+
+  // The caller has already verified the nonce and the buyer's redemption secret.
+  // A release-pending marker grants exactly one retry of an undelivered claim.
+  const store = billingStoreFor(env, deps);
+  if (!store || typeof store.listAudit !== "function") return { claimed: false, hash };
+  let active = true;
+  const recovery = await safeBounded(async () => {
+    const tokens = await readXrplRecovery(store, hash);
+    for (const token of tokens) {
+      if (!active) return false;
+      if (await store.rememberEvent("xrpl-reclaimed:" + hash + ":" + token)) {
+        if (!active) {
+          // The request already returned 503. Preserve one more recovery chance.
+          await releaseOrMarkXrplTx(hash, env, deps);
+          return false;
+        }
+        return true;
+      }
+    }
+    return false;
+  });
+  active = false;
+  if (!recovery.ok) return { unavailable: true, hash };
+  return { claimed: Boolean(recovery.value), hash };
 }
 
 // Single-use claim of an XRPL nonce (P1-1): claimed together with the tx hash
@@ -293,17 +361,60 @@ export async function releaseXrplTx(txHash, env = process.env, deps = {}) {
   const store = billingStoreFor(env, deps);
   if (!store || typeof store.forgetEvent !== "function") return { released: false };
   for (let attempt = 0; attempt < 3; attempt++) {
-    let timer;
-    const result = await Promise.race([
-      Promise.resolve()
-        .then(() => store.forgetEvent("xrpl-tx:" + hash))
-        .then(() => ({ released: true }))
-        .catch(() => ({ released: false })),
-      new Promise((resolve) => { timer = setTimeout(() => resolve({ released: false, timedOut: true }), STORE_TIMEOUT_MS); }),
-    ]).finally(() => clearTimeout(timer));
-    if (result.released || result.timedOut) return result;
+    const result = await safeBounded(() => store.forgetEvent("xrpl-tx:" + hash));
+    if (result.ok) return { released: true };
   }
   return { released: false };
+}
+
+async function releaseOrMarkXrplTx(hash, env, deps) {
+  const released = await releaseXrplTx(hash, env, deps);
+  if (released.released) return true;
+  const store = billingStoreFor(env, deps);
+  if (!store || typeof store.addAudit !== "function") return false;
+  const token = randomUUID();
+  const marked = await safeBounded(() => store.addAudit({
+    key_id: "xrpl-release-pending:" + hash,
+    route: JSON.stringify({ event: "xrpl_release_pending", token, tx_hash: hash }),
+    remaining: null,
+  }));
+  return Boolean(marked.ok && typeof store.listAudit === "function");
+}
+
+export async function rollbackXrplTransaction(txHash, env = process.env, deps = {}) {
+  const hash = String(txHash || "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(hash)) return false;
+  return releaseOrMarkXrplTx(hash, env, deps);
+}
+
+// Immutable final fence immediately before delivery. A delayed delete of the
+// transaction claim, or recovery through a marker, can never deliver twice.
+export async function claimXrplDelivery(txHash, env = process.env, deps = {}) {
+  const hash = String(txHash || "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(hash)) return { unavailable: true };
+  let operation = null;
+  const out = await storeCall(env, deps, (store) => {
+    operation = Promise.resolve().then(() => store.rememberEvent("xrpl-delivery:" + hash));
+    return operation;
+  });
+  if (!out.down) return { claimed: Boolean(out.res) };
+  if (!operation) return { unavailable: true };
+  const cleanup = operation.then(async (acquired) => {
+    if (!acquired) return false;
+    const store = billingStoreFor(env, deps);
+    let removed = false;
+    for (let attempt = 0; attempt < 3 && !removed; attempt++) {
+      const result = await safeBounded(() => store.forgetEvent("xrpl-delivery:" + hash));
+      removed = result.ok;
+      // A timed-out delete may still land later; never replace this final fence
+      // while an earlier delete of that same fence is unresolved.
+      if (result.timedOut) break;
+    }
+    if (!removed) return false;
+    return await releaseOrMarkXrplTx(hash, env, deps);
+  }).catch(() => false);
+  const waited = await safeBounded(() => cleanup, 1500);
+  return { unavailable: true, retryable: Boolean(waited.ok && waited.value) };
 }
 
 // Test-only reset of the in-memory state and the breaker (billing stores are
