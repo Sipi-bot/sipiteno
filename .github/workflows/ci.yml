@@ -131,8 +131,11 @@ jobs:
         run: node tests-x402/test-guard-old-payto.mjs
       - name: Shopify agent-ready copy tests
         run: node tests-x402/test-shopify-agent-ready-copy.mjs
+      - name: Homepage Fix Pack link tests
+        run: node tests-x402/test-homepage-fixpack-link.mjs
       - run: npm run build
       - name: Smoke-check build output
         run: |
           bash scripts/predeploy-check.sh
           node tests-x402/test-woocommerce-ucp-audit-page.mjs --dist
+          node tests-x402/test-homepage-fixpack-link.mjs --dist
