@@ -10,10 +10,10 @@
 //
 // The nonce is bound to the tool slug, the request (method + parameters, via a canonical
 // hash) and the quoted drops price. Signing uses a DEDICATED env var
-// (XRPL_BINDING_SECRET, falling back only to MPP_SECRET_KEY). Stripe secrets
-// (STRIPE_SECRET_KEY / STRIPE_MPP_SECRET_KEY) are deliberately NOT used (QA r3,
-// P2-2): a Stripe-only deployment must never enable the XRPL rail. The Tempo
-// fallback derived from the public SIPI_X402_PAY_TO_WALLET is also NOT used: a
+// (XRPL_BINDING_SECRET; no fallback). MPP, Tempo and Stripe secrets
+// (MPP_SECRET_KEY, STRIPE_SECRET_KEY / STRIPE_MPP_SECRET_KEY) are deliberately NOT
+// used (QA r3, P2-2): only an explicit XRPL_BINDING_SECRET enables the XRPL rail.
+// The Tempo fallback derived from the public SIPI_X402_PAY_TO_WALLET is also NOT used: a
 // public value must never sign redemption tokens. No new secrets are introduced
 // beyond the optional XRPL_BINDING_SECRET.
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
@@ -21,10 +21,9 @@ import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypt
 export const XRPL_NONCE_TTL_MS = 10 * 60 * 1000;
 
 function baseSecret(env) {
-  // QA r3 (P2-2): XRPL_BINDING_SECRET, falling back ONLY to MPP_SECRET_KEY.
-  // Stripe-only configuration (STRIPE_SECRET_KEY / STRIPE_MPP_SECRET_KEY)
-  // leaves XRPL off.
-  return String((env && (env.XRPL_BINDING_SECRET || env.MPP_SECRET_KEY)) || "").trim() || null;
+  // QA r4: XRPL_BINDING_SECRET is the ONLY way to enable the XRPL rail.
+  // MPP, Tempo and Stripe secrets never enable it.
+  return String((env && env.XRPL_BINDING_SECRET) || "").trim() || null;
 }
 
 // XRPL rail is advertised/accepted ONLY when a signing secret exists. Without

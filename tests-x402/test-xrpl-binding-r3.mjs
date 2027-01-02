@@ -22,7 +22,7 @@ const ok = (c, m, extra) => {
 };
 
 const SECRET = "test-xrpl-binding-secret-r3";
-const E = { SIPI_X402_PAY_TO_WALLET: PAYTO, MPP_SECRET_KEY: SECRET };
+const E = { SIPI_X402_PAY_TO_WALLET: PAYTO, XRPL_BINDING_SECRET: SECRET };
 
 const keepAlive = setInterval(() => {}, 1000); // keep AbortSignal timers alive
 
@@ -345,6 +345,47 @@ function withAuditCapture(fn) {
   }
 }
 
+// ---------------- QA r4: MPP_SECRET_KEY alone does NOT enable XRPL ------------
+{
+  const envMppOnly = { SIPI_X402_PAY_TO_WALLET: PAYTO, MPP_SECRET_KEY: "mpp-only-secret" };
+  // Default (bare) 402: no XRPL accept entry, no opt-in extension, no howto line.
+  const bareOff = await (async () => {
+    mppGuardTestReset();
+    const r = mkRes();
+    await servePaid(tool, { method: "GET", url: tool.path, query: {}, headers: {} }, r, { env: envMppOnly, fetch: globalThis.fetch });
+    assert.equal(r.code, 402, "mpp-only bare call is 402");
+    return r.body;
+  })();
+  ok(!(bareOff.accepts || []).some((a) => a.scheme === "xrpl-payment" || String(a.network || "").startsWith("xrpl:")), "MPP-only: default 402 has no XRPL accept entry", bareOff.accepts);
+  ok(!bareOff.extensions.xrpl_opt_in, "MPP-only: no extensions.xrpl_opt_in");
+  ok(!/XRPL/.test(bareOff.howto || ""), "MPP-only: no XRPL howto line", (bareOff.howto || "").slice(-120));
+  // ?rail=xrpl: still no XRPL accept entry.
+  const railOff = await (async () => {
+    mppGuardTestReset();
+    const r = mkRes();
+    await servePaid(tool, { method: "GET", url: tool.path + "?rail=xrpl", query: { rail: "xrpl" }, headers: {} }, r, { env: envMppOnly, fetch: globalThis.fetch });
+    assert.equal(r.code, 402, "mpp-only ?rail=xrpl is 402");
+    return r.body;
+  })();
+  ok(!(railOff.accepts || []).some((a) => a.scheme === "xrpl-payment" || String(a.network || "").startsWith("xrpl:")), "MPP-only: ?rail=xrpl has no XRPL accept entry", railOff.accepts);
+  // Discovery payload: no XRPL anywhere.
+  const { unpaidChallengePayload } = await import("../api/_lib/x402-paid.mjs");
+  const discovery = unpaidChallengePayload(tool, envMppOnly);
+  ok(!/XRPL|xrpl/i.test(JSON.stringify(discovery)), "MPP-only: discovery (unpaidChallengePayload) has no XRPL", JSON.stringify(discovery).slice(0, 200));
+  // Verify header with the rail off: 402, tool not run.
+  let toolRuns = 0;
+  tool.run = async () => { toolRuns++; return { ok: true, result: { verdict: "ok" } }; };
+  rpcResult = () => validRpc(tool.slug + ":whatever");
+  const verifyOff = await (async () => {
+    mppGuardTestReset();
+    const r = mkRes();
+    await servePaid(tool, { method: "GET", url: tool.path, query: {}, headers: { "x-rppl-tx": hashOf("90") } }, r, { env: envMppOnly, fetch: globalThis.fetch });
+    return r;
+  })();
+  ok(verifyOff.code === 402 && toolRuns === 0, "MPP-only: X-RPPL-TX verify request gets 402 without running the tool", { code: verifyOff.code, runs: toolRuns });
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
 // ---------------- QA r3 P2-3/P2-2: XRPL hints gated on the rail, Stripe-only off
 {
   const envNoSecret = { SIPI_X402_PAY_TO_WALLET: PAYTO };
@@ -356,7 +397,7 @@ function withAuditCapture(fn) {
     return r.body;
   };
   const on = await bare(E);
-  ok(on.extensions.xrpl_opt_in && /XRPL/.test(on.howto), "XRPL enabled (MPP secret): bare 402 carries xrpl_opt_in + howto sentence");
+  ok(on.extensions.xrpl_opt_in && /XRPL/.test(on.howto), "XRPL enabled (XRPL_BINDING_SECRET): bare 402 carries xrpl_opt_in + howto sentence");
   const off = await bare(envNoSecret);
   ok(!off.extensions.xrpl_opt_in && !/XRPL/.test(off.howto || ""), "XRPL off: no xrpl_opt_in extension and no XRPL howto sentence", { howto: (off.howto || "").slice(-120) });
   const stripeOnly = await bare({ SIPI_X402_PAY_TO_WALLET: PAYTO, STRIPE_SECRET_KEY: "sk_test_placeholder" });
