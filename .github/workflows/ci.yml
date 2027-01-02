@@ -19,6 +19,8 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx eslint .
+      - name: WooCommerce UCP audit page tests
+        run: node tests-x402/test-woocommerce-ucp-audit-page.mjs
       - name: Agent friction checker tests
         run: node tests-x402/test-agent-friction.mjs
       - name: Discovery counts match the paid registry

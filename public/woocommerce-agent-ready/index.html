@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WooCommerce AI Agent-Readiness Audit: Can AI Assistants Shop Your Store? | Sipiteno</title>
+<link rel="stylesheet" href="/ux.css">
+<meta name="description" content="WooCommerce AI audit: 14 read-only points, 6 UCP checks. With WooPayments, 3 security checks, only with owner permission. EUR 149.">
+<link rel="canonical" href="https://sipiteno.com/woocommerce-agent-ready">
+<link rel="alternate" hreflang="en" href="https://sipiteno.com/woocommerce-agent-ready">
+<link rel="alternate" hreflang="en-US" href="https://sipiteno.com/woocommerce-agent-ready">
+<link rel="alternate" hreflang="x-default" href="https://sipiteno.com/woocommerce-agent-ready">
+<meta property="og:title" content="WooCommerce AI Agent-Readiness Audit | Sipiteno">
+<meta property="og:description" content="Can AI agents shop your WooCommerce store? 14 read-only points + 6 UCP checks. With WooPayments, 3 security checks, only with owner permission. EUR 149.">
+<meta property="og:url" content="https://sipiteno.com/woocommerce-agent-ready">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script src="/utm.js"></script>
+<script src="/posthog-static.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"WooCommerce AI Agent-Readiness Audit","description":"Audit of whether AI shopping agents can reach, find and buy from your WooCommerce store: 14 read-only points plus six UCP checks, with a prioritized fix list and a written report. If your store uses WooPayments, it also covers three WooPayments security checks, only with the owner's permission.","offers":{"@type":"Offer","price":"149","priceCurrency":"EUR","url":"https://buy.stripe.com/4gM3cuax52d248e2fC0x22N","availability":"https://schema.org/InStock"},"brand":{"@type":"Brand","name":"Sipiteno"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do you check?","acceptedAnswer":{"@type":"Answer","text":"14 points, read-only and from the outside: the /.well-known/ucp endpoint, the AI shopping switch, guest checkout, store policies, product types, HTTPS and coming-soon mode, product page basics for browser agents, product feed quality, agent-readable titles and descriptions for your products, Schema.org markup, shipping zones, payment options, a competitor view, and a prioritized fix list. We also run six UCP checks for AI shopping agents. The test cart check creates a test cart and may create an unpaid pending order; we run it only with your permission. If your store uses WooPayments, we also check three WooPayments security points, only with the owner's permission."}},{"@type":"Question","name":"Is agent shopping common yet?","acceptedAnswer":{"@type":"Answer","text":"No. Orders placed by an agent are still rare. This audit is about being ready for AI shopping, not about a wave of orders."}}]}</script>
+<style>
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0a1220;color:#e2e8f0;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:48px 24px 96px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}
+h1 span{background:linear-gradient(135deg,#00d4aa,#2deec0);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:#94a3b8;font-size:1.08rem;margin:0 0 28px}
+.card{background:#101b2e;border:1px solid #1e293b;border-radius:16px;padding:28px;margin-bottom:24px}
+.card h2{margin:0 0 14px;font-size:1.25rem}
+ul,ol{margin:0;padding-left:20px}
+li{margin-bottom:9px}
+ol li::marker{color:#2deec0;font-weight:600}
+.price{font-size:2rem;font-weight:800;color:#2deec0;margin:0}
+.small{color:#94a3b8;font-size:.92rem}
+.cta{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:16px 34px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1.05rem}
+.free{color:#38bdf8}
+b.g{color:#2deec0}
+</style>
+ <link rel="stylesheet" href="/ux-polish.css">
+ <meta name="theme-color" content="#ffffff">
+ <meta name="color-scheme" content="light">
+</head>
+<body>
+<a class="ux-skip" href="#main">Skip to content</a>
+<main>
+<h1>WooCommerce <span>AI Agent-Readiness Audit</span></h1>
+<p class="lead">WooCommerce 11.4 lets an AI assistant search your catalog, build a cart, apply a coupon and start a checkout, and the shopper pays on your store. New stores have AI shopping on from the start; existing stores keep their old setting. This audit covers 14 points, checked read-only and from the outside, plus six UCP checks for AI shopping agents. If your store uses WooPayments, it also covers three WooPayments security checks, only with the owner's permission. We check whether AI shopping agents can reach, find and buy from your WooCommerce store, and report what to fix. Orders placed by an agent are still rare, so this audit is about being ready, not about a wave of orders.</p>
+
+<div class="card">
+<h2>Where this comes from</h2>
+<p class="small">Sources: <a class="free" href="https://agentsdoshopping.com/guides/woocommerce-ai-shopping">Agents Do Shopping guide</a> and <a class="free" href="https://woocommerce.com/posts/woocommerce-11-4/">WooCommerce 11.4 release notes</a></p>
+</div>
+
+<div class="card">
+<h2>What the 14-point audit covers</h2>
+<ol>
+<li>/.well-known/ucp returns 200 JSON with your store address. A 404 usually means the AI shopping switch is off, permalinks are set to Plain, or WooCommerce is older than 11.3. A "checking your browser" page means a firewall or browser check is answering before WooCommerce, which can stop agents from reaching the endpoint.</li>
+<li>Store predates WooCommerce 11.4: the AI shopping switch may still be off. Fix: WooCommerce &gt; Settings &gt; AI tools &gt; Allow AI assistants to shop your store, then reload the page to confirm it stayed on.</li>
+<li>Guest checkout: we check whether your store requires a customer account to check out. If it does and we cannot confirm a supported way for agents to use the buyer's linked account, we report FAIL: some AI agents cannot complete your checkout because it requires an account. WooCommerce makes its UCP checkout routes available only when guest checkout is enabled. Agents that use your website like a person may behave differently. For WooCommerce specifically, the Agents Do Shopping guide says: "The checkout part is only available when guest checkout is on." You will find that setting in WooCommerce &gt; Settings &gt; Accounts &amp; Privacy.</li>
+<li>Store policies: your returns, shipping and FAQ pages are discoverable (selected under Store policies on the AI shopping screen).</li>
+<li>Product types: through WooCommerce UCP, agents can add only simple products and variations of variable products; we flag bundles, subscriptions and made-to-order items.</li>
+<li>The store uses HTTPS and is not in "coming soon" mode.</li>
+<li>Product page basics for browser agents: the page loads, the price is visible, and add-to-cart works.</li>
+<li>Product feed quality: price, images, brand and GTIN.</li>
+<li>Product titles and descriptions rewritten as agent-readable facts</li>
+<li>Schema.org markup spot-check for Google AI Mode</li>
+<li>Shipping destinations, costs and delivery estimates by zone</li>
+<li>Payment options, currency and Buy-now facts</li>
+<li>Competitor view: which stores agents recommend instead of you</li>
+<li>Prioritized fix list, with recommended fixes in order of importance.</li>
+</ol>
+</div>
+
+<div class="card" id="ucp-ai-shopping-agents">
+<h2>UCP / AI shopping agents</h2>
+<p>In addition to the 14 points above, we check these six things in the same audit:</p>
+<ol>
+<li><b class="g">UCP profile:</b> we check whether <code>/.well-known/ucp</code> returns HTTP 200 without a redirect and whether the response is valid JSON. The UCP specification does not allow redirects for this profile.</li>
+<li><b class="g">Protocol version:</b> we check which UCP versions your store publishes and report the versions your store and an agent have in common. WooCommerce 11.4 offers only 2026-04-08; the latest published UCP release is 2026-08-25. If your store offers only 2026-04-08, we flag that agents which no longer support that version can't use its UCP API.</li>
+<li><b class="g">Guest checkout:</b> we check whether your UCP profile lists <code>dev.ucp.shopping.checkout</code>. If your WooCommerce store requires a customer account, this capability is not listed: agents can fill a cart through UCP but can't start a UCP checkout.</li>
+<li><b class="g">Price decimals:</b> we check whether the prices your store sends through UCP match the prices on your website. A EUR or USD store set to 0 decimals sends UCP prices 100 times too small.</li>
+<li><b class="g">Product titles and SKUs:</b> we check the titles of your top products and flag those that don't make the product type clear. WooCommerce UCP search matches the whole phrase in titles and SKUs, not in descriptions.</li>
+<li><b class="g">Test cart:</b> with your permission, we check whether a POST request to <code>/carts</code> with an <code>Idempotency-Key</code> header creates a test cart, and whether checkout then returns <code>requires_escalation</code> with a <code>continue_url</code>. We treat <code>requires_escalation</code> as the normal handover only when the response says the buyer must complete payment at <code>continue_url</code>. If it asks for missing buyer details, we report that separately. This step writes to your store: for a paid product, the handover creates an unpaid pending order and can reserve stock and coupons. No payment is made.</li>
+</ol>
+<p class="small">The next UCP release is planned for 7 January 2027 (the date can move).</p>
+<p class="small">Sources: <a class="free" href="https://github.com/Universal-Commerce-Protocol/ucp/blob/v2026-08-25/docs/specification/overview/index.md">UCP overview specification</a>, <a class="free" href="https://github.com/Universal-Commerce-Protocol/ucp/blob/v2026-08-25/docs/specification/shopping/checkout/index.md">UCP checkout specification</a>, <a class="free" href="https://developer.woocommerce.com/docs/apis/store-api/ucp/">WooCommerce UCP API</a>, <a class="free" href="https://nemr.app/blog/woocommerce-ucp-ai-shopping-agents-for-developers/">Elias Nemr's WooCommerce UCP article</a> and <a class="free" href="https://ucpchecker.com/blog/woocommerce-ucp-guide-ai-shopping">UCP Checker guide</a></p>
+</div>
+
+<div class="card" id="woopayments-security">
+<h2>WooPayments security</h2>
+<p>If your store uses WooPayments, we also check the following three points, only with the store owner's permission. We use either WP admin access the owner gives us or screenshots the owner sends. We don't scan your site externally for these checks.</p>
+<ol start="7">
+<li><b class="g">WooPayments version:</b> we check the installed WooPayments version under Plugins → Installed Plugins and compare it with the <a class="free" href="https://developer.woocommerce.com/2026/12/31/security-update-for-woopayments-2/">fixed-versions table in WooCommerce's advisory of 31 December 2026</a>. The advisory covers affected versions 1.2.0 to 11.3.1 and recommends updating to 11.3.2. Fixed versions for older release lines include 11.2.2, 11.1.2, 11.0.3 and 10.9.2. WooPayments and WooCommerce are separate plugins: updating WooCommerce to 11.4.2 does not update WooPayments.</li>
+<li><b class="g">Administrator accounts:</b> we check Users → All Users and ask your team whether it recognises every account with the Administrator role.</li>
+<li><b class="g">Installed plugins:</b> we check Plugins → Installed Plugins and ask your team whether it installed each plugin listed there.</li>
+</ol>
+<p class="small">WooCommerce notes that unauthorized access may leave no visible signs. If your WooPayments version is affected, the fix is to update WooPayments to a fixed version, even if your accounts and plugins look familiar.</p>
+<p class="small">Source: <a class="free" href="https://developer.woocommerce.com/2026/12/31/security-update-for-woopayments-2/">WooCommerce security update for WooPayments 1.2.0–11.3.1</a> (31 December 2026)</p>
+</div>
+
+<div class="card">
+<h2>Turn on AI shopping in WooCommerce</h2>
+<ul>
+<li>Update to WooCommerce 11.4 or later.</li>
+<li>Go to WooCommerce &gt; Settings &gt; AI tools.</li>
+<li>Turn on Allow AI assistants to shop your store.</li>
+<li>Reload the page and check that the switch stayed on.</li>
+</ul>
+<p class="small">If /.well-known/ucp returns 404, check Settings &gt; Permalinks: the feature does not work with the Plain structure.</p>
+<p class="small">Note: the agent does not pay; your shopper pays on your own checkout page.</p>
+</div>
+
+<div class="card">
+<p class="price">EUR 149</p>
+<p class="small">One-time. Written report.</p>
+<p id="audit-guarantee"><b class="g">Guarantee: if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions.</b></p>
+<a class="cta" href="https://buy.stripe.com/4gM3cuax52d248e2fC0x22N">Order the audit - EUR 149</a>
+</div>
+
+<div class="card">
+<h2>Questions</h2>
+<p><b class="g">What do you check?</b><br><span class="small">The 14 points listed above, read-only and from the outside - the /.well-known/ucp endpoint, the AI shopping switch, guest checkout, store policies, product types and feeds, Schema.org markup, shipping and payment facts, a competitor view, and a prioritized fix list. We also run six UCP checks for AI shopping agents. The test cart check creates a test cart and may create an unpaid pending order; we run it only with your permission. If your store uses WooPayments, we also check three WooPayments security points, only with the owner's permission.</span></p>
+<p><b class="g">Is agent shopping common yet?</b><br><span class="small">No. Orders placed by an agent are still rare. This audit is about being ready, not about a wave of orders.</span></p>
+</div>
+
+<p class="small">By Sipiteno Ltd, Inomenon Ethnon 48, 6042 Larnaca, Cyprus. Questions: <a class="free" href="mailto:sales@sipiteno.com">sales@sipiteno.com</a></p>
+</main>
+</body>
+</html>
