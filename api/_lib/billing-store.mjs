@@ -211,6 +211,12 @@ function createPostgresStore(env, fetchImpl) {
       const rows = await sql`SELECT api_key FROM public.billing_key_claims WHERE session_id = ${session_id} LIMIT 1`;
       return rows && rows[0] ? String(rows[0].api_key) : null;
     },
+    // Immutable owner of an XRPL nonce. Reuses registered billing_key_claims queries.
+    async bindXrplNonce(nonce, txHash) {
+      const key = "xrpl-nonce-owner:" + nonce;
+      await this.putClaim(key, txHash);
+      return await this.peekClaim(key);
+    },
     async addAudit({ key_id, route, remaining }) {
       await ensureBillingSchema(sql);
       await sql`INSERT INTO public.billing_audit (key_id, route, remaining) VALUES (${key_id}, ${route}, ${remaining})`;
@@ -353,6 +359,14 @@ export function createKvStore(env, fetchImpl = fetch) {
       const key = await kvCall(creds, fetchImpl, ["GET", k("claim:" + session_id)]);
       return key ? String(key) : null;
     },
+    async bindXrplNonce(nonce, txHash) {
+      const key = k("xrpl-nonce-owner:" + nonce);
+      const r = await kvCall(creds, fetchImpl, ["SET", key, txHash, "NX", "EX", 604800]);
+      if (r === "OK") return txHash;
+      if (r != null) throw new Error("kv_invalid_set_response");
+      const owner = await kvCall(creds, fetchImpl, ["GET", key]);
+      return owner == null ? null : String(owner);
+    },
     async addAudit({ key_id, route, remaining }) {
       const item = JSON.stringify({ route, remaining, at: new Date().toISOString() });
       await kvCall(creds, fetchImpl, ["LPUSH", k("audit:" + key_id), item]);
@@ -456,6 +470,12 @@ export function createMemoryBillingStore() {
       return key;
     },
     async peekClaim(session_id) { return claims.get(session_id) || null; },
+    // Immutable owner of an XRPL nonce. Reuses registered billing_key_claims queries.
+    async bindXrplNonce(nonce, txHash) {
+      const key = "xrpl-nonce-owner:" + nonce;
+      await this.putClaim(key, txHash);
+      return await this.peekClaim(key);
+    },
     async addAudit(row) { audit.push({ ...row, at: new Date().toISOString() }); },
     async listAudit(key_id, limit = 200) {
       return audit.filter((a) => a.key_id === key_id).slice(-limit).reverse();

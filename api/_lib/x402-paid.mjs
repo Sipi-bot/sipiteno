@@ -24,9 +24,16 @@ import { wrapFetch } from "./ssrf-guard.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
-import { authenticMppChallengeId, decodedMppChallengeId, rateKeyFromId, mppFailureLimited, mppRecordFailure, reserveMppChallenge, releaseMppChallenge, claimXrplTx, claimXrplNonce } from "./mpp-guard.mjs";
+import { authenticMppChallengeId, decodedMppChallengeId, rateKeyFromId, mppFailureLimited, mppRecordFailure, reserveMppChallenge, releaseMppChallenge, claimXrplTx, claimXrplNonce, releaseXrplTx } from "./mpp-guard.mjs";
 import { issueXrplNonce, verifyXrplNonce, xrplRailEnabled, acceptedXrplIous, compareDecimal } from "./xrpl-binding.mjs";
 import { logXrplRefusal } from "./xrpl-refusal-log.mjs";
+
+// QA r3 (P2-1): the tool has not run. Release only this request's transaction
+// claim; the immutable nonce owner makes a retry of the same transaction safe.
+async function rollbackXrplClaims(xrplPaid, env, deps) {
+  const txReleased = Boolean((await releaseXrplTx(xrplPaid.hash, env, deps)).released);
+  return { txReleased };
+}
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -472,6 +479,11 @@ export function challengeFor(tool, payTo, opts = {}) {
   const baseFacilitatorLabel = baseFacilitator === "cdp" ? "CDP facilitator" : "PayAI facilitator";
   const xrplIdx = celoEntry ? 3 : 2;
   const mppNo = celoEntry ? 4 : 3;
+  // QA r3 (P2-3): the XRPL opt-in hint (accepts extension + howto sentence)
+  // appears ONLY when the XRPL rail can actually be enabled (a signing secret
+  // is configured). Without the secret the hint would send buyers to a rail
+  // that cannot issue nonces.
+  const xrplOptIn = !xrplEntry && xrplRailEnabled(opts.env || process.env);
   const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via " + baseFacilitatorLabel + " (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header."
     + (celoEntry
       ? " Rail 3: pay accepts[2] (native USDC on Celo eip155:42220, 6 decimals, EIP-3009 -> payTo) via the Celo facilitator (api.x402.celo.org), retry with X-PAYMENT header."
@@ -479,9 +491,11 @@ export function challengeFor(tool, payTo, opts = {}) {
     + " Rail " + mppNo + ": MPP Tempo (tempo:4217)."
     + (xrplEntry
       ? " Rail " + (mppNo + 1) + ": XRPL payment of accepts[" + xrplIdx + "].amount drops to accepts[" + xrplIdx + "].payTo with memo MemoType=sipiteno MemoData=utf-8 hex of \"<slug>:<nonce>\" (nonce in extra.nonce; send the SAME parameters as this request), retry with X-RPPL-TX header = tx hash and X-RPPL-SECRET header = extra.redemption_secret (private, 10-minute single-use nonce)."
-      : " Rail " + (mppNo + 1) + " (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=utf-8 hex of \"<slug>:<nonce>\"; send the SAME parameters as this request), pay, then retry with X-RPPL-TX header = tx hash and X-RPPL-SECRET header = the challenge's extra.redemption_secret (private, 10-minute single-use nonce).")
+      : xrplOptIn
+      ? " Rail " + (mppNo + 1) + " (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=utf-8 hex of \"<slug>:<nonce>\"; send the SAME parameters as this request), pay, then retry with X-RPPL-TX header = tx hash and X-RPPL-SECRET header = the challenge's extra.redemption_secret (private, 10-minute single-use nonce)."
+      : "")
     + " Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>.";
-  const extensions = { bazaar, facilitators: { ...facilitators, ...(celoEntry ? { celo: CELO_FACILITATOR } : {}) }, ...(xrplEntry ? {} : { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } }), ...extra };
+  const extensions = { bazaar, facilitators: { ...facilitators, ...(celoEntry ? { celo: CELO_FACILITATOR } : {}) }, ...(xrplOptIn ? { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } } : {}), ...extra };
   // Top-level + accepts[] description: x402 v2 carries it under resource, but
   // some buyer-side validators (e.g. PayAPI) still probe the v1-style fields.
   // Additive and harmless to v2 parsers; removes a whole class of listing 400s.
@@ -1354,10 +1368,11 @@ export async function servePaid(tool, req, res, deps = {}) {
     // same nonce can never deliver twice. If claiming either fails (store down
     // or already claimed), refuse WITHOUT running the tool.
     const xrplClaim = await claimXrplTx(xrplPaid.hash, env, deps);
-    const nonceClaim = xrplClaim.unavailable
-      ? { unavailable: true, id: (xrplPaid.nonce && xrplPaid.nonce.j) || null }
-      : await claimXrplNonce(xrplPaid.nonce && xrplPaid.nonce.j, env, deps);
-    if (xrplClaim.unavailable || nonceClaim.unavailable) {
+    // QA r3 (P1-1): the nonce is claimed ONLY by the request that won the tx
+    // claim. The 409 loser must NOT call claimXrplNonce: it would otherwise
+    // claim the nonce before the winner does, and BOTH concurrent redemptions
+    // would end in 409 with zero deliveries.
+    if (xrplClaim.unavailable) {
       // P2.5: durable trail for a verified on-chain payment refused because the
       // store is down; reconciliation status goes back to the buyer.
       const rec = await logXrplRefusal({
@@ -1376,12 +1391,12 @@ export async function servePaid(tool, req, res, deps = {}) {
         note: "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery is unavailable; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
       });
     }
-    if (!xrplClaim.claimed || !nonceClaim.claimed) {
-      // P2.5: duplicate redemption attempts are recorded (tx hash and/or nonce
-      // already claimed) so support can see every repeat use.
+    if (!xrplClaim.claimed) {
+      // P2.5: duplicate redemption attempts are recorded (tx hash already
+      // claimed) so support can see every repeat use.
       const rec = await logXrplRefusal({
         env, deps, txHash: xrplPaid.hash, tool,
-        reason: !xrplClaim.claimed ? "transaction_already_used" : "xrpl_nonce_already_used",
+        reason: "transaction_already_used",
         status: 409, payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
       });
       await record(409, { billed: "xrpl-replay", payer: xrplPaid.payer });
@@ -1393,6 +1408,54 @@ export async function servePaid(tool, req, res, deps = {}) {
         tx_hash: xrplPaid.hash,
         reconciliation: { logged: rec.logged, reference: rec.reference },
         note: "this X-RPPL-TX payment was already claimed for a delivery, so no second delivery was made. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash.",
+      });
+    }
+    const nonceClaim = await claimXrplNonce(xrplPaid.nonce && xrplPaid.nonce.j, env, deps, xrplPaid.hash);
+    if (nonceClaim.unavailable) {
+      // QA r3 (P2-1): the nonce claim threw or timed out while the tx hash is
+      // still claimed by THIS request. Roll back (release the hash, clean the
+      // nonce carefully) BEFORE responding, so a later retry with the SAME tx
+      // hash works: the response must never be 503 charged:true with the hash
+      // burned. Rollback is best-effort; if it fails the response says the
+      // hash is NOT retryable.
+      const rollback = await rollbackXrplClaims(xrplPaid, env, deps);
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool, reason: "xrpl_nonce_claim_unavailable", status: 503,
+        payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(503, { billed: "xrpl-replay-store-unavailable", payer: xrplPaid.payer });
+      if (rollback.txReleased) res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        ok: false,
+        error: "xrpl_nonce_claim_unavailable",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        retryable: Boolean(rollback.txReleased),
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: rollback.txReleased
+          ? "your XRPL payment is on-chain and cannot be reversed from here, but NO result was delivered and the tx hash was released: wait 60 seconds and retry the SAME request with the same X-RPPL-TX and X-RPPL-SECRET headers. Do NOT resend the payment."
+          : "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery failed while claiming the nonce and the tx hash could not be released; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
+      });
+    }
+    if (!nonceClaim.claimed) {
+      // P2.5 + QA r3 (P1-1): the nonce was already used by another delivery.
+      // Refuse WITHOUT running the tool, so the nonce can never enable double
+      // delivery (the tool run below happens only after BOTH claims won).
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool,
+        reason: "xrpl_nonce_already_used",
+        status: 409, payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(409, { billed: "xrpl-replay", payer: xrplPaid.payer });
+      return res.status(409).json({
+        ok: false,
+        error: "transaction_already_used",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: "the nonce bound to this X-RPPL-TX payment was already used for a delivery, so no second delivery was made. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash.",
       });
     }
     let out;

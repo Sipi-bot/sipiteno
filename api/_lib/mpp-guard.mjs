@@ -258,12 +258,52 @@ export async function claimXrplTx(txHash, env = process.env, deps = {}) {
 // Single-use claim of an XRPL nonce (P1-1): claimed together with the tx hash
 // BEFORE tool.run(). Same semantics as claimXrplTx: never falls back to memory;
 // { unavailable: true } on a missing store, breaker or error/timeout.
-export async function claimXrplNonce(jti, env = process.env, deps = {}) {
+// The nonce is permanently associated with one transaction hash. Only the
+// request holding that transaction's claim can call this. If an earlier attempt
+// of the same transaction rolled back before delivery, its retry may reuse the
+// nonce; a different transaction can never use it.
+export async function claimXrplNonce(jti, env = process.env, deps = {}, txHash = null) {
   const id = String(jti || "").trim();
   if (!/^[0-9a-f]{24}$/.test(id)) return { unavailable: true, id };
-  const out = await storeCall(env, deps, (store) => store.rememberEvent("xrpl-nonce:" + id));
+  let active = true;
+  const out = await storeCall(env, deps, async (store) => {
+    let owned = false;
+    if (txHash && typeof store.bindXrplNonce === "function") {
+      const hash = String(txHash).trim().toLowerCase();
+      const owner = await store.bindXrplNonce(id, hash);
+      if (!owner) throw new Error("xrpl_nonce_owner_unknown");
+      if (owner !== hash) return false;
+      owned = true;
+      if (!active) return false;
+    }
+    const claimed = await store.rememberEvent("xrpl-nonce:" + id);
+    return Boolean(claimed) || owned;
+  });
+  active = false;
   if (out.down) return { unavailable: true, id };
   return { claimed: Boolean(out.res), id };
+}
+
+// QA r3 (P2-1): release a transaction claim before any delivery. Bypass the
+// circuit breaker, which may have opened because of the nonce-claim failure.
+// Don't delete the nonce: another transaction may own it.
+export async function releaseXrplTx(txHash, env = process.env, deps = {}) {
+  const hash = String(txHash || "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(hash)) return { released: false };
+  const store = billingStoreFor(env, deps);
+  if (!store || typeof store.forgetEvent !== "function") return { released: false };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let timer;
+    const result = await Promise.race([
+      Promise.resolve()
+        .then(() => store.forgetEvent("xrpl-tx:" + hash))
+        .then(() => ({ released: true }))
+        .catch(() => ({ released: false })),
+      new Promise((resolve) => { timer = setTimeout(() => resolve({ released: false, timedOut: true }), STORE_TIMEOUT_MS); }),
+    ]).finally(() => clearTimeout(timer));
+    if (result.released || result.timedOut) return result;
+  }
+  return { released: false };
 }
 
 // Test-only reset of the in-memory state and the breaker (billing stores are

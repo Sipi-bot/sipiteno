@@ -345,6 +345,244 @@ function withAuditCapture(fn) {
   }
 }
 
+// ---------------- QA r3 P2-3/P2-2: XRPL hints gated on the rail, Stripe-only off
+{
+  const envNoSecret = { SIPI_X402_PAY_TO_WALLET: PAYTO };
+  const bare = async (env) => {
+    mppGuardTestReset();
+    const r = mkRes();
+    await servePaid(tool, { method: "GET", url: tool.path, query: {}, headers: {} }, r, { env, fetch: globalThis.fetch });
+    assert.equal(r.code, 402, "bare unpaid call is 402");
+    return r.body;
+  };
+  const on = await bare(E);
+  ok(on.extensions.xrpl_opt_in && /XRPL/.test(on.howto), "XRPL enabled (MPP secret): bare 402 carries xrpl_opt_in + howto sentence");
+  const off = await bare(envNoSecret);
+  ok(!off.extensions.xrpl_opt_in && !/XRPL/.test(off.howto || ""), "XRPL off: no xrpl_opt_in extension and no XRPL howto sentence", { howto: (off.howto || "").slice(-120) });
+  const stripeOnly = await bare({ SIPI_X402_PAY_TO_WALLET: PAYTO, STRIPE_SECRET_KEY: "sk_test_placeholder" });
+  ok(!stripeOnly.extensions.xrpl_opt_in && !/XRPL/.test(stripeOnly.howto || ""), "Stripe-only configuration does NOT enable the XRPL rail", { howto: (stripeOnly.howto || "").slice(-120) });
+  // Stripe-only redemption is refused: no signing secret -> no nonce can exist.
+  const hash = hashOf("33");
+  rpcResult = () => validRpc(tool.slug + ":whatever");
+  const out = await redeem(hash, { secret: "x", env: { SIPI_X402_PAY_TO_WALLET: PAYTO, STRIPE_SECRET_KEY: "sk_test_placeholder" }, store: createMemoryBillingStore() });
+  ok(out.res.code === 402 && out.body.error === "xrpl_nonce_not_configured", "Stripe-only redemption refused: XRPL is off", out.body.error);
+}
+
+// ---------------- QA r3 P1-1: RACE_SPLIT_CLAIM -------------------------------
+{
+  const { AsyncLocalStorage } = await import("node:async_hooks");
+  const context = new AsyncLocalStorage();
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  const hash = hashOf("70");
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  let toolRuns = 0;
+  tool.run = async () => { toolRuns++; return { ok: true, result: { verdict: "ok" } }; };
+  const base = createMemoryBillingStore();
+  const nonceCalls = [];
+  let signalWon, releaseWinner;
+  const won = new Promise((r) => { signalWon = r; });
+  const gate = new Promise((r) => { releaseWinner = r; });
+  const store = {
+    ...base,
+    async rememberEvent(key) {
+      const k = String(key);
+      const who = context.getStore();
+      if (k.startsWith("xrpl-nonce:")) nonceCalls.push(who);
+      const result = await base.rememberEvent(key);
+      if (who === "winner" && k === "xrpl-tx:" + hash && result) {
+        signalWon();
+        await gate;
+      }
+      return result;
+    },
+  };
+  const limit = (promise) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("concurrent test timed out")), 2000);
+    Promise.resolve(promise).then(
+      (v) => { clearTimeout(timer); resolve(v); },
+      (e) => { clearTimeout(timer); reject(e); },
+    );
+  });
+  // The winner holds the tx claim and pauses before claiming the nonce.
+  const winnerPromise = context.run("winner", () => redeem(hash, { secret, store }));
+  let loser;
+  try {
+    await limit(won);
+    loser = await limit(context.run("loser", () => redeem(hash, { secret, store })));
+  } finally {
+    releaseWinner();
+  }
+  const winner = await limit(winnerPromise);
+  ok(winner.res.code === 200, "RACE_SPLIT_CLAIM: concurrent winner gets 200", winner.res.code);
+  ok(loser.res.code === 409, "RACE_SPLIT_CLAIM: concurrent loser gets 409", loser.res.code);
+  ok(toolRuns === 1, "RACE_SPLIT_CLAIM: exactly one tool run", toolRuns);
+  ok(nonceCalls.includes("winner") && !nonceCalls.includes("loser") && nonceCalls.length === 1,
+    "RACE_SPLIT_CLAIM: loser never claims the nonce", nonceCalls);
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
+// ---------------- QA r3 P2-1: nonce claim failure rolls the tx hash back -------
+async function nonceRollbackCase(label, hashId, makeStore) {
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  let toolRuns = 0;
+  tool.run = async () => { toolRuns++; return { ok: true, result: { verdict: "ok" } }; };
+  const { store, calls } = makeStore();
+  const first = await withAuditCapture(() => redeem(hashOf(hashId), { secret, store }));
+  ok(first.res.code === 503 && first.body.charged === true && first.body.error === "xrpl_nonce_claim_unavailable" && toolRuns === 0,
+    label + ": nonce claim failure -> 503 charged:true, no delivery", { status: first.res.code, error: first.body.error, runs: toolRuns });
+  ok(first.body.retryable === true && /retry the SAME request/.test(String(first.body.note)),
+    label + ": tx hash was released, response offers a retry", { retryable: first.body.retryable, note: first.body.note });
+  // Retry with the SAME tx hash delivers; a later replay is rejected.
+  if (calls) calls.break = false;
+  const retry = await redeem(hashOf(hashId), { secret, store });
+  ok(retry.res.code === 200 && toolRuns === 1, label + ": retry with the same tx hash delivers once", { status: retry.res.code, runs: toolRuns });
+  const replay = await redeem(hashOf(hashId), { secret, store });
+  ok(replay.res.code === 409 && toolRuns === 1, label + ": subsequent replay rejected, no second delivery", { status: replay.res.code, runs: toolRuns });
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+// (a) nonce store THROWS on the nonce claim.
+await nonceRollbackCase("SPLIT_STORE_FAIL: nonce store throws", "71", () => {
+  const base = createMemoryBillingStore();
+  const calls = { break: true };
+  const store = {
+    ...base,
+    async rememberEvent(key) {
+      if (calls.break && String(key).startsWith("xrpl-nonce:")) throw new Error("nonce_store_down");
+      return base.rememberEvent(key);
+    },
+  };
+  return { store, calls };
+});
+// (b) nonce write TIMES OUT but actually applied: the claim call applies the
+// write immediately, then answers after the 2.5 s guard timeout. Rollback must
+// remove that late write (probe+delete) so the retry can claim the nonce again.
+await nonceRollbackCase("nonce claim times out (write applied)", "72", () => {
+  const base = createMemoryBillingStore();
+  let firstNonce = true;
+  const store = {
+    ...base,
+    async rememberEvent(key) {
+      if (firstNonce && String(key).startsWith("xrpl-nonce:")) {
+        firstNonce = false;
+        const res = await base.rememberEvent(key); // applied immediately
+        await new Promise((r) => setTimeout(r, 3000)); // answer arrives after the timeout
+        return res;
+      }
+      return base.rememberEvent(key);
+    },
+  };
+  return { store, calls: null };
+});
+
+// (c) rollback itself fails: the response must NOT claim the hash is retryable.
+{
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  let toolRuns = 0;
+  tool.run = async () => { toolRuns++; return { ok: true, result: { verdict: "ok" } }; };
+  const base = createMemoryBillingStore();
+  const store = {
+    ...base,
+    async rememberEvent(key) {
+      if (String(key).startsWith("xrpl-nonce:")) throw new Error("nonce_store_down");
+      return base.rememberEvent(key);
+    },
+    async forgetEvent() { throw new Error("release_down"); },
+  };
+  const out = await withAuditCapture(() => redeem(hashOf("73"), { secret, store }));
+  ok(out.res.code === 503 && out.body.charged === true && toolRuns === 0, "rollback failed: 503 charged:true, no delivery", out.body);
+  ok(out.body.retryable === false && /do NOT resend the payment/.test(String(out.body.note)) && !/retry the SAME request/.test(String(out.body.note)),
+    "rollback failed: response does NOT claim the hash is retryable", { retryable: out.body.retryable, note: out.body.note });
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
+// (d) nonce already used, NEW tx hash: 409, no tool run, no double delivery.
+{
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  let toolRuns = 0;
+  tool.run = async () => { toolRuns++; return { ok: true, result: { verdict: "ok" } }; };
+  const store = createMemoryBillingStore();
+  const a = await redeem(hashOf("75"), { secret, store });
+  ok(a.res.code === 200 && toolRuns === 1, "first redemption with the nonce delivers");
+  const b = await redeem(hashOf("76"), { secret, store });
+  ok(b.res.code === 409 && toolRuns === 1, "same nonce, different tx: 409 without running the tool", { status: b.res.code, runs: toolRuns });
+  const rows = store._dump().audit.filter((r) => r.key_id === hashOf("76"));
+  ok(rows.length === 1 && JSON.parse(rows[0].route).reason === "xrpl_nonce_already_used", "nonce replay refusal recorded with the nonce reason", rows);
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
+// An ambiguous nonce failure on a different transaction must not delete the
+// nonce already used by a delivered payment.
+{
+  const { xrpl } = await challenge();
+  const secret = xrpl.extra.redemption_secret;
+  rpcResult = () => validRpc(tool.slug + ":" + xrpl.extra.nonce);
+  let runs = 0;
+  tool.run = async () => { runs++; return { ok: true, result: { verdict: "ok" } }; };
+  const base = createMemoryBillingStore();
+  // Legacy-compatible store without the optional ownership helper.
+  let failNonce = false;
+  const { bindXrplNonce, ...legacy } = base;
+  const store = {
+    ...legacy,
+    async rememberEvent(key) {
+      if (failNonce && String(key).startsWith("xrpl-nonce:")) {
+        failNonce = false;
+        throw new Error("nonce_store_down");
+      }
+      return base.rememberEvent(key);
+    },
+  };
+  const first = await redeem(hashOf("77"), { secret, store });
+  failNonce = true;
+  const failed = await withAuditCapture(() => redeem(hashOf("78"), { secret, store }));
+  const retryOther = await withAuditCapture(() => redeem(hashOf("78"), { secret, store }));
+  ok(first.res.code === 200 && failed.res.code === 503 && retryOther.res.code === 409 && runs === 1,
+    "nonce failure does not release a nonce used by another transaction", { first: first.res.code, failed: failed.res.code, retry: retryOther.res.code, runs });
+
+  const ownedBase = createMemoryBillingStore();
+  let failAfterWrite = false;
+  const ownedStore = {
+    ...ownedBase,
+    async rememberEvent(key) {
+      const result = await ownedBase.rememberEvent(key);
+      if (failAfterWrite && String(key).startsWith("xrpl-nonce:")) {
+        failAfterWrite = false;
+        throw new Error("error_after_nonce_write");
+      }
+      return result;
+    },
+  };
+  runs = 0;
+  failAfterWrite = true;
+  const uncertain = await withAuditCapture(() => redeem(hashOf("80"), { secret, store: ownedStore }));
+  const other = await withAuditCapture(() => redeem(hashOf("81"), { secret, store: ownedStore }));
+  const recovered = await redeem(hashOf("80"), { secret, store: ownedStore });
+  const replay = await withAuditCapture(() => redeem(hashOf("81"), { secret, store: ownedStore }));
+  ok(uncertain.res.code === 503 && other.res.code === 409 && recovered.res.code === 200 && replay.res.code === 409 && runs === 1,
+    "error after nonce write: same transaction retries, different transaction cannot use the nonce",
+    { uncertain: uncertain.res.code, other: other.res.code, recovered: recovered.res.code, replay: replay.res.code, runs });
+  tool.run = async () => ({ ok: true, result: { verdict: "ok" } });
+}
+
+{
+  const dedicated = { SIPI_X402_PAY_TO_WALLET: PAYTO, XRPL_BINDING_SECRET: "test-dedicated-xrpl-secret" };
+  const ch = await challenge({ env: dedicated });
+  ok(Boolean(ch.xrpl && ch.xrpl.extra.nonce), "XRPL_BINDING_SECRET alone enables XRPL");
+  for (const name of ["STRIPE_SECRET_KEY", "STRIPE_MPP_SECRET_KEY"]) {
+    const env = { SIPI_X402_PAY_TO_WALLET: PAYTO, [name]: "test-stripe-only-secret" };
+    const off = await challenge({ env });
+    ok(!off.xrpl && !off.res.body.extensions.xrpl_opt_in && !/XRPL/.test(off.res.body.howto || ""),
+      name + " alone leaves XRPL off and hides XRPL instructions on ?rail=xrpl");
+  }
+}
+
 clearInterval(keepAlive);
 console.log("\nTotal " + (pass + fail) + ", pass " + pass + ", fail " + fail);
 process.exit(fail ? 1 : 0);

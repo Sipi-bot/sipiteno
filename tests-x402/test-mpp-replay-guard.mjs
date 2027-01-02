@@ -14,6 +14,9 @@ process.env.SIPI_X402_PAY_TO_WALLET = PAYTO;
 process.env.TEMPO_RAIL = "on";
 process.env.STRIPE_SECRET_KEY = "sk_test_placeholder_sipiteno";
 process.env.STRIPE_PROFILE_ID = "profile_test_sipiteno";
+// QA r3 (P2-2): XRPL no longer falls back to Stripe secrets; the XRPL sections
+// below need a dedicated binding secret (Stripe-only stays XRPL-off by design).
+process.env.XRPL_BINDING_SECRET = "test-xrpl-binding-secret-replay-guard";
 
 const keepAlive = setInterval(() => {}, 1000); // keep AbortSignal timers alive
 let pass = 0, fail = 0;

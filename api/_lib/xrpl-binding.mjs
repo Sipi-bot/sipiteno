@@ -8,21 +8,23 @@
 // first. The nonce therefore commits to sha256(secret); redemption requires
 // the secret itself, which never touches the ledger.
 //
-// The nonce is bound to the tool slug, the request (method + parameters, via a
-// canonical hash) and the quoted drops price. Signing reuses an EXISTING env
-// var (MPP_SECRET_KEY, fallback STRIPE_MPP_SECRET_KEY, fallback
-// STRIPE_SECRET_KEY, same precedence as x402-stripe-mpp.mjs) with XRPL domain
-// separation. The Tempo fallback derived from the public
-// SIPI_X402_PAY_TO_WALLET is deliberately NOT used: a public value must never
-// sign redemption tokens. No new secrets are introduced.
+// The nonce is bound to the tool slug, the request (method + parameters, via a canonical
+// hash) and the quoted drops price. Signing uses a DEDICATED env var
+// (XRPL_BINDING_SECRET, falling back only to MPP_SECRET_KEY). Stripe secrets
+// (STRIPE_SECRET_KEY / STRIPE_MPP_SECRET_KEY) are deliberately NOT used (QA r3,
+// P2-2): a Stripe-only deployment must never enable the XRPL rail. The Tempo
+// fallback derived from the public SIPI_X402_PAY_TO_WALLET is also NOT used: a
+// public value must never sign redemption tokens. No new secrets are introduced
+// beyond the optional XRPL_BINDING_SECRET.
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const XRPL_NONCE_TTL_MS = 10 * 60 * 1000;
 
 function baseSecret(env) {
-  const dedicated = String((env && (env.MPP_SECRET_KEY || env.STRIPE_MPP_SECRET_KEY)) || "").trim();
-  if (dedicated) return dedicated;
-  return String((env && env.STRIPE_SECRET_KEY) || "").trim() || null;
+  // QA r3 (P2-2): XRPL_BINDING_SECRET, falling back ONLY to MPP_SECRET_KEY.
+  // Stripe-only configuration (STRIPE_SECRET_KEY / STRIPE_MPP_SECRET_KEY)
+  // leaves XRPL off.
+  return String((env && (env.XRPL_BINDING_SECRET || env.MPP_SECRET_KEY)) || "").trim() || null;
 }
 
 // XRPL rail is advertised/accepted ONLY when a signing secret exists. Without
