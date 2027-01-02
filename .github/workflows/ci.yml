@@ -137,6 +137,8 @@ jobs:
         run: node tests-x402/test-shopify-agent-ready-copy.mjs
       - name: Homepage Fix Pack link tests
         run: node tests-x402/test-homepage-fixpack-link.mjs
+      - name: API quality fail-closed regression (2 Jan 2027)
+        run: node tests-x402/test-api-quality-fail-closed-20270102.mjs
       - name: AI Read Check page tests
         run: node tests-x402/test-ai-read-check-page.mjs
       - run: npm run build

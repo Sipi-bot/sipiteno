@@ -72,6 +72,7 @@ export const nicheScannerTool = {
         [...DEFAULT_KEYWORDS].map(async (k) => {
           try {
             const res = await _f(CATALOG + "?q=" + encodeURIComponent(k) + "&limit=100", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+            if (!res.ok) return [k, null]; // QA #182: a 5xx/non-ok catalog answer is a failure, not zero listings
             const d = await res.json();
             const items = Array.isArray(d && d.results) ? d.results : [];
             const paid = items.filter((i) => num(i.price_amount) > 0 && i.endpoint_url).length;
@@ -80,14 +81,20 @@ export const nicheScannerTool = {
         })
       );
       base = Object.fromEntries(counts);
-      SCAN_CACHE.data = base;
-      SCAN_CACHE.at = Date.now();
+      // QA #182 P2: never cache failed (null) counts, and never cache a scan with any failure.
+      if (counts.every(([, n]) => n != null)) {
+        SCAN_CACHE.data = base;
+        SCAN_CACHE.at = Date.now();
+      } else {
+        SCAN_CACHE.data = null;
+      }
     }
     const rows = [];
     for (const k of v.keywords) {
       if (base[k] != null) { rows.push({ keyword: k, paid_listings: base[k] }); continue; }
       try {
         const res = await _f(CATALOG + "?q=" + encodeURIComponent(k) + "&limit=100", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        if (!res.ok) throw new Error("catalog_http_" + res.status);
         const d = await res.json();
         const items = Array.isArray(d && d.results) ? d.results : [];
         const paid = items.filter((i) => num(i.price_amount) > 0 && i.endpoint_url).length;
@@ -104,6 +111,11 @@ export const nicheScannerTool = {
           : "no zero-match gaps among " + resolved.length + " niches")
         + (thin.length ? "; thin (1-2 tools): " + thin.join(", ") : "")
       : "catalog unreachable - no payment was taken" ;
+    // Fail closed (2 Jan 2027 API quality sweep): the verdict itself says "no payment was taken".
+    // QA #182 P2: any failed keyword (partial failure) fails closed too, never a partial ok:true.
+    if (resolved.length !== rows.length) {
+      return { ok: false, status: 502, error: "catalog_unreachable", note: "no payment was taken", hint: "the catalog did not answer for every keyword; retry later" };
+    }
     return {
       ok: true,
       result: { scanned: resolved.length, gaps: gaps.length, gap_keywords: gaps, thin_keywords: thin, verdict },

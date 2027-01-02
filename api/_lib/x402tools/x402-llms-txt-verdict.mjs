@@ -113,6 +113,16 @@ export const llmsTxtVerdictTool = {
       fetchText(f, "https://" + v.domain + "/llms.txt"),
       fetchText(f, "https://" + v.domain + "/robots.txt"),
     ]);
+    // Fail closed (2 Jan 2027 API quality sweep): "Charged only when the domain answers HTTP".
+    if (llms.status === 0 && robotsRes.status === 0) {
+      return { ok: false, status: 502, error: "domain_unreachable", note: "no payment was taken", hint: "the domain did not answer HTTP; retry later" };
+    }
+    // QA #182 (2 Jan 2027): a 5xx or network error on EITHER file is not an answer; fail closed
+    // (502, no charge) instead of a partial "missing" verdict. 404 stays a valid "missing".
+    const upstreamFailed = (s) => s === 0 || s >= 500;
+    if (upstreamFailed(llms.status) || upstreamFailed(robotsRes.status)) {
+      return { ok: false, status: 502, error: "domain_unreachable", note: "no payment was taken", hint: "llms.txt or robots.txt returned a server error or did not answer; retry later" };
+    }
     const blocked = [];
     let robotsChecked = false;
     if (robotsRes.status === 200 && robotsRes.text) {
