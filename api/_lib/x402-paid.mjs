@@ -25,6 +25,18 @@ import { wrapFetch } from "./ssrf-guard.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
+import { authenticMppChallengeId, decodedMppChallengeId, rateKeyFromId, mppFailureLimited, mppRecordFailure, reserveMppChallenge, releaseMppChallenge, claimXrplTx, claimXrplNonce, rollbackXrplTransaction, claimXrplDelivery } from "./mpp-guard.mjs";
+import { issueXrplNonce, verifyXrplNonce, xrplRailEnabled, acceptedXrplIous, compareDecimal } from "./xrpl-binding.mjs";
+import { logXrplRefusal } from "./xrpl-refusal-log.mjs";
+
+const retryXrplNote = "your XRPL payment is on-chain and cannot be reversed from here, but NO result was delivered: wait 60 seconds and retry the SAME request with the same X-RPPL-TX and X-RPPL-SECRET headers. Do NOT resend the payment.";
+
+// QA r3 (P2-1): the tool has not run. Release this request's transaction claim,
+// or persist a single-use marker that lets the same buyer reclaim it.
+async function rollbackXrplClaims(xrplPaid, env, deps) {
+  const txReleased = Boolean(await rollbackXrplTransaction(xrplPaid.hash, env, deps));
+  return { txReleased };
+}
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -420,11 +432,14 @@ export function challengeFor(tool, payTo, opts = {}) {
   };
   // XRPL rail: deterministic drops price from the x402 USDC price at a fixed
   // reference XRP rate (overpay accepted, underpay rejected). MemoData must
-  // contain the slug so a tx hash cannot be replayed across endpoints.
-  // The accept entry appears ONLY on opt-in (?rail=xrpl / Accept header) so the
-  // default 402 advertises a single wallet; X-RPPL-TX verification stays active
-  // on every challenge regardless.
-  const xrplEntry = opts.xrpl ? xrplAcceptFor(tool, process.env) : null;
+  // contain "<slug>:<nonce>" so a tx hash cannot be replayed across endpoints
+  // or across requests. The accept entry appears ONLY on opt-in (?rail=xrpl /
+  // Accept header) AND when the XRPL signing secret is configured; the default
+  // 402 advertises a single wallet; X-RPPL-TX verification stays active on
+  // every challenge regardless.
+  const xrplEntry = opts.xrpl && xrplRailEnabled(opts.env || process.env)
+    ? xrplAcceptFor(tool, opts.env || process.env, { method: opts.xrplBinding && opts.xrplBinding.method, params: opts.xrplBinding && opts.xrplBinding.params, now: opts.now })
+    : null;
   // BSC accept is always advertised (TermiX buyers are BSC-native): Binance-Peg
   // USDC is 18-decimal, so the atomic amount is the 6-decimal Base price x 1e12.
   const bscEntry = {
@@ -467,16 +482,23 @@ export function challengeFor(tool, payTo, opts = {}) {
   const baseFacilitatorLabel = baseFacilitator === "cdp" ? "CDP facilitator" : "PayAI facilitator";
   const xrplIdx = celoEntry ? 3 : 2;
   const mppNo = celoEntry ? 4 : 3;
+  // QA r3 (P2-3): the XRPL opt-in hint (accepts extension + howto sentence)
+  // appears ONLY when the XRPL rail can actually be enabled (a signing secret
+  // is configured). Without the secret the hint would send buyers to a rail
+  // that cannot issue nonces.
+  const xrplOptIn = !xrplEntry && xrplRailEnabled(opts.env || process.env);
   const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via " + baseFacilitatorLabel + " (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header."
     + (celoEntry
       ? " Rail 3: pay accepts[2] (native USDC on Celo eip155:42220, 6 decimals, EIP-3009 -> payTo) via the Celo facilitator (api.x402.celo.org), retry with X-PAYMENT header."
       : "")
     + " Rail " + mppNo + ": MPP Tempo (tempo:4217)."
     + (xrplEntry
-      ? " Rail " + (mppNo + 1) + ": XRPL payment of accepts[" + xrplIdx + "].amount drops to accepts[" + xrplIdx + "].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash."
-      : " Rail " + (mppNo + 1) + " (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=<slug> utf-8 hex), pay, then retry with X-RPPL-TX header = tx hash.")
+      ? " Rail " + (mppNo + 1) + ": XRPL payment of accepts[" + xrplIdx + "].amount drops to accepts[" + xrplIdx + "].payTo with memo MemoType=sipiteno MemoData=utf-8 hex of \"<slug>:<nonce>\" (nonce in extra.nonce; send the SAME parameters as this request), retry with X-RPPL-TX header = tx hash and X-RPPL-SECRET header = extra.redemption_secret (private, 10-minute single-use nonce)."
+      : xrplOptIn
+      ? " Rail " + (mppNo + 1) + " (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=utf-8 hex of \"<slug>:<nonce>\"; send the SAME parameters as this request), pay, then retry with X-RPPL-TX header = tx hash and X-RPPL-SECRET header = the challenge's extra.redemption_secret (private, 10-minute single-use nonce)."
+      : "")
     + " Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>.";
-  const extensions = { bazaar, facilitators: { ...facilitators, ...(celoEntry ? { celo: CELO_FACILITATOR } : {}) }, ...(xrplEntry ? {} : { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } }), ...extra };
+  const extensions = { bazaar, facilitators: { ...facilitators, ...(celoEntry ? { celo: CELO_FACILITATOR } : {}) }, ...(xrplOptIn ? { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } } : {}), ...extra };
   // Top-level + accepts[] description: x402 v2 carries it under resource, but
   // some buyer-side validators (e.g. PayAPI) still probe the v1-style fields.
   // Additive and harmless to v2 parsers; removes a whole class of listing 400s.
@@ -493,8 +515,16 @@ export function xrplDropsFor(tool, env) {
   const ref = xrplRefXrpUsd(env);
   return Math.ceil((Number(tool.priceAtomic) / 1e6) / ref * 1e6);
 }
-export function xrplAcceptFor(tool, env) {
+export function xrplAcceptFor(tool, env, binding = {}) {
   const drops = xrplDropsFor(tool, env);
+  // P1-1: every XRPL challenge carries a signed, single-use nonce bound to the
+  // tool, the request (method + params) and the quoted drops, plus the PRIVATE
+  // redemption secret (committed by hash inside the nonce). The secret stays
+  // in the 402 JSON body only - slimChallengeHeader strips it from the public
+  // PAYMENT-REQUIRED header.
+  const issued = xrplRailEnabled(env)
+    ? issueXrplNonce({ tool, method: binding.method, params: binding.params, drops, env, now: binding.now })
+    : null;
   return {
     scheme: "xrpl-payment",
     network: XRPL_MAINNET,
@@ -506,11 +536,20 @@ export function xrplAcceptFor(tool, env) {
       currency: "XRP",
       unit: "drops",
       memoType: utf8Hex("sipiteno"),
-      memoData: utf8Hex(tool.slug),
+      memoData: issued ? utf8Hex(issued.memoData) : utf8Hex(tool.slug),
       reference_xrp_usd: String(xrplRefXrpUsd(env)),
-      note: "XRPL Payment of at least amount drops to payTo; include a memo with MemoData utf-8 containing the slug; then retry with X-RPPL-TX: <tx hash>",
+      ...(issued ? { nonce: issued.token, redemption_secret: issued.secret } : {}),
+      note: issued
+        ? "XRPL Payment of at least amount drops to payTo; include a memo with MemoData utf-8 hex of \"<slug>:<nonce>\" (nonce is in extra.nonce); then retry with X-RPPL-TX: <tx hash> and X-RPPL-SECRET: <extra.redemption_secret>. The nonce expires in 10 minutes and works for exactly one delivery."
+        : "XRPL Payment of at least amount drops to payTo; include a memo with MemoData utf-8 containing the slug; then retry with X-RPPL-TX: <tx hash>",
     },
   };
+}
+// Routing keys are part of the transport, not the tool request: the XRPL nonce
+// binds to the tool's method and parameters only.
+const XRPL_ROUTING_KEYS = new Set(["tool", "rail"]);
+function xrplRedeemParams(query) {
+  return Object.fromEntries(Object.entries(query || {}).filter(([k]) => !XRPL_ROUTING_KEYS.has(k)));
 }
 // Agorean marketplace (29 Dec): report each sale so reviews accrue on their side (their how-to-sell:
 // recordPurchase(listing_id, tx_hash); buyer may call it too, first report wins). Opt-in per request:
@@ -538,7 +577,38 @@ export async function recordAgoreanPurchase(listingId, txHash, env = process.env
   }
 }
 
-export async function verifyXrplPayment(tool, txHash, fetchImpl = fetch, env = process.env) {
+// QA r2 (P1-1/P1-2): full XRPL redemption verification.
+// opts: { method, params, secret } - the request the nonce must be bound to and
+// the PRIVATE X-RPPL-SECRET header value.
+// On-chain checks (meta/tesSUCCESS, no partial payment, delivered amount) run
+// first; then the signed nonce + private secret. The result carries
+// onChain: true when every LEDGER check passed but the redemption binding
+// failed, so callers can log an arrived-but-unredeemable payment.
+export async function verifyXrplPayment(tool, txHash, fetchImpl = fetch, env = process.env, opts = {}) {
+  let ledger = null;
+  const wrappedFetch = async (...args) => {
+    const response = await fetchImpl(...args);
+    return {
+      async json() {
+        const j = await response.json();
+        ledger = j && j.result;
+        return j;
+      },
+    };
+  };
+  const result = await verifyXrplPaymentInner(tool, txHash, wrappedFetch, env, opts);
+  const ledgerRefusals = new Set([
+    "xrpl_tx_meta_missing", "xrpl_tx_failed", "xrpl_tx_partial_payment",
+    "xrpl_delivered_amount_missing", "xrpl_iou_not_accepted", "xrpl_tx_underpaid",
+  ]);
+  if (!result.ok && ledgerRefusals.has(result.error) && ledger && ledger.validated === true
+      && String(ledger.Destination || "").toUpperCase() === XRPL_PAY_TO.toUpperCase()) {
+    return { ...result, onChain: true };
+  }
+  return result;
+}
+
+async function verifyXrplPaymentInner(tool, txHash, fetchImpl = fetch, env = process.env, opts = {}) {
   const clean = String(txHash || "").trim();
   if (!/^[A-Fa-f0-9]{64}$/.test(clean)) return { ok: false, error: "xrpl_tx_hash_invalid" };
   let rpc;
@@ -557,19 +627,104 @@ export async function verifyXrplPayment(tool, txHash, fetchImpl = fetch, env = p
   if (!rpc || rpc.error) return { ok: false, error: "xrpl_tx_not_found" };
   if (rpc.validated !== true) return { ok: false, error: "xrpl_tx_not_validated" };
   if (rpc.TransactionType !== "Payment") return { ok: false, error: "xrpl_tx_not_payment" };
-  if (String(rpc.Destination || "").toUpperCase() !== XRPL_PAY_TO.toUpperCase()) return { ok: false, error: "xrpl_tx_wrong_destination" };
-  const required = BigInt(xrplDropsFor(tool, env));
-  if (typeof rpc.Amount !== "string" || BigInt(rpc.Amount) < required) {
-    return { ok: false, error: "xrpl_tx_underpaid", required_drops: String(required), delivered_drops: String(rpc.Amount || "0") };
+  // QA r2 (P1-2): meta must be an object with a tesSUCCESS result. A tx that
+  // only reached the ledger but failed (tec*/tem*/ter*) never delivered value.
+  const meta = rpc.meta;
+  if (!meta || typeof meta !== "object" || Array.isArray(meta)) {
+    return { ok: false, error: "xrpl_tx_meta_missing" };
   }
-  const want = utf8Hex(tool.slug);
+  if (meta.TransactionResult !== "tesSUCCESS") {
+    return { ok: false, error: "xrpl_tx_failed", detail: String(meta.TransactionResult || "unknown_result").slice(0, 40) };
+  }
+  if (String(rpc.Destination || "").toUpperCase() !== XRPL_PAY_TO.toUpperCase()) return { ok: false, error: "xrpl_tx_wrong_destination" };
+  // Partial payments (tfPartialPayment, 0x00020000) may deliver less than
+  // Amount claims; the delivered_amount below is authoritative, but the flag
+  // is rejected outright so partial-payment games never deliver.
+  if ((Number(rpc.Flags) || 0) & 0x00020000) return { ok: false, error: "xrpl_tx_partial_payment" };
+  const required = BigInt(xrplDropsFor(tool, env));
+  const delivered = meta.delivered_amount;
+  let deliveredDrops = null;
+  let iou = null;
+  if (typeof delivered === "string" && /^\d+$/.test(delivered)) {
+    deliveredDrops = BigInt(delivered);
+  } else if (delivered && typeof delivered === "object" && !Array.isArray(delivered)) {
+    iou = delivered;
+  } else {
+    return { ok: false, error: "xrpl_delivered_amount_missing" };
+  }
+  if (iou) {
+    // QA r2 (P1-2): never trust an IOU because its currency name matches.
+    // Accept only an EXACTLY configured currency + issuer pair
+    // (XRPL_ACCEPTED_IOU, e.g. "USD/rN7..."), and only when the delivered
+    // value covers the USD price (exact decimal comparison). Unset config
+    // rejects every IOU; the rail advertises XRP only.
+    const currency = String(iou.currency || "");
+    const issuer = String(iou.issuer || "");
+    const accepted = acceptedXrplIous(env);
+    const match = accepted.find((a) => a.currency === currency && a.issuer === issuer);
+    if (!match) return { ok: false, error: "xrpl_iou_not_accepted", currency, issuer };
+    // Trusted IOUs are USD-denominated stablecoins; compare with the USD price,
+    // not with the XRP drop amount.
+    const usd = BigInt(Number(tool.priceAtomic));
+    const requiredUsd = String(usd / 1000000n) + "." + String(usd % 1000000n).padStart(6, "0");
+    const cmp = typeof iou.value === "string" ? compareDecimal(iou.value, requiredUsd) : null;
+    if (cmp == null) return { ok: false, error: "xrpl_delivered_amount_missing" };
+    if (cmp < 0) {
+      return { ok: false, error: "xrpl_tx_underpaid", required_usd: requiredUsd, delivered: String(iou.value) };
+    }
+    deliveredDrops = required;
+  } else if (deliveredDrops < required) {
+    return { ok: false, error: "xrpl_tx_underpaid", required_drops: String(required), delivered_drops: deliveredDrops.toString() };
+  }
+  // ---- Redemption binding (P1-1) ----
   const memos = Array.isArray(rpc.Memos) ? rpc.Memos : [];
-  const memoHit = memos.some((m) => {
-    const d = String((m && m.Memo && m.Memo.MemoData) || "").toUpperCase();
-    return d.includes(want);
+  const decodeMemoData = (raw) => {
+    const s = String(raw || "");
+    if (!s) return "";
+    // Challenge memos are utf-8 hex (uppercase); accept raw utf-8 too.
+    if (/^[0-9A-Fa-f]+$/.test(s) && s.length % 2 === 0) {
+      try { return Buffer.from(s, "hex").toString("utf-8"); } catch { return s; }
+    }
+    return s;
+  };
+  const memoTexts = memos.map((m) => decodeMemoData((m && m.Memo && m.Memo.MemoData) || ""));
+  // Old-style memos that contain only the slug are REJECTED: without the nonce
+  // there is no request binding and no single-use redemption.
+  const oldStyle = memoTexts.some((t) => t.includes(tool.slug) && !t.includes(":"));
+  const prefix = tool.slug + ":";
+  const memoToken = memoTexts
+    .filter((t) => t.startsWith(prefix))
+    .map((t) => t.slice(prefix.length))
+    .find(Boolean) || null;
+  if (!memoToken) {
+    return {
+      ok: false,
+      error: "xrpl_tx_memo_missing",
+      onChain: true,
+      hint: oldStyle
+        ? "slug-only memos are no longer accepted: request a fresh ?rail=xrpl 402, include the issued nonce in MemoData (<slug>:<nonce>) and send X-RPPL-SECRET"
+        : "MemoData must contain <slug>:<nonce> (utf-8) from the 402 challenge",
+    };
+  }
+  const binding = verifyXrplNonce({
+    tool,
+    token: memoToken,
+    secret: opts.secret,
+    method: opts.method,
+    params: opts.params,
+    drops: required.toString(),
+    env,
+    now: opts.now ?? Date.now(),
   });
-  if (!memoHit) return { ok: false, error: "xrpl_tx_memo_missing", hint: "MemoData must contain " + tool.slug + " (utf-8)" };
-  return { ok: true, payer: String(rpc.Account || ""), hash: clean, delivered_drops: String(rpc.Amount) };
+  if (!binding.ok) return { ok: false, error: binding.error, onChain: true };
+  return {
+    ok: true,
+    payer: String(rpc.Account || ""),
+    hash: clean,
+    delivered_drops: deliveredDrops.toString(),
+    nonce: binding.nonce,
+    memoToken,
+  };
 }
 
 function setCommonHeaders(res) {
@@ -578,7 +733,7 @@ function setCommonHeaders(res) {
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
   res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, X-RapidAPI-Proxy-Secret, Origin, X-PaidByBots-Ref, X-Sipi-Referral, X-Referrer");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X,X-RapidAPI-Proxy-Secret,X-PaidByBots-Ref,X-Sipi-Referral,X-Referrer");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,X-RPPL-SECRET,SIGN-IN-WITH-X,X-RapidAPI-Proxy-Secret,X-PaidByBots-Ref,X-Sipi-Referral,X-Referrer");
   res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining,X-Partner,X-Sipi-Receipt-Sig,X-PaidByBots-Ref,X-Sipi-Referral,X-Attribution-Spec");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
@@ -586,8 +741,8 @@ function setCommonHeaders(res) {
 // tool = { slug, path, priceAtomic, priceLabel, serviceName, description, tags, params, required, exampleQuery,
 //          outputExample, outputSchema, validate(query) -> {ok, value} | {ok:false, error, hint},
 //          run(value, {fetch}) -> {ok:true, result} | {ok:false, status, error, note, details} }
-import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./x402-tempo.mjs";
-import { stripeMppChallengeFor, verifyStripeMppPayment, hasStripeMppCredential } from "./x402-stripe-mpp.mjs";
+import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential, precheckTempoPayment } from "./x402-tempo.mjs";
+import { stripeMppChallengeFor, verifyStripeMppPayment, hasStripeMppCredential, precheckStripeMppPayment } from "./x402-stripe-mpp.mjs";
 
 // Delivery-checked tools share one request deadline (see servePaid).
 const DEADLINE_TOOL_SLUGS = new Set(["web-search", "page-read", "web-page-markdown"]);
@@ -725,6 +880,12 @@ export function slimProtocolHeader(challenge, { rich = true, desc = 160 } = {}) 
     },
     accepts: (challenge.accepts || []).map((a, i) => {
       const { description, ...accept } = a;
+      // The XRPL redemption secret is PRIVATE (P1-1): it must never reach the
+      // public PAYMENT-REQUIRED header, only the 402 JSON body the buyer sees.
+      if (accept.extra && typeof accept.extra === "object" && "redemption_secret" in accept.extra) {
+        const { redemption_secret, ...extra } = accept.extra;
+        accept.extra = extra;
+      }
       return i === 0 && shortDesc ? { ...accept, description: shortDesc } : accept;
     }),
   };
@@ -994,14 +1155,31 @@ async function servePaidInner(tool, req, res, deps = {}) {
   const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
   const NOW = deps.now ?? Date.now();
   const USE_CDP = resolveBaseFacilitator(env, tool, NOW) === "cdp";
+  const health = isHealthProbe(req);
+
+  // Request shape (method + parameters) is parsed BEFORE the XRPL challenge and
+  // redemption so the signed nonce can be bound to it (P1-1).
+  const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
+  const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
+  let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+  let parsedBody = { ok: true, empty: true, value: {} };
+  if (allowedMethod === "POST") {
+    const unpaidProbe = !(req.headers["payment-signature"] || req.headers["x-payment"] || req.headers["x-rppl-tx"] || req.headers["sign-in-with-x"] || req.headers.authorization);
+    parsedBody = await parseJsonObjectBody(req, { allowEmpty: true, waitMs: unpaidProbe ? 400 : 800 });
+    if (!parsedBody.ok) {
+      await record(parsedBody.status, { billed: "error" });
+      return sendJsonError(res, parsedBody);
+    }
+    if (!parsedBody.empty) query = { ...parsedBody.value };
+  }
+  query = applyParamAliases(query, tool.paramAliases);
 
   const wantsXrpl = /(?:\?|&)rail=xrpl/i.test(req.url || "") || String((req.headers && req.headers.accept) || "").toLowerCase().includes("xrpl");
-  const built = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl, env, now: NOW });
+  const built = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl, env, now: NOW, xrplBinding: { method: allowedMethod, params: xrplRedeemParams(query) } });
   const requirements = built.requirements;
   const resource = built.resource;
   const bazaar = built.bazaar;
   const challenge = advertiseCardOnChallenge(tool, env, built.challenge);
-  const health = isHealthProbe(req);
   async function record(status, ev = {}) {
     await logCall({
       route: tool.path,
@@ -1053,35 +1231,43 @@ async function servePaidInner(tool, req, res, deps = {}) {
   const stripeMppCred = hasStripeMppCredential(req, tool);
   const tempoCred = !stripeMppCred && hasTempoCredential(req);
 
-  // XRPL rail: agent sends an XRPL Payment (see accepts[1]) and retries with
-  // X-RPPL-TX = tx hash. We verify against public XRPL RPC: validated ledger,
-  // correct destination, at least the drops price from the challenge, and a
-  // memo containing the slug so the hash cannot be replayed across endpoints.
+  // XRPL rail: the agent sends an XRPL Payment (see the ?rail=xrpl accept) and
+  // retries with X-RPPL-TX = tx hash and X-RPPL-SECRET = the private redemption
+  // secret from the 402. Verification includes the signed nonce binding (tool,
+  // method + parameters, quoted price, 10-minute expiry); the nonce and tx hash
+  // are claimed single-use only later, immediately before tool.run().
   const rpplTx = String(req.headers["x-rppl-tx"] || "").trim();
+  const rpplSecret = String(req.headers["x-rppl-secret"] || "").trim();
+  const hasRppl = Boolean(rpplTx);
   let xrplPaid = null;
-  if (rpplTx) {
-    const r = await verifyXrplPayment(tool, rpplTx, fetchImpl, env);
+  if (hasRppl) {
+    const r = await verifyXrplPayment(tool, rpplTx, fetchImpl, env, {
+      method: allowedMethod,
+      params: xrplRedeemParams(query),
+      secret: rpplSecret,
+    });
     if (!r.ok) {
+      // P2.5: when the payment DID arrive on-chain but cannot be redeemed
+      // (lost secret, expired or mismatched nonce, old slug-only memo), leave a
+      // durable trail so support can reconcile and redeliver manually.
+      let reconciliation = null;
+      if (r.onChain) {
+        const rec = await logXrplRefusal({ env, deps, txHash: rpplTx, tool, reason: r.error, status: 402, payer: null });
+        reconciliation = { logged: rec.logged, reference: rec.reference };
+      }
       await record(402, { billed: "xrpl-invalid", payer: null });
-      return paymentRequired(r.error, r.required_drops ? { required_drops: r.required_drops, delivered_drops: r.delivered_drops } : {});
+      const extra = r.required_drops
+        ? { required_drops: r.required_drops, delivered_drops: r.delivered_drops }
+        : (r.hint ? { hint: r.hint } : {});
+      if (reconciliation) extra.reconciliation = reconciliation;
+      return paymentRequired(r.error, extra);
     }
+    // The replay claim happens immediately before tool.run() in the xrplPaid
+    // branch below, AFTER input validation, so an invalid request never
+    // consumes the buyer's on-chain payment.
     xrplPaid = r;
   }
 
-  const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
-  const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
-  let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
-  let parsedBody = { ok: true, empty: true, value: {} };
-  if (allowedMethod === "POST") {
-    const unpaidProbe = !(req.headers["payment-signature"] || req.headers["x-payment"] || req.headers["x-rppl-tx"] || req.headers["sign-in-with-x"] || req.headers.authorization);
-    parsedBody = await parseJsonObjectBody(req, { allowEmpty: true, waitMs: unpaidProbe ? 400 : 800 });
-    if (!parsedBody.ok) {
-      await record(parsedBody.status, { billed: "error" });
-      return sendJsonError(res, parsedBody);
-    }
-    if (!parsedBody.empty) query = { ...parsedBody.value };
-  }
-  query = applyParamAliases(query, tool.paramAliases);
   // Directory probes (bare GET, POST {} / no body) still get HTTP 402.
   // Explicit caller input is validated BEFORE the 402 so invalid VAT/IBAN/SSRF
   // never looks like a payment challenge.
@@ -1193,15 +1379,135 @@ async function servePaidInner(tool, req, res, deps = {}) {
     return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } });
   }
 
-  // XRPL rail paid path: tx verified against public XRPL RPC above; run the
-  // tool directly, same shape as the Tempo branch.
+  // XRPL rail paid path: tx verified against public XRPL RPC above (including
+  // the signed nonce + private secret binding); run the tool directly, same
+  // shape as the Tempo branch.
   if (xrplPaid) {
+    // XRPL replay guard (after input validation, immediately before tool.run):
+    // BOTH the tx hash AND the signed nonce must be claimed atomically
+    // (case-insensitive) BEFORE the run, so the same on-chain payment or the
+    // same nonce can never deliver twice. If claiming either fails (store down
+    // or already claimed), refuse WITHOUT running the tool.
+    const xrplClaim = await claimXrplTx(xrplPaid.hash, env, deps);
+    // QA r3 (P1-1): the nonce is claimed ONLY by the request that won the tx
+    // claim. The 409 loser must NOT call claimXrplNonce: it would otherwise
+    // claim the nonce before the winner does, and BOTH concurrent redemptions
+    // would end in 409 with zero deliveries.
+    if (xrplClaim.unavailable) {
+      // P2.5: durable trail for a verified on-chain payment refused because the
+      // store is down; reconciliation status goes back to the buyer.
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool, reason: "replay_store_unavailable", status: 503,
+        payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(503, { billed: "xrpl-replay-store-unavailable", payer: xrplPaid.payer });
+      res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        ok: false,
+        error: "xrpl_replay_store_unavailable",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        retryable: Boolean(xrplClaim.retryable),
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: xrplClaim.retryable ? retryXrplNote : "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery is unavailable; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
+      });
+    }
+    if (!xrplClaim.claimed) {
+      // P2.5: duplicate redemption attempts are recorded (tx hash already
+      // claimed) so support can see every repeat use.
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool,
+        reason: "transaction_already_used",
+        status: 409, payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(409, { billed: "xrpl-replay", payer: xrplPaid.payer });
+      return res.status(409).json({
+        ok: false,
+        error: "transaction_already_used",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: "this X-RPPL-TX payment was already claimed for a delivery, so no second delivery was made. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash.",
+      });
+    }
+    const nonceClaim = await claimXrplNonce(xrplPaid.nonce && xrplPaid.nonce.j, env, deps, xrplPaid.hash);
+    if (nonceClaim.unavailable) {
+      // QA r3 (P2-1): the nonce claim threw or timed out while the tx hash is
+      // still claimed by THIS request. Roll back (release the hash, clean the
+      // nonce carefully) BEFORE responding, so a later retry with the SAME tx
+      // hash works: the response must never be 503 charged:true with the hash
+      // burned. Rollback is best-effort; if it fails the response says the
+      // hash is NOT retryable.
+      const rollback = await rollbackXrplClaims(xrplPaid, env, deps);
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool, reason: "xrpl_nonce_claim_unavailable", status: 503,
+        payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(503, { billed: "xrpl-replay-store-unavailable", payer: xrplPaid.payer });
+      if (rollback.txReleased) res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        ok: false,
+        error: "xrpl_nonce_claim_unavailable",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        retryable: Boolean(rollback.txReleased),
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: rollback.txReleased
+          ? "your XRPL payment is on-chain and cannot be reversed from here, but NO result was delivered: wait 60 seconds and retry the SAME request with the same X-RPPL-TX and X-RPPL-SECRET headers. Do NOT resend the payment."
+          : "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery failed while claiming the nonce and the tx hash could not be released; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
+      });
+    }
+    if (!nonceClaim.claimed) {
+      // P2.5 + QA r3 (P1-1): the nonce was already used by another delivery.
+      // Refuse WITHOUT running the tool, so the nonce can never enable double
+      // delivery (the tool run below happens only after BOTH claims won).
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool,
+        reason: "xrpl_nonce_already_used",
+        status: 409, payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(409, { billed: "xrpl-replay", payer: xrplPaid.payer });
+      return res.status(409).json({
+        ok: false,
+        error: "transaction_already_used",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: "the nonce bound to this X-RPPL-TX payment was already used for a delivery, so no second delivery was made. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash.",
+      });
+    }
+    const deliveryClaim = await claimXrplDelivery(xrplPaid.hash, env, deps);
+    if (deliveryClaim.unavailable || !deliveryClaim.claimed) {
+      const status = deliveryClaim.unavailable ? 503 : 409;
+      const reason = deliveryClaim.unavailable ? "xrpl_replay_store_unavailable" : "transaction_already_used";
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool, reason, status,
+        payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
+      await record(status, { billed: deliveryClaim.unavailable ? "xrpl-replay-store-unavailable" : "xrpl-replay", payer: xrplPaid.payer });
+      if (deliveryClaim.unavailable) res.setHeader("Retry-After", "60");
+      return res.status(status).json({
+        ok: false, error: reason, charged: true, rail: "xrpl", tx_hash: xrplPaid.hash,
+        retryable: Boolean(deliveryClaim.retryable),
+        reconciliation: { logged: rec.logged, reference: rec.reference },
+        note: deliveryClaim.retryable ? retryXrplNote : "no new result was delivered. Do not resend the payment. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
+      });
+    }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
+      // P2.5: failed paid run (throw) leaves a durable trail for reconciliation.
+      const rec = await logXrplRefusal({
+        env, deps, txHash: xrplPaid.hash, tool, reason: "tool_execution_failed", status: 502,
+        payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+      });
       await record(502, { billed: "xrpl-paid", payer: xrplPaid.payer });
-      return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200) });
+      return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200), charged: true, rail: "xrpl", tx_hash: xrplPaid.hash, reconciliation: { logged: rec.logged, reference: rec.reference }, note: "the XRPL payment was already received on-chain before this run and the run threw; the tx hash is consumed and cannot be reused. Contact support at sales@sipiteno.com with the tx hash." });
     }
     if (out && out.ok) {
       res.setHeader("X-RPPL-SETTLED", "xrpl:0");
@@ -1216,30 +1522,89 @@ async function servePaidInner(tool, req, res, deps = {}) {
       return res.status(200).json(xrplBody);
     }
     await emit({ mode: "paid", payer: xrplPaid.payer, verdict: null, settled: true, error: (out && out.error) || "xrpl_tool_error", rail: "xrpl" });
-    await record((out && out.status) || 502, { billed: "xrpl-paid", payer: xrplPaid.payer });
+    // P2.5: failed paid run (424/502) leaves a durable trail for reconciliation.
+    const failStatus = (out && out.status) || 502;
+    const rec = await logXrplRefusal({
+      env, deps, txHash: xrplPaid.hash, tool, reason: (out && out.error) || "xrpl_tool_error", status: failStatus,
+      payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
+    });
+    await record(failStatus, { billed: "xrpl-paid", payer: xrplPaid.payer });
     // B6 honesty: XRPL is an agent-initiated on-chain transfer, so the payment
-    // already exists before the run. Say so instead of a bare error body.
-    return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || "tool_execution_failed", charged: true, rail: "xrpl", note: "XRPL payment was received on-chain before this run and the run failed. Retry the same request with the same X-RPPL-TX header, or email sales@sipiteno.com for a credit." });
+    // already exists before the run and the tx hash claim is consumed. Say so
+    // A tool that returns 424 (no usable result) still returns 424 charged:true.
+    // instead of a bare error body; do NOT tell the buyer to retry with the
+    // same X-RPPL-TX (it can no longer be used).
+    return res.status(failStatus).json({ ...((out && out.body) || {}), error: (out && out.error) || "tool_execution_failed", charged: true, rail: "xrpl", tx_hash: xrplPaid.hash, reconciliation: { logged: rec.logged, reference: rec.reference }, note: "XRPL payment was received on-chain before this run and the run failed. The X-RPPL-TX hash is now consumed and cannot be reused for another delivery; contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + "." });
   }
 
   // Stripe MPP rail paid path (B6 verify-then-settle): run the tool FIRST and
   // confirm the Stripe PaymentIntent only after a successful result. Failed runs
   // never charge the card.
   if (stripeMppCred && !paymentHeader && !xrplPaid) {
+    // Failed-credential guard (QA P1-2): once this IP or challenge id has too
+    // many failed attempts, refuse with no upstream work at all.
+    const stripeAuthHeader = req.headers["payment-authorization"] || (/^Payment\s/i.test(String(req.headers.authorization || "")) ? req.headers.authorization : "");
+    const stripeChId = authenticMppChallengeId(stripeAuthHeader, env);
+    // Rate-limit key: the decoded id (even a forged one) hashed, IP always counted.
+    const stripeRateKey = rateKeyFromId(decodedMppChallengeId(stripeAuthHeader));
+    // Failed-credential guard: once this IP or challenge id has too many failed
+    // attempts, refuse with no upstream work at all (charged: false).
+    if (mppFailureLimited(req, stripeRateKey)) {
+      await record(429, { billed: "stripe-mpp-limited", payer: null });
+      res.setHeader("Retry-After", "600");
+      return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+    }
+    // Verify the credential (without charging) BEFORE any upstream work.
+    const stripePre = await precheckStripeMppPayment(tool, req, env, { fetch: fetchImpl });
+    if (!stripePre || !stripePre.ok) {
+      mppRecordFailure(req, stripeRateKey);
+      if (stripeChId) await reserveMppChallenge(stripeChId, env, deps); // authentic challenge id: burned after a failed verify
+      await record(402, { billed: "stripe-mpp-invalid", payer: null });
+      return paymentRequired((stripePre && stripePre.error) || "stripe_mpp_payment_invalid", {
+        detail: stripePre && stripePre.detail ? stripePre.detail : undefined,
+      });
+    }
+    // Single-use challenge (reserve-before-work, same design as the QA release
+    // branch): atomically claim the authentic challenge id before tool.run().
+    // A repeat with the same id counts as a failure and is refused with no
+    // upstream work; the buyer must request a fresh challenge.
+    if (stripeChId) {
+      const stripeRes = await reserveMppChallenge(stripeChId, env, deps);
+      // QA r2 (P2.4): fail closed when the replay store is down - 503 charged:false
+      // BEFORE tool.run() or settlement; never a memory-fallback reservation.
+      if (stripeRes.down) {
+        await record(503, { billed: "billing-store-unavailable", payer: null });
+        res.setHeader("Retry-After", "60");
+        return res.status(503).json({ ok: false, error: "billing_store_unavailable", charged: false, rail: "stripe-mpp", note: "no payment was taken; the store that prevents duplicate deliveries is unavailable, so the tool was not run; retry later" });
+      }
+      if (stripeRes.already) {
+        mppRecordFailure(req, stripeRateKey);
+        if (mppFailureLimited(req, stripeRateKey)) {
+          await record(429, { billed: "stripe-mpp-limited", payer: null });
+          res.setHeader("Retry-After", "600");
+          return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+        }
+        await record(402, { billed: "stripe-mpp-challenge-used", payer: null });
+        return paymentRequired("payment_challenge_already_used", {}, { billed: "stripe-mpp-challenge-used" });
+      }
+    }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
+      if (stripeChId) await releaseMppChallenge(stripeChId, env, deps); // never settled: let the buyer retry
       await record(502, { billed: "stripe-mpp-unpaid", payer: null });
       return res.status(502).json({ error: tool.slug + "_unavailable", charged: false, note: "no payment was taken; please retry" });
     }
     if (!out || !out.ok) {
+      if (stripeChId) await releaseMppChallenge(stripeChId, env, deps); // never settled: let the buyer retry
       await emit({ mode: "paid", payer: null, verdict: null, settled: false, error: (out && out.error) || "stripe_mpp_tool_error", rail: "stripe-mpp" });
       await record((out && out.status) || 502, { billed: "stripe-mpp-unpaid", payer: null });
       return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || tool.slug + "_unavailable", charged: false, note: (out && out.note) || "no payment was taken; Stripe card settlement happens only after a successful response; please retry" });
     }
     const stripeResult = await verifyStripeMppPayment(tool, req, env);
     if (!stripeResult || !stripeResult.ok) {
+      mppRecordFailure(req, stripeRateKey); // reservation stays burned after a failed settle
       await record(402, { billed: "stripe-mpp-invalid", payer: null });
       return paymentRequired((stripeResult && stripeResult.error) || "stripe_mpp_payment_invalid", {
         detail: stripeResult && stripeResult.detail ? stripeResult.detail : undefined,
@@ -1262,20 +1627,67 @@ async function servePaidInner(tool, req, res, deps = {}) {
   // settle the MPP credential only after a successful result. A failed tool run
   // or invalid credential never charges (the credential is simply not settled).
   if (tempoCred && !paymentHeader && !xrplPaid) {
+    // Failed-credential guard (QA P1-2): once this IP or challenge id has too
+    // many failed attempts, refuse with no upstream work at all.
+    const tempoAuthHeader = req.headers["payment-authorization"] || (/^Payment\s/i.test(String(req.headers.authorization || "")) ? req.headers.authorization : "");
+    const tempoChId = authenticMppChallengeId(tempoAuthHeader, env);
+    // Rate-limit key: the decoded id (even a forged one) hashed, IP always counted.
+    const tempoRateKey = rateKeyFromId(decodedMppChallengeId(tempoAuthHeader));
+    // Failed-credential guard: once this IP or challenge id has too many failed
+    // attempts, refuse with no upstream work at all (charged: false).
+    if (mppFailureLimited(req, tempoRateKey)) {
+      await record(429, { billed: "tempo-limited", payer: null });
+      res.setHeader("Retry-After", "600");
+      return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+    }
+    // Verify the credential (without settling) BEFORE any upstream work.
+    const tempoPre = await precheckTempoPayment(tool, req, env);
+    if (!tempoPre || !tempoPre.ok) {
+      mppRecordFailure(req, tempoRateKey);
+      if (tempoChId) await reserveMppChallenge(tempoChId, env, deps); // authentic challenge id: burned after a failed verify
+      await record(402, { billed: "tempo-invalid", payer: null });
+      return paymentRequired((tempoPre && tempoPre.error) || "tempo_payment_invalid");
+    }
+    // Single-use challenge (reserve-before-work): atomically claim the
+    // authentic challenge id before tool.run(). A repeat with the same id
+    // counts as a failure and is refused with no upstream work.
+    if (tempoChId) {
+      const tempoRes = await reserveMppChallenge(tempoChId, env, deps);
+      // QA r2 (P2.4): fail closed when the replay store is down - 503 charged:false
+      // BEFORE tool.run() or settlement; never a memory-fallback reservation.
+      if (tempoRes.down) {
+        await record(503, { billed: "billing-store-unavailable", payer: null });
+        res.setHeader("Retry-After", "60");
+        return res.status(503).json({ ok: false, error: "billing_store_unavailable", charged: false, rail: "tempo", note: "no payment was taken; the store that prevents duplicate deliveries is unavailable, so the tool was not run; retry later" });
+      }
+      if (tempoRes.already) {
+        mppRecordFailure(req, tempoRateKey);
+        if (mppFailureLimited(req, tempoRateKey)) {
+          await record(429, { billed: "tempo-limited", payer: null });
+          res.setHeader("Retry-After", "600");
+          return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+        }
+        await record(402, { billed: "tempo-challenge-used", payer: null });
+        return paymentRequired("payment_challenge_already_used", {}, { billed: "tempo-challenge-used" });
+      }
+    }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
+      if (tempoChId) await releaseMppChallenge(tempoChId, env, deps); // never settled: let the buyer retry
       await record(502, { billed: "tempo-unpaid", payer: null });
       return res.status(502).json({ error: tool.slug + "_unavailable", charged: false, note: "no payment was taken; please retry" });
     }
     if (!out || !out.ok) {
+      if (tempoChId) await releaseMppChallenge(tempoChId, env, deps); // never settled: let the buyer retry
       await emit({ mode: "paid", payer: null, verdict: null, settled: false, error: (out && out.error) || "tempo_tool_error", rail: "tempo" });
       await record((out && out.status) || 502, { billed: "tempo-unpaid", payer: null });
       return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || tool.slug + "_unavailable", charged: false, note: (out && out.note) || "no payment was taken; settlement happens only after a successful response; please retry" });
     }
     const tempoResult = await verifyTempoPayment(tool, req, env);
     if (!tempoResult || !tempoResult.ok) {
+      mppRecordFailure(req, tempoRateKey); // reservation stays burned after a failed settle
       await record(402, { billed: "tempo-invalid", payer: null });
       return paymentRequired((tempoResult && tempoResult.error) || "tempo_payment_invalid");
     }

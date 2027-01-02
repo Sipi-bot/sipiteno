@@ -5,6 +5,7 @@
 // it on Tempo, chainId 4217). Currency defaults to Tempo mainnet USDC
 // (TIP-20, 6 decimals), the dominant currency on mpp.dev (1173/1399 endpoints).
 import { Mppx, tempo, Store } from "mppx/server";
+import { Credential } from "mppx";
 import { createHash } from "node:crypto";
 
 export const TEMPO_CHAIN_ID = 4217;
@@ -152,6 +153,39 @@ export async function verifyTempoPayment(tool, req, env) {
   } catch (e) {
     if (String(env.TEMPO_DEBUG || "") === "on") console.error("verifyTempoPayment:", String((e && (e.stack || e.message)) || e).slice(0, 400));
     return { ok: false, error: "tempo_verify_error", detail: String(e && e.message || e).slice(0, 200) };
+  }
+}
+
+// Non-mutating pre-check (no broadcast, no settlement): verifies the credential's
+// challenge HMAC, expiry, realm and route binding, then the Tempo method's own
+// validation. Called BEFORE tool.run() so an invalid credential cannot trigger
+// upstream work. The real settlement stays in verifyTempoPayment() after a
+// successful result.
+export async function precheckTempoPayment(tool, req, env) {
+  try {
+    const rail = railFor(env);
+    if (!rail) return null;
+    const cred =
+      req.headers["payment-authorization"] ||
+      (/^Payment\s/i.test(String(req.headers["authorization"] || "")) ? req.headers.authorization : "");
+    if (!cred) return null;
+    const header = String(cred);
+    let decoded;
+    try { decoded = Credential.deserialize(header); } catch { return { ok: false, error: "tempo_payment_invalid" }; }
+    if (!decoded || !decoded.challenge || decoded.challenge.method !== "tempo") return { ok: false, error: "tempo_payment_invalid" };
+    // No realm/request options: passing them makes mppx rebuild the route challenge
+    // without this tool's amount. The realm is checked explicitly below.
+    await rail.mppx.validateCredential(header);
+    // Route binding: the signed challenge must be for this tool's amount, currency and recipient.
+    if (decoded.challenge.realm !== String(env.MPP_REALM || "sipiteno.com")) return { ok: false, error: "tempo_payment_invalid", detail: "challenge realm mismatch" };
+    const rq = decoded.challenge.request || {};
+    const currency = String(env.TEMPO_CURRENCY || TEMPO_USDC_DEFAULT);
+    if (String(rq.amount ?? "") !== String(tool.priceAtomic) && String(rq.amount ?? "") !== String(amountDecimal(tool))) return { ok: false, error: "tempo_payment_invalid", detail: "challenge amount mismatch" };
+    if (String(rq.currency || "").toLowerCase() !== currency.toLowerCase()) return { ok: false, error: "tempo_payment_invalid", detail: "challenge currency mismatch" };
+    if (String(rq.recipient || "").toLowerCase() !== String(rail.recipient).toLowerCase()) return { ok: false, error: "tempo_payment_invalid", detail: "challenge recipient mismatch" };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: "tempo_payment_invalid", detail: String((e && e.message) || e).slice(0, 200) };
   }
 }
 

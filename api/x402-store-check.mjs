@@ -10,7 +10,7 @@ import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFa
 import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
-import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
+import { tempoChallengeFor, verifyTempoPayment, precheckTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
 import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
@@ -380,6 +380,14 @@ export default async function handler(req, res, deps = {}) {
   // settle the MPP credential only on a real answer. A backend failure never
   // charges - the credential is left unsettled and the agent can retry.
   if (tempoCred && !paymentHeader) {
+    // QA P1-1: precheck the Tempo credential BEFORE loadChecks() and fail
+    // closed (same semantics as servePaid): an invalid credential - or a rail
+    // that cannot precheck - gets a 402 with zero upstream fetches.
+    const tempoPre = await precheckTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
+    if (!tempoPre || !tempoPre.ok) {
+      await record(402, { billed: "tempo-invalid", payer: null });
+      return paymentRequired((tempoPre && tempoPre.error) || "tempo_payment_invalid", tempoPre && tempoPre.detail ? { detail: tempoPre.detail } : {});
+    }
     const { backend, backendStatus, health: agentic, backendAnswered } = await loadChecks(fetchImpl, domain, deps);
     const backendShaped = backend && typeof backend === "object" && Array.isArray(backend.questions);
     if (!backendShaped && !(agentic && agentic.reachable)) {

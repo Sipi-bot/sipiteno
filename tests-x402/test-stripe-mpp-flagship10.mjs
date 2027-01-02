@@ -143,6 +143,21 @@ let stripeCalls = [];
 let nextStripeResponse = { ok: true, status: 200, body: { id: "pi_test_mpp_001", status: "succeeded", amount: 50, currency: "usd" } };
 globalThis.fetch = async (url, init) => {
   const u = String(url);
+  if (u.startsWith("https://api.stripe.com/v1/shared_payment/granted_tokens/")) {
+    // Seller-side read-only SPT retrieve (QA P1-2 precheck). Valid grant for the
+    // working SPT; everything else is unknown to Stripe.
+    const spt = decodeURIComponent(u.split("/granted_tokens/")[1] || "");
+    const expires = Math.floor(Date.now() / 1000) + 3600; // Unix SECONDS
+    if (spt === "spt_test_1234567890") {
+      return new Response(JSON.stringify({
+        id: spt, object: "shared_payment.granted_token", created: Math.floor(Date.now() / 1000),
+        deactivated_at: null, deactivated_reason: null, livemode: false,
+        usage_details: { amount_captured: { value: 0, currency: "usd" } },
+        usage_limits: { currency: "usd", expires_at: expires, max_amount: 50 },
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    return new Response(JSON.stringify({ error: { code: "resource_missing" } }), { status: 404, headers: { "content-type": "application/json" } });
+  }
   if (u.startsWith("https://api.stripe.com/v1/payment_intents")) {
     stripeCalls.push({ url: u, method: init?.method, headers: init?.headers, body: String(init?.body || "") });
     return new Response(JSON.stringify(nextStripeResponse.body), {

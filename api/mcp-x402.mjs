@@ -175,6 +175,7 @@ export async function callPaidTool(name, args, meta, deps = {}) {
     : { method: "GET", headers, query: p.slug === "store-check" ? { ...stringify(args) } : { ...stringify(args), tool: p.slug } };
   if (deps.verifyClientIp) req.verifyClientIp = deps.verifyClientIp;
   const res = fakeRes();
+  if (deps.mppClientIp) req.mppClientIp = deps.mppClientIp;
   if (p.slug === "store-check") await storeCheckHandler(req, res, deps);
   else await toolHandler(req, res, deps);
   const body = res.body;
@@ -265,6 +266,8 @@ export async function handleRpc(msg, deps = {}, lite = false) {
 export default async function handler(req, res, deps = {}) {
   deps = { ...deps, verifyClientIp: clientIpForVerifyLimit(req) };
   const requestStartedAt = deps.requestStartedAt ?? Date.now();
+  const { clientIpOf } = await import("./_lib/mpp-guard.mjs");
+  deps = { ...deps, mppClientIp: clientIpOf(req) };
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID");

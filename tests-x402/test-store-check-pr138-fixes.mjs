@@ -18,6 +18,7 @@ const { registerHooks } = await import("node:module");
 const mockTempo = [
   "export async function tempoChallengeFor() { return null; }",
   "export function hasTempoCredential(req) { return Boolean(req.headers['payment-authorization'] || /^Payment\\s/i.test(String(req.headers.authorization || ''))); }",
+  "export async function precheckTempoPayment() { return { ok: true }; }",
   "export async function verifyTempoPayment(tool) { globalThis.__pr138Tempo.push(tool); return { ok: true, payer: 'mock-tempo-payer', receipt: { tx: '0xmocktempo' } }; }",
 ].join("\n");
 registerHooks({
