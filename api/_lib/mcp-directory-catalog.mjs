@@ -4,11 +4,15 @@
 import fs from "node:fs";
 import path from "node:path";
 
+// The full manifest lives at /.well-known/x402.json; /.well-known/x402 is the compact
+// Agent402 view in the deployed output. Prefer the full copy, fall back to x402.
 const CANDIDATES = [
+  path.join(process.cwd(), "public", ".well-known", "x402.json"),
+  path.join(process.cwd(), ".well-known", "x402.json"),
   path.join(process.cwd(), "public", ".well-known", "x402"),
   path.join(process.cwd(), ".well-known", "x402"),
 ];
-const LIVE_CATALOG_URL = "https://sipiteno.com/.well-known/x402";
+const LIVE_CATALOG_URL = "https://sipiteno.com/.well-known/x402.json";
 const CACHE_MS = 5 * 60 * 1000;
 let cache = null;
 
