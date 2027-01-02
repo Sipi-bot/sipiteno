@@ -29,6 +29,8 @@ jobs:
         run: node tests-x402/test-api-check-ssrf-pinned.mjs
       - name: email_send annotation test
         run: node tests-x402/test-mcp-email-send-annotation.mjs
+      - name: email-send no copies and content-free logs
+        run: node tests-x402/test-email-send-no-copies.mjs
       - name: x402 readiness verdict tests
         run: |
           node tests-x402/test-x402-readiness-verdict.mjs
