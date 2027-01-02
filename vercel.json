@@ -763,6 +763,21 @@
       ]
     },
     {
+      "source": "/.well-known/x402",
+      "missing": [
+        {
+          "type": "host",
+          "value": "checks.sipiteno.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://sipiteno.com/.well-known/x402.json>; rel=\"related\""
+        }
+      ]
+    },
+    {
       "source": "/api/x402/x402-dns-lookup",
       "headers": [
         {
