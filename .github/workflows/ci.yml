@@ -133,6 +133,8 @@ jobs:
         run: node tests-x402/test-shopify-agent-ready-copy.mjs
       - name: Homepage Fix Pack link tests
         run: node tests-x402/test-homepage-fixpack-link.mjs
+      - name: API quality SSRF + HEAD regression (2 Jan 2027)
+        run: node tests-x402/test-api-quality-ssrf-head-20270102.mjs
       - run: npm run build
       - name: Smoke-check build output
         run: |

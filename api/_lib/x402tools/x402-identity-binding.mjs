@@ -1,3 +1,9 @@
+// SSRF guard (2 Jan 2027 API quality sweep): discovery and metadata URLs are
+// derived from buyer input / on-chain tokenURI, so every hop goes through the
+// shared guard (public IPs only, redirects re-checked). RPC endpoints are fixed.
+import { guardedFetch as ssrfGuardedFetch } from "../ssrf-guard.mjs";
+import net from "node:net";
+
 // x402-identity-binding: checks that a domain's x402 discovery metadata
 // matches the agent's registered ERC-8004 on-chain identity. A listing can
 // return a perfect 402 and still show a payTo or a price that differs from
@@ -34,6 +40,8 @@ export function normalizeDomain(input) {
   d = d.split("/")[0].split("?")[0].split("#")[0];
   d = d.split(":")[0];
   if (!d || !d.includes(".") || /\s/.test(d)) return null;
+  // IP literals (v4/v6) are never seller domains; reject before any fetch.
+  if (net.isIP(d.replace(/^\[|\]$/g, "")) || /^\d+$/.test(d) || /^0x[0-9a-f]+$/i.test(d)) return null;
   return d;
 }
 
@@ -163,7 +171,7 @@ async function fetchJson(url, timeoutMs = 5000) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: ctl.signal, headers: { "User-Agent": "sipiteno-x402-identity-binding/1.0" } });
+    const res = await ssrfGuardedFetch(url, { signal: ctl.signal, headers: { "User-Agent": "sipiteno-x402-identity-binding/1.0" } });
     if (!res.ok) return null;
     const text = await res.text();
     try { return JSON.parse(text); } catch { return { _raw: text }; }

@@ -1542,7 +1542,9 @@ async function handler(req, res, deps = {}) {
   const want = String(tool.method || "GET").toUpperCase();
   const got = String(req.method || "GET").toUpperCase();
   if (got === "OPTIONS") return servePaid(tool, req, res, deps);
-  if (got !== want && !(want === "POST" && got === "GET")) {
+  // HEAD probes get the same 402 challenge as GET (servePaid already allows HEAD);
+  // a bare 405 fails directory verification (2 Jan 2027 API quality sweep).
+  if (got !== want && got !== "HEAD" && !(want === "POST" && got === "GET")) {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Allow", want);
     return res.status(405).json({

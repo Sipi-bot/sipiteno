@@ -9,6 +9,8 @@
 // "list402 (Sipiteno Ltd; sales@sipiteno.com)".
 
 import crypto from "node:crypto";
+// SSRF guard (2 Jan 2027 API quality sweep): the seller URL is buyer input.
+import { guardedFetch } from "./ssrf-guard.mjs";
 
 export const UA = "list402 (Sipiteno Ltd; sales@sipiteno.com)";
 
@@ -68,7 +70,7 @@ function normUrl(raw) {
 }
 
 async function fetchText(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000), redirect: "follow" });
+  const r = await guardedFetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
   const text = await r.text().catch(() => "");
   return { status: r.status, text: String(text).slice(0, 100000), headers: r.headers };
 }
