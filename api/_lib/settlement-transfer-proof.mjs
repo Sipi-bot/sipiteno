@@ -1,6 +1,7 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
 import { configuredPayTo } from "./pay-to.mjs";
-import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered, retainBillingEvent } from "./billing-store.mjs";
+import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered, retainBillingEvent, isQueryNotAllowedError, logReservationFallback } from "./billing-store.mjs";
+import { verifyFailLimitReached, recordVerifyFail, VERIFY_FAIL_WINDOW_SECONDS } from "./verify-fail-limit.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 import { recoverTypedDataAddress } from "viem";
 
@@ -315,7 +316,7 @@ export async function localSignatureValid(payload, requirements) {
 // Reserve the signed payment before verify/settle. The insert is the lock.
 // A failed write returns unavailable and the caller must not settle.
 // An existing row is a replay.
-export async function reserveReplaySlot({ payload, requirements, env = process.env, fetch: fetchImpl = fetch, verify = null }) {
+export async function reserveReplaySlot({ payload, requirements, env = process.env, fetch: fetchImpl = fetch, verify = null, req = null }) {
   const storeConfigured = billingStoreKind(env) !== null;
   if (!replayStoreRequired(env) && !storeConfigured) return { state: "skipped" };
   // Check the signature before any write, so an unsigned payload cannot reserve a victim's nonce.
@@ -327,14 +328,21 @@ export async function reserveReplaySlot({ payload, requirements, env = process.e
     // Facilitator /verify is the authority for EIP-1271 and EIP-6492 signatures.
     // Forward the original signature, including any EIP-6492 wrapper.
     // sos-free.mjs verifies Base SIWX messages, not cross-chain payment typed data.
+    // Valid local EOA signatures never reach this branch, so they never touch
+    // the failed-verify limiter.
+    if (req && (await verifyFailLimitReached(req, { env, fetch: fetchImpl }))) {
+      return { state: "rate_limited", retryAfter: VERIFY_FAIL_WINDOW_SECONDS };
+    }
     try {
       verified = await within(() => verify(), 25000);
     } catch {
+      if (req) await recordVerifyFail(req, { env, fetch: fetchImpl });
       return { state: "invalid_signature" };
     }
     if (!verified || typeof verified !== "object" || Array.isArray(verified)
         || verified.isValid !== true || verified.transportError
         || (verified.payer != null && address(verified.payer) !== address(initialParts.signed.from))) {
+      if (req) await recordVerifyFail(req, { env, fetch: fetchImpl });
       return { state: "invalid_signature" };
     }
   }
@@ -371,7 +379,16 @@ export async function beginReplaySettlement(reservation, env = process.env, fetc
     if (!retained) throw new Error("replay_retention_failed");
     reservation.persistenceReady = true;
     return true;
-  } catch {
+  } catch (error) {
+    // If the retained write is itself an unregistered query, keep
+    // uncertain-settle safety another way: the existing pending row stays and
+    // release is refused once settlement starts. Generic errors still fail closed.
+    if (isQueryNotAllowedError(error)) {
+      logReservationFallback();
+      // The pending row remains; release is refused once settlement starts.
+      reservation.persistenceReady = true;
+      return true;
+    }
     console.error("[replay-store] settlement retention failed; no settlement sent");
     await releaseReplaySlot(reservation, env, fetchImpl);
     return false;
@@ -431,6 +448,21 @@ export function sendReplayStoreUnavailable(res) {
     retry_after: 60,
     note: "no payment was taken",
     detail: "replay_store_unavailable",
+  });
+}
+
+// Per-IP limit on failed facilitator /verify calls for signatures that cannot
+// be checked locally. The limiter itself never charges: no settle has run.
+export function sendVerifyRateLimited(res) {
+  res.setHeader("Retry-After", String(VERIFY_FAIL_WINDOW_SECONDS));
+  return res.status(429).json({
+    x402Version: 2,
+    error: "Too many failed payment verification attempts from this IP",
+    code: "verify_rate_limited",
+    charged: false,
+    retry_after: VERIFY_FAIL_WINDOW_SECONDS,
+    note: "no payment was taken",
+    detail: "verify_rate_limited",
   });
 }
 

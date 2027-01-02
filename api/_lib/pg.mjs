@@ -66,9 +66,19 @@ export function getSql(env = process.env, fetchImpl) {
     });
     if (!r.ok) {
       let code = "";
-      try { const j = await r.json(); code = String(j.code || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 20); } catch {}
+      let pgMessage = "";
+      try {
+        const j = await r.json();
+        code = String(j.code || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 20);
+        // The RPC raises 'query_not_allowed' and 'forbidden' with the SAME errcode
+        // (42501). Retain only whether this is the unregistered-query error.
+        pgMessage = j && j.message === "query_not_allowed" ? "query_not_allowed" : "";
+      } catch {}
       const e = new Error("supabase_sql_failed HTTP " + r.status + (code ? " " + code : ""));
       e.code = code || "SUPABASE_HTTP_" + r.status;
+      if (code === "42501" && pgMessage === "query_not_allowed" && [400, 401, 403, 500].includes(r.status)) {
+        e.queryNotAllowed = true;
+      }
       throw e;
     }
     const rows = await r.json();

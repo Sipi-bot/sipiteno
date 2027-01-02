@@ -487,6 +487,22 @@ export function getBillingStore(env = process.env, deps = {}) {
 export const PENDING_TTL_SECONDS = 120;
 export const DELIVERED_TTL_SECONDS = 604800;
 
+// The RPC raises 'query_not_allowed' (unregistered query) and 'forbidden' (bad
+// key) with the SAME errcode 42501. Only query_not_allowed means the
+// 20270102 query registration has not been applied yet; it must never be
+// confused with a generic outage (which fails closed) or a forbidden key.
+export function isQueryNotAllowedError(e) {
+  return Boolean(e && typeof e === "object" && e.queryNotAllowed === true);
+}
+
+let loggedReservationFallback = false;
+
+export function logReservationFallback() {
+  if (loggedReservationFallback) return;
+  loggedReservationFallback = true;
+  console.error("[replay-store] reservation queries unregistered (42501 query_not_allowed); using legacy reservation fallback");
+}
+
 export async function reserveBillingEvent(env, event_id, fetchImpl, signal, progress = {}) {
   const sql = getSql(env, fetchImpl);
   if (sql) {
@@ -503,10 +519,38 @@ export async function reserveBillingEvent(env, event_id, fetchImpl, signal, prog
         throw e;
       }
     };
+    // Legacy insert: the only billing_events write registered by the base
+    // migration. If the 20270102 registration is missing, the new INSERT..SELECT
+    // raises query_not_allowed and this plain insert keeps paid calls alive.
+    const legacyInsert = async () => {
+      const rows = await sql`INSERT INTO public.billing_events (event_id) VALUES (${pending}) ON CONFLICT (event_id) DO NOTHING RETURNING event_id`;
+      if (!Array.isArray(rows)) throw new Error("supabase_sql_invalid_response");
+      return Boolean(rows[0]);
+    };
     progress.mayHaveInserted = true;
-    if (await insert()) return true;
+    let inserted;
+    try {
+      inserted = await insert();
+    } catch (e) {
+      if (!isQueryNotAllowedError(e)) throw e;
+      logReservationFallback();
+      // Fallback skips only the delivered/retained check and the stale cleanup.
+      inserted = await legacyInsert();
+      if (inserted) return true;
+      progress.mayHaveInserted = false;
+      return false;
+    }
+    if (inserted) return true;
     progress.mayHaveInserted = false;
-    const removed = await sql`DELETE FROM public.billing_events WHERE event_id = ${pending} AND processed_at < now() - interval '5 minutes' AND NOT EXISTS (SELECT 1 FROM public.billing_events WHERE event_id IN (${delivered}, ${retained})) RETURNING event_id`;
+    let removed;
+    try {
+      removed = await sql`DELETE FROM public.billing_events WHERE event_id = ${pending} AND processed_at < now() - interval '5 minutes' AND NOT EXISTS (SELECT 1 FROM public.billing_events WHERE event_id IN (${delivered}, ${retained})) RETURNING event_id`;
+    } catch (e) {
+      if (!isQueryNotAllowedError(e)) throw e;
+      // The existing pending row still blocks this payment.
+      logReservationFallback();
+      return false;
+    }
     if (!Array.isArray(removed)) throw new Error("supabase_sql_invalid_response");
     if (!removed.length) return false;
     progress.mayHaveInserted = true;

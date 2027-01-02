@@ -1,3 +1,4 @@
+import { clientIpForVerifyLimit } from "./_lib/verify-fail-limit.mjs";
 // Shared streamable-HTTP handler for focused vertical MCP slices.
 // Transport matches /mcp: POST JSON-RPC, GET 405, stateless JSON responses.
 import { SUPPORTED_VERSIONS } from "./mcp-x402.mjs";
@@ -53,7 +54,7 @@ export function createSliceHandler(sliceId) {
       return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
     }
     const out = [];
-    const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+    const rpcDeps = { ...deps, verifyClientIp: clientIpForVerifyLimit(req), requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
     for (const m of msgs) { const r = await handleSliceRpc(m, rpcDeps, slice.id); if (r) out.push(r); }
     if (!out.length) return res.status(202).end();
     res.setHeader("Content-Type", "application/json");

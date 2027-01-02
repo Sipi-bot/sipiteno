@@ -67,11 +67,45 @@ async function mockFetch(url, opts = {}) {
   if (current.timeline) {
     if (u === "https://kv.test" || u === "https://db.test/rest/v1/rpc/sos_sipiteno_pg") {
       const b = JSON.parse(opts.body);
-      if (u === "https://kv.test" || !String(b.p_query).includes("public.call_log")) current.timeline.push({ type: "store", body: b });
+      if (u === "https://kv.test" || !String(b.p_query).includes("public.call_log")) {
+        // Verify-fail limiter traffic is not replay-store traffic.
+        const isLimiter = (u === "https://kv.test" || u === "https://kv.test/pipeline") && JSON.stringify(b).includes("sipi:verify-fail:");
+        if (!isLimiter) current.timeline.push({ type: "store", body: b });
+      }
     } else if (u.endsWith("/verify") || u.endsWith("/settle")) {
       const b = JSON.parse(opts.body);
       current.timeline.push({ type: u.endsWith("/verify") ? "verify" : "settle", signature: b.paymentPayload.payload.signature,
         rows: current.storage ? [...current.storage.used] : [] });
+    }
+  }
+  if (current.storage && (u === "https://kv.test" || u === "https://kv.test/pipeline")) {
+    const st = current.storage;
+    const body = JSON.parse(opts.body);
+    if (Array.isArray(body) && JSON.stringify(body).includes("sipi:verify-fail:")) {
+      st.limiterCommands = st.limiterCommands || [];
+      st.limiterCommands.push(body);
+      if (st.limiterFail || st.fail) return json({ error: "storage unavailable" }, 500);
+      if (st.ping === 522) return new Response("origin connection timed out", { status: 522 });
+      st.limiter = st.limiter || new Map();
+      for (const [key, entry] of st.limiter) if (entry.expires <= Date.now()) st.limiter.delete(key);
+      if (u === "https://kv.test") {
+        assert.equal(body[0], "GET");
+        const entry = st.limiter.get(body[1]);
+        return json({ result: entry ? String(entry.count) : null });
+      }
+      assert.equal(body.length, 2);
+      const [set, incr] = body;
+      assert.equal(set[0], "SET");
+      assert.deepEqual(set.slice(2), ["0", "EX", 600, "NX"]);
+      assert.deepEqual(incr, ["INCR", set[1]]);
+      let created = null;
+      if (!st.limiter.has(set[1])) {
+        st.limiter.set(set[1], { count: 0, expires: Date.now() + 600000 });
+        created = "OK";
+      }
+      const entry = st.limiter.get(set[1]);
+      entry.count++;
+      return json([{ result: created }, { result: entry.count }]);
     }
   }
   if (current.storage && (u === "https://kv.test" || u === "https://db.test/rest/v1/rpc/sos_sipiteno_pg")) {
@@ -128,6 +162,24 @@ async function mockFetch(url, opts = {}) {
       });
       return json([{ ok: 1 }]);
     }
+    if (st.outageStatus && body.p_query.includes("public.billing_events")) {
+      // Even a misleading body on a gateway error must not trigger fallback.
+      return json({ code: "42501", message: "query_not_allowed" }, st.outageStatus);
+    }
+    if (st.fallbackFail && body.p_query.startsWith("INSERT INTO public.billing_events (event_id) VALUES")) {
+      return json({ code: "unavailable" }, 500);
+    }
+    // P0: the 20270102 query registration is missing -> the RPC raises
+    // query_not_allowed with errcode 42501. 'forbidden' uses the SAME errcode
+    // and must NOT trigger the fallback.
+    if (body.p_query.includes("NOT EXISTS") && (st.notAllowedNew || st.notAllowedForbidden)) {
+      return json({ code: "42501", message: st.notAllowedNew ? "query_not_allowed" : "forbidden" }, 500);
+    }
+    // Retained write also unregistered (same VALUES form as the legacy insert).
+    if (st.notAllowedValues && body.p_query.includes("INSERT INTO public.billing_events")) {
+      return json({ code: "42501", message: "query_not_allowed" }, 500);
+    }
+    if (body.p_query.includes("VALUES ($1)")) st.legacyInserts = (st.legacyInserts || 0) + 1;
     if (body.p_query.startsWith("DELETE FROM public.billing_events") && body.p_query.includes("processed_at")) {
       assert.match(body.p_query, /interval '5 minutes'/);
       assert.equal(body.p_params.length, 3);
@@ -396,7 +448,7 @@ async function call(gate, scenario, options = {}) {
   if (options.signature) {
     p.payload.signature = typeof options.signature === "function" ? options.signature(p.payload.signature) : options.signature;
   }
-  const headers = { "payment-signature": Buffer.from(JSON.stringify(p)).toString("base64") };
+  const headers = { "payment-signature": Buffer.from(JSON.stringify(p)).toString("base64"), ...(options.headers || {}) };
   const deps = { fetch: mockFetch, env: { ...(options.env || env), ...storageEnv(options.storage) }, lookup };
   if (options.env) Object.assign(process.env, options.env);
   Object.assign(process.env, storageEnv(options.storage));
@@ -423,8 +475,10 @@ async function call(gate, scenario, options = {}) {
 }
 
 let passed = 0, failed = 0;
+const { resetVerifyFailLimiterForTests, VERIFY_FAIL_LIMIT, VERIFY_FAIL_WINDOW_SECONDS } = await import("../api/_lib/verify-fail-limit.mjs");
 async function check(name, fn) {
   try {
+    resetVerifyFailLimiterForTests();
     await fn();
     passed++;
     console.log("PASS " + name);
@@ -1572,6 +1626,331 @@ await check("new postgres reservation queries are registered by the migration", 
     }
   });
 });
+
+// ---- P0: unregistered 20270102 queries fall back to the legacy insert ------
+const fallbackEnv = () => ({ SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" });
+const fallbackKey = () => testReservationKey();
+
+const assertFallbackPaid = (out, gate) => {
+  if (gate === "mcp" || gate === "mcp-store") {
+    assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
+  } else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+};
+const assertFallbackReplay = (out, gate) => {
+  if (gate === "mcp" || gate === "mcp-store") {
+    assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+    assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
+    assert.equal(out.mcp.structuredContent.charged, false);
+    assert.equal(out.mcp.structuredContent.detail, "transaction_already_used");
+  } else {
+    assert.equal(out.res.code, 503, JSON.stringify(out.res.body));
+    assert.equal(out.res.body.charged, false, JSON.stringify(out.res.body));
+    assert.equal(out.res.body.detail, "transaction_already_used", JSON.stringify(out.res.body));
+  }
+};
+
+for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
+  await check(gate + ": unregistered reservation queries fall back, settle exactly once, replay is already_used", async () => {
+    await withVercel("production", async () => {
+      const storage = newStorage("postgres");
+      storage.notAllowedNew = true;
+      const first = await call(gate, "correct", { storage, env: fallbackEnv() });
+      assertFallbackPaid(first, gate);
+      assert.equal(settlements, 1, "exactly one settle");
+      assert.ok(storage.used.has("pending:" + fallbackKey()), "pending row written via fallback");
+      assert.ok(storage.used.has("retained:" + fallbackKey()), "retained marker written");
+      const replay = await call(gate, "correct", { storage, env: fallbackEnv() });
+      assertFallbackReplay(replay, gate);
+      assert.equal(settlements, 0, "replay must not settle");
+    });
+  });
+}
+
+for (const gate of ["http", "store", "research"]) {
+  await check(gate + ": fallback mode keeps the pending reservation on uncertain settlement", async () => {
+    await withVercel("production", async () => {
+      const storage = newStorage("postgres");
+      storage.notAllowedNew = true;
+      const out = await call(gate, "correct", { storage, settleTimeout: true, env: fallbackEnv() });
+      assert.equal(out.res.code, 503, JSON.stringify(out.res.body));
+      assert.equal(out.res.body.charged, "unknown", JSON.stringify(out.res.body));
+      assert.ok(storage.used.has("pending:" + fallbackKey()), "pending kept in fallback mode");
+      const retry = await call(gate, "correct", { storage, env: fallbackEnv() });
+      assert.equal(retry.res.code, 503, JSON.stringify(retry.res.body));
+      assert.equal(retry.res.body.detail, "transaction_already_used");
+      assert.equal(settlements, 0);
+    });
+  });
+}
+
+await check("postgres 42501 forbidden does not use the legacy insert fallback", async () => {
+  await withVercel("production", async () => {
+    const storage = newStorage("postgres");
+    storage.notAllowedForbidden = true;
+    const out = await call("http", "correct", { storage, env: fallbackEnv() });
+    assertNotCharged(out, "http");
+    assert.equal(storage.legacyInserts || 0, 0, "legacy insert must not run on forbidden");
+    assert.equal(settlements, 0);
+    assert.equal(verifications, 0);
+  });
+});
+
+await check("retained write unregistered keeps the pending row and refuses release", async () => {
+  const { beginReplaySettlement, markReplaySettlementStarted, releaseReplaySlot, keepReservationForReconciliation } = await import("../api/_lib/settlement-transfer-proof.mjs");
+  const storage = newStorage("postgres");
+  storage.notAllowedValues = true;
+  const key = fallbackKey();
+  storage.used.add("pending:" + key);
+  current = { scenario: "correct", options: {}, storage };
+  const e = { ...fallbackEnv(), ...storageEnv(storage) };
+  const held = { state: "reserved", key, held: true, payer: PAYER };
+  assert.equal(await beginReplaySettlement(held, e, mockFetch), true, "unregistered retained write must not fail settlement");
+  markReplaySettlementStarted(held);
+  keepReservationForReconciliation(held, { transportError: "facilitator_unavailable" }, PAYER);
+  await releaseReplaySlot(held, e, mockFetch);
+  assert.equal(held.state, "reserved", "release must be refused");
+  assert.ok(storage.used.has("pending:" + key), "pending row kept");
+  assert.equal(settlements, 0);
+});
+
+await check("real store outage still fails closed with 503 charged false", async () => {
+  await withVercel("production", async () => {
+    for (const kind of ["postgres", "kv"]) {
+      const storage = newStorage(kind);
+      storage.fail = true;
+      const out = await call("http", "correct", { storage, env: fallbackEnv() });
+      assertNotCharged(out, "http");
+    }
+  });
+});
+
+// ---- P2-1: per-IP limit on failed facilitator verify calls -----------------
+const badSignaturePayment = async (ip, opts = {}) => {
+  const storage = newStorage("postgres");
+  return call(opts.gate || "http", "correct", {
+    storage,
+    signature: contractSignature,
+    verifyResponse: { isValid: false, invalidReason: "invalid_signature" },
+    headers: { "x-vercel-forwarded-for": ip },
+    env: fallbackEnv(),
+    ...opts,
+  });
+};
+
+for (const gate of ["http", "store", "research"]) {
+  await check(gate + ": 11th failed facilitator verify is 429 without calling /verify", async () => {
+    await withVercel("production", async () => {
+      for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) {
+        const { res } = await badSignaturePayment("203.0.113.9", { gate });
+        assert.equal(res.code, 402, JSON.stringify(res.body));
+        assert.equal(verifications, 1, "each failed attempt called /verify");
+      }
+      const { res } = await badSignaturePayment("203.0.113.9", { gate });
+      assert.equal(res.code, 429, JSON.stringify(res.body));
+      assert.equal(res.body.code, "verify_rate_limited");
+      assert.equal(res.body.charged, false);
+      assert.equal(verifications, 0, "no /verify after the limit");
+      assert.equal(settlements, 0);
+      // A different IP is not affected.
+      const other = await badSignaturePayment("198.51.100.7", { gate });
+      assert.equal(other.res.code, 402, JSON.stringify(other.res.body));
+      assert.equal(verifications, 1);
+    });
+  });
+}
+
+await check("valid local EOA signature is not affected by the failed-verify limit", async () => {
+  await withVercel("production", async () => {
+    const storage = newStorage("postgres");
+    for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) {
+      const { res } = await call("http", "correct", {
+        storage,
+        signature: contractSignature,
+        verifyResponse: { isValid: false, invalidReason: "invalid_signature" },
+        headers: { "x-vercel-forwarded-for": "203.0.113.10" },
+        env: fallbackEnv(),
+      });
+      assert.equal(res.code, 402);
+    }
+    // The EOA payment skips the limiter entirely and still settles.
+    const good = await call("http", "correct", {
+      storage,
+      headers: { "x-vercel-forwarded-for": "203.0.113.10" },
+      env: fallbackEnv(),
+    });
+    assert.equal(good.res.code, 200, JSON.stringify(good.res.body));
+    assert.equal(settlements, 1);
+  });
+});
+
+await check("failed-verify limit expires after the window", async () => {
+  const limiter = await import("../api/_lib/verify-fail-limit.mjs");
+  const req = { headers: { "x-vercel-forwarded-for": "203.0.113.11" } };
+  const env = { SIPI_X402_PAY_TO_WALLET: PAYTO };
+  for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) await limiter.recordVerifyFail(req, { env });
+  assert.equal(await limiter.verifyFailLimitReached(req, { env }), true);
+  clockOffset = (VERIFY_FAIL_WINDOW_SECONDS + 1) * 1000;
+  try {
+    assert.equal(await limiter.verifyFailLimitReached(req, { env }), false, "window expiry resets the limit");
+    const after = await limiter.recordVerifyFail(req, { env });
+    assert.equal(after, undefined);
+    assert.equal(await limiter.verifyFailLimitReached(req, { env }), false);
+  } finally {
+    clockOffset = 0;
+  }
+});
+
+await check("KV failure falls back to the bounded memory counter", async () => {
+  const limiter = await import("../api/_lib/verify-fail-limit.mjs");
+  const storage = newStorage("kv");
+  storage.fail = true;
+  current = { scenario: "correct", options: {}, storage };
+  const env = { ...fallbackEnv(), ...storageEnv(storage) };
+  const req = { headers: { "x-vercel-forwarded-for": "203.0.113.12" } };
+  for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) await limiter.recordVerifyFail(req, { env });
+  assert.equal(await limiter.verifyFailLimitReached(req, { env }), true, "memory counter takes over when KV fails");
+  const other = { headers: { "x-vercel-forwarded-for": "203.0.113.13" } };
+  assert.equal(await limiter.verifyFailLimitReached(other, { env }), false, "limits stay per IP");
+});
+
+await check("mcp: failed-verify limit returns 429 without settle", async () => {
+  await withVercel("production", async () => {
+    for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) {
+      const out = await call("mcp", "correct", {
+        signature: contractSignature,
+        verifyResponse: { isValid: false, invalidReason: "invalid_signature" },
+        env: fallbackEnv(),
+      });
+      assert.equal(out.mcp.isError, true);
+    }
+    const out = await call("mcp", "correct", { signature: contractSignature, env: fallbackEnv() });
+    assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+    assert.equal(out.mcp.structuredContent.http_status, 429, JSON.stringify(out.mcp));
+    assert.equal(out.mcp.structuredContent.code, "verify_rate_limited");
+    assert.equal(settlements, 0);
+  });
+});
+
+await check("mcp-lite: unregistered reservation queries fall back and refuse replay", async () => {
+  const storage = newStorage("postgres");
+  storage.notAllowedNew = true;
+  const first = await callLite(storage);
+  assert.equal(first.body?.result?.isError, undefined, JSON.stringify(first.body));
+  assert.equal(settlements, 1);
+  const replay = await callLite(storage);
+  assert.ok(JSON.stringify(replay.body).includes("transaction_already_used"), JSON.stringify(replay.body));
+  assert.equal(settlements, 0);
+});
+
+await check("postgres outages and fallback insert outages fail closed", async () => {
+  await withVercel("production", async () => {
+    for (const mode of ["503", "522", "fallback-fail"]) {
+      const storage = newStorage("postgres");
+      const timeline = [];
+      if (mode === "fallback-fail") {
+        storage.notAllowedNew = true;
+        storage.fallbackFail = true;
+      } else storage.outageStatus = mode === "522" ? 522 : 503;
+      const out = await call("http", "correct", { storage, timeline, env: fallbackEnv() });
+      assertNotCharged(out, "http");
+      assert.equal(out.res.code, 503);
+      assert.equal(settlements, 0, mode);
+      const legacy = timeline.filter((e) => e.type === "store" && String(e.body.p_query || "").includes("INSERT INTO public.billing_events (event_id) VALUES"));
+      assert.equal(legacy.length, mode === "fallback-fail" ? 1 : 0, mode);
+    }
+  });
+});
+
+await check("unregistered-query fallback logs once", async () => {
+  const store = await import("../api/_lib/billing-store.mjs?fallback-log-test");
+  const storage = newStorage("postgres");
+  storage.notAllowedNew = true;
+  current = { scenario: "correct", options: {}, storage };
+  const original = console.error;
+  const logs = [];
+  console.error = (...args) => { logs.push(args.join(" ")); };
+  try {
+    assert.equal(await store.reserveBillingEvent(storageEnv(storage), "log-a", mockFetch), true);
+    assert.equal(await store.reserveBillingEvent(storageEnv(storage), "log-b", mockFetch), true);
+  } finally {
+    console.error = original;
+  }
+  assert.equal(logs.filter((l) => l.includes("using legacy reservation fallback")).length, 1);
+});
+
+for (const kind of ["kv", "postgres"]) {
+  for (const limiterFail of [false, true]) {
+    await check(kind + ": failed pre-verify limit" + (limiterFail ? " with limiter KV unavailable" : " with KV"), async () => {
+      await withVercel("production", async () => {
+        const storage = newStorage(kind);
+        storage.limiterFail = limiterFail;
+        // Production Postgres also uses KV for this limiter when KV is configured.
+        const kvEnv = storageEnv({ kind: "kv" });
+        const requestEnv = { ...fallbackEnv(), ...kvEnv, ...storageEnv(storage) };
+        const headers = { "x-vercel-forwarded-for": "203.0.113.44" };
+        const bad = () => call("http", "correct", { storage, headers, signature: contractSignature, verifyResponse: { isValid: false }, env: requestEnv });
+        for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) {
+          const out = await bad();
+          assert.equal(out.res.code, 402, JSON.stringify(out.res.body));
+          assert.equal(verifications, 1);
+        }
+        const blocked = await bad();
+        assert.equal(blocked.res.code, 429, JSON.stringify(blocked.res.body));
+        assert.equal(blocked.res.body.charged, false);
+        assert.equal(verifications, 0);
+        assert.equal(settlements, 0);
+        assert.ok(storage.limiterCommands.length > 0);
+        if (!limiterFail) assert.equal([...storage.limiter.values()][0].count, VERIFY_FAIL_LIMIT);
+        assert.equal(JSON.stringify(storage.limiterCommands).includes("203.0.113.44"), false);
+        const other = await call("http", "correct", { storage, headers: { "x-vercel-forwarded-for": "203.0.113.45" }, signature: contractSignature, verifyResponse: { isValid: false }, env: requestEnv });
+        assert.equal(other.res.code, 402, JSON.stringify(other.res.body));
+        assert.equal(verifications, 1);
+        clockOffset += 601000;
+        try {
+          const later = await bad();
+          assert.equal(later.res.code, 402, JSON.stringify(later.res.body));
+          assert.equal(verifications, 1);
+        } finally { clockOffset = 0; }
+      });
+    });
+  }
+}
+
+for (const lite of [false, true]) {
+  await check((lite ? "mcp-lite" : "mcp") + ": failed pre-verify limit uses the outer request IP", async () => {
+    await withVercel("production", async () => {
+      const { default: mcpHandler } = await import("../api/mcp-x402.mjs");
+      const handler = lite ? mcpLite : mcpHandler;
+      const storage = newStorage("kv");
+      const invoke = async (ip) => {
+        current = { scenario: "correct", options: { verifyResponse: { isValid: false } }, fast: true, waits: [], storage };
+        settlements = 0;
+        verifications = 0;
+        const res = response();
+        const pay = payment();
+        pay.payload.signature = contractSignature;
+        await handler({
+          method: "POST",
+          headers: { "content-type": "application/json", "x-vercel-forwarded-for": ip },
+          query: {},
+          body: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "iban_check", arguments: { iban: "GB29NWBK60161331926819" }, _meta: { "x402/payment": pay } } },
+        }, res, { fetch: mockFetch, env: { ...fallbackEnv(), ...storageEnv(storage) }, lookup });
+        return res;
+      };
+      for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) {
+        const res = await invoke("203.0.113.60");
+        assert.equal(verifications, 1, JSON.stringify(res.body));
+        assert.equal(res.body?.result?.isError, true, JSON.stringify(res.body));
+      }
+      const blocked = await invoke("203.0.113.60");
+      assert.equal(blocked.body?.result?.structuredContent?.http_status, 429, JSON.stringify(blocked.body));
+      assert.equal(verifications, 0);
+      await invoke("203.0.113.61");
+      assert.equal(verifications, 1);
+      assert.equal(settlements, 0);
+    });
+  });
+}
 
 console.log("settlement transfer proof: " + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

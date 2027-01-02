@@ -1,3 +1,4 @@
+import { clientIpForVerifyLimit } from "./_lib/verify-fail-limit.mjs";
 // Sipiteno remote MCP server (streamable HTTP, stateless JSON responses) at https://sipiteno.com/mcp
 // Every paid tool is the SAME x402 v2 resource as its HTTP route under /api/x402/*: same price, same payTo
 // (SIPI_X402_PAY_TO_WALLET), same verify -> run -> settle-only-on-a-real-answer flow. The MCP layer calls the
@@ -172,6 +173,7 @@ export async function callPaidTool(name, args, meta, deps = {}) {
   const req = p.method === "POST"
     ? { method: "POST", headers: { ...headers, "content-type": "application/json" }, query: { tool: p.slug }, body: args }
     : { method: "GET", headers, query: p.slug === "store-check" ? { ...stringify(args) } : { ...stringify(args), tool: p.slug } };
+  if (deps.verifyClientIp) req.verifyClientIp = deps.verifyClientIp;
   const res = fakeRes();
   if (p.slug === "store-check") await storeCheckHandler(req, res, deps);
   else await toolHandler(req, res, deps);
@@ -316,7 +318,7 @@ export default async function handler(req, res, deps = {}) {
     return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
   }
   const out = [];
-  const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+  const rpcDeps = { ...deps, verifyClientIp: clientIpForVerifyLimit(req), requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
   for (const m of msgs) { const r = await handleRpc(m, rpcDeps); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json; charset=utf-8");
