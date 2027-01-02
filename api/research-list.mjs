@@ -3,7 +3,7 @@
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
 import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
-import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, sendVerifyRateLimited, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement, markReplaySettlementStarted } from "./_lib/settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
@@ -177,6 +177,7 @@ export default async function handler(req, res) {
   }
 
   async function facilitator(endpoint) {
+    if (endpoint === "settle" && typeof reservation !== "undefined") markReplaySettlementStarted(reservation);
     // Allowlist: only the payment protocol fields needed to pay, plus the
     // server's own resource and Bazaar extensions. Buyer-supplied resource,
     // description, mimeType, metadata, bazaar, extensions and arbitrary
@@ -212,20 +213,27 @@ export default async function handler(req, res) {
   }
 
   // Research List settles on Base only. Reserve the signed payment before verify/settle.
-  const reservation = await reserveReplaySlot({ payload, requirements, env: process.env, fetch });
+  const reservation = await reserveReplaySlot({ payload, requirements, env: process.env, fetch, verify: () => facilitator("verify"), req });
   if (reservation.state === "unavailable") {
     return sendReplayStoreUnavailable(res);
+  }
+  if (reservation.state === "rate_limited") {
+    return sendVerifyRateLimited(res);
   }
   if (reservation.state === "already_used") {
     return sendReplayAlreadyUsed(res);
   }
+  if (reservation.state === "invalid_signature") {
+    return res.status(402).json({ error: "invalid_payment_signature", charged: false });
+  }
 
-  const verified = await facilitator("verify");
+  const verified = reservation.verified || await facilitator("verify");
   if (!verified.isValid) {
     await releaseReplaySlot(reservation, process.env, fetch);
     return res.status(402).json({ error: verified.invalidReason || verified.transportError || "payment_verification_failed" });
   }
   // Settlement may already have happened if this request fails: never invite a new payment.
+  if (!(await beginReplaySettlement(reservation, process.env, fetch))) return sendReplayStoreUnavailable(res);
   let settled;
   try {
     settled = await facilitator("settle");
@@ -233,7 +241,8 @@ export default async function handler(req, res) {
     settled = { transportError: "facilitator_unavailable" };
   }
   if (settled.success !== true) {
-    await releaseReplaySlot(reservation, process.env, fetch);
+    if (settleOutcomeUncertain(settled)) keepReservationForReconciliation(reservation, settled, settled.payer || verified.payer);
+    else { reservation.definiteFailure = true; await releaseReplaySlot(reservation, process.env, fetch); }
     if (settleOutcomeUncertain(settled)) {
       res.setHeader("Retry-After", "60");
       return res.status(503).json({

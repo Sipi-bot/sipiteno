@@ -7,7 +7,7 @@
 // route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed } from "./settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, sendVerifyRateLimited, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement, markReplaySettlementStarted } from "./settlement-transfer-proof.mjs";
 export { settlementTransaction } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor, shortServiceName } from "./x402-discovery-meta.mjs";
@@ -1318,6 +1318,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
+    if (endpoint === "settle" && typeof reservation !== "undefined") markReplaySettlementStarted(reservation);
     const railReqs = reqs || requirements;
     const isCeloRail = railReqs.network === CELO_CHAIN;
     const id = forcedId
@@ -1371,17 +1372,24 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   // Reserve the signed payment before verify/settle on every facilitator rail
   // (Base, BSC Permit2, Celo EIP-3009). A failed reservation must not settle.
-  const reservation = await reserveReplaySlot({ payload, requirements: payRequirements, env, fetch: fetchImpl });
+  const reservation = await reserveReplaySlot({ payload, requirements: payRequirements, env, fetch: fetchImpl, verify: () => facilitator("verify", payRequirements), req });
   if (reservation.state === "unavailable") {
     await record(503, { billed: "replay_store_unavailable", payer: null });
     return sendReplayStoreUnavailable(res);
+  }
+  if (reservation.state === "rate_limited") {
+    await record(429, { billed: "verify_rate_limited", payer: null });
+    return sendVerifyRateLimited(res);
   }
   if (reservation.state === "already_used") {
     await record(503, { billed: "transaction_already_used", payer: null });
     return sendReplayAlreadyUsed(res);
   }
+  if (reservation.state === "invalid_signature") {
+    return paymentRequired("invalid_payment_signature", { detail: "local signature check failed" });
+  }
 
-  const verified = await facilitator("verify", payRequirements);
+  const verified = reservation.verified || await facilitator("verify", payRequirements);
   if (!verified.isValid) {
     await releaseReplaySlot(reservation, env, fetchImpl);
     return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {
@@ -1408,6 +1416,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       ...(out && out.details ? { details: out.details } : {}),
     });
   }
+  if (!(await beginReplaySettlement(reservation, env, fetchImpl))) return sendReplayStoreUnavailable(res);
 
   let settled = await facilitator("settle", payRequirements);
   // ---- Settle-failure classifier + ONE fallback settle attempt --------------
@@ -1465,7 +1474,9 @@ export async function servePaid(tool, req, res, deps = {}) {
     latency_ms: Date.now() - t0,
   });
   if (settled.success !== true) {
-    await releaseReplaySlot(reservation, env, fetchImpl);
+    const uncertainBeforeRelease = settleOutcomeUncertain(primarySettled) || settleOutcomeUncertain(settled);
+    if (uncertainBeforeRelease) keepReservationForReconciliation(reservation, settled, settled.payer || verified.payer);
+    else { reservation.definiteFailure = true; await releaseReplaySlot(reservation, env, fetchImpl); }
     // Facilitator fault even after the fallback attempt: do NOT charge, do NOT
     // deliver paid content, and tell the buyer NOT to re-sign (spec v2 s.9) -
     // their authorization was verified, the settlement failure is on our side.
