@@ -26,6 +26,12 @@ const SCRIPT_ALLOW_FILES = new Set([
   "settle-results6.json",
 ]);
 
+// Narrow exception: paid-call-proof.mjs must contain the retired payTo once
+// to reject it. Only the first occurrence of this exact line is ignored; any
+// other occurrence in that file still fails.
+const EXEMPT_FILE = "scripts/paid-call-proof.mjs";
+const EXEMPT_LINE = 'const RETIRED_PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";';
+
 const ROOT_SCRIPT_EXT = new Set([
   ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".mts", ".cts",
   ".py", ".sh", ".bash", ".zsh", ".rb", ".pl", ".ps1",
@@ -121,7 +127,14 @@ for (const { file, script } of scans) {
   try { text = fs.readFileSync(file, "utf8"); }
   catch (err) { readError(file, err); continue; }
   const lower = text.toLowerCase();
-  const count = Math.max(countOccurrences(lower), countOccurrences(normalize(lower)));
+  let count = Math.max(countOccurrences(lower), countOccurrences(normalize(lower)));
+  if (script && r === EXEMPT_FILE && count) {
+    // Ignore only the first occurrence of the exact RETIRED_PAYTO constant
+    // line; every other occurrence in this file still fails.
+    const lines = text.split("\n");
+    const exactLineHits = lines.indexOf(EXEMPT_LINE) !== -1 ? 1 : 0;
+    count = Math.max(0, count - Math.min(1, exactLineHits));
+  }
   if (count) hits.push({ file: r, count });
 }
 

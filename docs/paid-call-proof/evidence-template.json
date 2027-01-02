@@ -1,0 +1,41 @@
+{
+  "_comment": "Copy this file and fill in evidence for one call. Run: node scripts/paid-call-proof.mjs evidence.json --out report.md. Empty or unverified evidence gives 'Not proven'. See docs/paid-call-proof/report-template.md. EIP-191 messages must contain 'request hash: <call.requestHash>' and 'response hash: <call.responseHash>'; all-zero hashes are rejected. This script checks that the evidence is internally consistent; a human reviewer checks it against the source records (receipt or call log).",
+  "reviewerVerdict": "",
+  "identity": {
+    "wallet": "",
+    "type": "eip191",
+    "message": "",
+    "signature": "",
+    "txHash": "",
+    "reviewerVerified": false
+  },
+  "authority": {
+    "grantedCapUsd": "",
+    "amountUsd": "",
+    "route": "",
+    "reviewerVerified": false
+  },
+  "call": {
+    "payer": "",
+    "route": "",
+    "amountUsd": "",
+    "payTo": "",
+    "at": "",
+    "nonce": "",
+    "txHash": "",
+    "requestHash": "",
+    "responseHash": ""
+  },
+  "humanApproval": {
+    "recordReference": "",
+    "reviewerVerified": false
+  },
+  "checks": {
+    "discovery": "",
+    "priceAndPayTo": "",
+    "unpaid402": "",
+    "preview": "",
+    "receipt": "",
+    "marker": ""
+  }
+}

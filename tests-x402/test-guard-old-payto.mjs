@@ -54,6 +54,15 @@ try {
 
   check("scripts/upper.mjs", "0x" + old.slice(2).toUpperCase(), 1);
 
+  // Narrow exception: the exact RETIRED_PAYTO constant line in
+  // scripts/paid-call-proof.mjs is ignored once; nothing else is.
+  const exemptLine = 'const RETIRED_PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";';
+  check("scripts/paid-call-proof.mjs", exemptLine, 0);
+  check("scripts/paid-call-proof.mjs", exemptLine + " " + old, 1);
+  check("scripts/paid-call-proof.mjs", exemptLine + "\n" + exemptLine, 1);
+  check("scripts/paid-call-proof.mjs", old, 1);
+  check("scripts/paid-call-proof.mjs", "const R2 = \"0x" + old.slice(2) + "\";", 1);
+
   // Only exact paths are exempt. Test-like and fixture-like names are scanned.
   for (const name of [
     "x.test.mjs", "x.spec.js", "test_x.py", "x_test.py",

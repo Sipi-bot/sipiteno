@@ -36,6 +36,8 @@ jobs:
         run: node tests-x402/test-mcp-directory.mjs
       - name: OpenAI challenge and well-known routing tests
         run: node tests-x402/test-openai-apps-challenge-routing.mjs
+      - name: Paid-Call Proof three-check rule tests
+        run: node tests-x402/test-paid-call-proof.mjs
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
       - name: Vendor-risk MCP tests
