@@ -482,7 +482,7 @@ async function call(gate, scenario, options = {}) {
 }
 
 let passed = 0, failed = 0;
-const { resetVerifyFailLimiterForTests, VERIFY_FAIL_LIMIT, VERIFY_FAIL_WINDOW_SECONDS } = await import("../api/_lib/verify-fail-limit.mjs");
+const { resetVerifyFailLimiterForTests, VERIFY_FAIL_LIMIT, VERIFY_FAIL_LIMIT_UNKNOWN, VERIFY_FAIL_WINDOW_SECONDS } = await import("../api/_lib/verify-fail-limit.mjs");
 async function check(name, fn) {
   try {
     resetVerifyFailLimiterForTests();
@@ -1793,7 +1793,7 @@ await check("valid local EOA signature is not affected by the failed-verify limi
 await check("failed-verify limit expires after the window", async () => {
   const limiter = await import("../api/_lib/verify-fail-limit.mjs");
   const req = { headers: { "x-vercel-forwarded-for": "203.0.113.11" } };
-  const env = { SIPI_X402_PAY_TO_WALLET: PAYTO };
+  const env = { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" };
   for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) await limiter.recordVerifyFail(req, { env });
   assert.equal(await limiter.verifyFailLimitReached(req, { env }), true);
   clockOffset = (VERIFY_FAIL_WINDOW_SECONDS + 1) * 1000;
@@ -1822,13 +1822,20 @@ await check("KV failure falls back to the bounded memory counter", async () => {
 
 await check("mcp: failed-verify limit returns 429 without settle", async () => {
   await withVercel("production", async () => {
-    for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) {
+    // The mcp lane carries no trusted platform IP, so the separate unknown
+    // bucket and its higher cap apply. Prefill all but one failure.
+    const limiter = await import("../api/_lib/verify-fail-limit.mjs");
+    for (let i = 0; i < VERIFY_FAIL_LIMIT_UNKNOWN - 1; i++) {
+      await limiter.recordVerifyFail({ verifyClientIp: "unknown" }, { env: fallbackEnv() });
+    }
+    for (let i = 0; i < 1; i++) {
       const out = await call("mcp", "correct", {
         signature: contractSignature,
         verifyResponse: { isValid: false, invalidReason: "invalid_signature" },
         env: fallbackEnv(),
       });
-      assert.equal(out.mcp.isError, true);
+      assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+      assert.equal(verifications, 1);
     }
     const out = await call("mcp", "correct", { signature: contractSignature, env: fallbackEnv() });
     assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
@@ -2076,22 +2083,64 @@ await check("spoofed forwarding headers cannot bypass the Vercel verification li
   });
 });
 
-await check("requests without a trusted IP share one verification limit", async () => {
+await check("requests without a trusted IP are not capped by the trusted-IP limit", async () => {
   await withPlatform("vercel", async () => {
     const storage = newStorage("postgres");
+    // Client-controlled forwarding headers never yield a trusted IP, and the
+    // shared unknown bucket must not block at the trusted-IP cap.
     for (let i = 0; i <= VERIFY_FAIL_LIMIT; i++) {
       const out = await call("http", "correct", {
         storage, signature: contractSignature, verifyResponse: { isValid: false }, env: fallbackEnv(),
         headers: { "x-forwarded-for": "198.51.100." + (i + 1), "x-real-ip": "192.0.2." + (i + 1) },
       });
-      assert.equal(out.res.code, i < VERIFY_FAIL_LIMIT ? 402 : 429, JSON.stringify(out.res.body));
-      assert.equal(verifications, i < VERIFY_FAIL_LIMIT ? 1 : 0);
+      assert.equal(out.res.code, 402, JSON.stringify(out.res.body));
+      assert.equal(verifications, 1);
     }
     const trusted = await call("http", "correct", {
       storage, signature: contractSignature, verifyResponse: { isValid: false }, env: fallbackEnv(),
       headers: { "x-vercel-forwarded-for": "203.0.113.71" },
     });
     assert.equal(trusted.res.code, 402);
+  });
+});
+
+await check("unknown client IP uses a separate cap of " + VERIFY_FAIL_LIMIT_UNKNOWN + " failures per window", async () => {
+  await withPlatform("vercel", async () => {
+    const limiter = await import("../api/_lib/verify-fail-limit.mjs");
+    const env = { SIPI_X402_PAY_TO_WALLET: PAYTO };
+    const req = { headers: { "x-forwarded-for": "198.51.100.50" } };
+    const trusted = { headers: { "x-vercel-forwarded-for": "203.0.113.81" } };
+    for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) {
+      await limiter.recordVerifyFail(trusted, { env });
+      await limiter.recordVerifyFail(req, { env });
+    }
+    assert.equal(await limiter.verifyFailLimitReached(trusted, { env }), true, "trusted cap stays " + VERIFY_FAIL_LIMIT);
+    assert.equal(await limiter.verifyFailLimitReached(req, { env }), false, "unknown cap is higher than the trusted cap");
+    for (let i = VERIFY_FAIL_LIMIT; i < VERIFY_FAIL_LIMIT_UNKNOWN; i++) await limiter.recordVerifyFail(req, { env });
+    assert.equal(await limiter.verifyFailLimitReached(req, { env }), true, "unknown bucket blocks at " + VERIFY_FAIL_LIMIT_UNKNOWN);
+    // Untrusted requests cannot escape the shared bucket via spoofed headers.
+    const spoofed = { headers: { "x-real-ip": "198.51.100.51", "x-forwarded-for": "198.51.100.52" } };
+    assert.equal(await limiter.verifyFailLimitReached(spoofed, { env }), true, "no trusted IP shares one bucket");
+    assert.equal(await limiter.verifyFailLimitReached({ headers: { "x-vercel-forwarded-for": "203.0.113.82" } }, { env }), false);
+  });
+});
+
+await check("only the first entry of x-vercel-forwarded-for identifies the client", async () => {
+  await withPlatform("vercel", async () => {
+    const limiter = await import("../api/_lib/verify-fail-limit.mjs");
+    assert.equal(limiter.clientIpForVerifyLimit({ headers: { "x-vercel-forwarded-for": "203.0.113.90, 10.1.2.3" } }), "203.0.113.90");
+    assert.equal(limiter.clientIpForVerifyLimit({ headers: { "x-vercel-forwarded-for": " 203.0.113.90 ,10.1.2.3" } }), "203.0.113.90");
+    assert.equal(limiter.clientIpForVerifyLimit({ headers: { "x-vercel-forwarded-for": "2001:db8::1, 10.1.2.3" } }), "2001:db8::1");
+    // A spoof cannot borrow a trusted entry placed after the client position.
+    assert.equal(limiter.clientIpForVerifyLimit({ headers: { "x-vercel-forwarded-for": "10.1.2.3, 203.0.113.90" } }), "10.1.2.3");
+    assert.equal(limiter.clientIpForVerifyLimit({ headers: { "x-vercel-forwarded-for": ", 203.0.113.90" } }), "unknown");
+    assert.equal(limiter.clientIpForVerifyLimit({ headers: { "x-vercel-forwarded-for": "" } }), "unknown");
+    // Limiting hashes the first entry, not the whole list.
+    const env = { SIPI_X402_PAY_TO_WALLET: PAYTO };
+    const req = { headers: { "x-vercel-forwarded-for": "203.0.113.91, 10.9.9.9" } };
+    for (let i = 0; i < VERIFY_FAIL_LIMIT; i++) await limiter.recordVerifyFail(req, { env });
+    assert.equal(await limiter.verifyFailLimitReached(req, { env }), true);
+    assert.equal(await limiter.verifyFailLimitReached({ headers: { "x-vercel-forwarded-for": "198.51.100.60, 10.9.9.9" } }, { env }), false);
   });
 });
 
@@ -2165,6 +2214,29 @@ for (const initialKv of [0, 7]) {
     });
   });
 }
+
+await check("fallback probe cleanup failures are logged for reconciliation", async () => {
+  await withPlatform("vercel", async () => {
+    const storage = newStorage("postgres");
+    storage.notAllowedNew = true;
+    storage.markerFailure = "cleanup";
+    const errors = [];
+    const original = console.error;
+    console.error = (...args) => { errors.push(args.map(String).join(" ")); };
+    let out;
+    try {
+      out = await call("http", "correct", { storage, env: fallbackEnv() });
+    } finally {
+      console.error = original;
+    }
+    assertNotCharged(out, "http");
+    assert.equal(verifications, 0);
+    assert.equal(settlements, 0);
+    const logs = errors.filter((e) => e.includes("reconciliation") && e.includes("cleanup failed"));
+    assert.ok(logs.some((e) => e.includes("delivered:" + fallbackKey())), JSON.stringify(errors));
+    assert.ok(logs.some((e) => e.includes("retained:" + fallbackKey())), JSON.stringify(errors));
+  });
+});
 
 console.log("settlement transfer proof: " + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

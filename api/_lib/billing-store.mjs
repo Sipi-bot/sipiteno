@@ -522,7 +522,12 @@ async function fallbackReservationAvailable(sql, pending, delivered, retained, p
     return false;
   };
   const probes = await Promise.allSettled([exists(delivered), exists(retained)]);
+  const probeMarkers = [...owned];
   const cleanup = await Promise.allSettled([...owned].map(remove));
+  const cleanupFailed = probeMarkers.filter((m, i) => cleanup[i] && cleanup[i].status === "rejected");
+  if (cleanupFailed.length) {
+    console.error("[replay-store] fallback probe cleanup failed for reconciliation: " + cleanupFailed.join(", "));
+  }
   const failure = [...probes, ...cleanup].find((r) => r.status === "rejected");
   if (failure) throw failure.reason;
   if (probes.some((r) => r.value === true)) {
@@ -540,12 +545,16 @@ export async function clearFallbackMarkers(env, progress, fetchImpl) {
   if (!owned || !owned.length) return;
   const sql = getSql(env, fetchImpl);
   if (!sql) return;
-  const results = await Promise.allSettled([...owned].map(async (marker) => {
+  const markers = [...owned];
+  const results = await Promise.allSettled(markers.map(async (marker) => {
     await sql`DELETE FROM public.billing_events WHERE event_id = ${marker}`;
     const i = owned.indexOf(marker);
     if (i >= 0) owned.splice(i, 1);
   }));
-  if (results.some((r) => r.status === "rejected")) console.error("[replay-store] fallback marker cleanup failed");
+  const failed = markers.filter((m, i) => results[i] && results[i].status === "rejected");
+  if (failed.length) {
+    console.error("[replay-store] fallback marker cleanup failed for reconciliation: " + failed.join(", "));
+  }
 }
 
 export async function reserveBillingEvent(env, event_id, fetchImpl, signal, progress = {}) {

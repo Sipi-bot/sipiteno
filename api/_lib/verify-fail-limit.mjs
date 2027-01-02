@@ -6,6 +6,8 @@ import { isIP } from "node:net";
 import { kvCreds } from "./billing-store.mjs";
 
 export const VERIFY_FAIL_LIMIT = 10;
+// Untrusted clients cannot be separated, so their shared bucket is looser.
+export const VERIFY_FAIL_LIMIT_UNKNOWN = 100;
 export const VERIFY_FAIL_WINDOW_SECONDS = 600;
 
 const memory = new Map();
@@ -17,21 +19,24 @@ function onVercel(env) {
 }
 
 // Only platform-provided addresses are trusted. On Vercel this is
-// x-vercel-forwarded-for, which Vercel sets and overwrites. Outside Vercel it
-// is the direct socket address. Client-controlled forwarding headers are ignored.
-// If no trusted IP is available, all such requests share the "unknown" bucket.
+// x-vercel-forwarded-for, which Vercel sets and overwrites; the first entry of
+// the comma list is the client. Outside Vercel it is the direct socket
+// address. Client-controlled forwarding headers are never trusted.
 export function clientIpForVerifyLimit(req, env = process.env) {
+  const vercel = onVercel(env);
   if (req && typeof req.verifyClientIp === "string" && req.verifyClientIp) {
     // Internal value forwarded by an MCP handler from its outer request.
     return isIP(req.verifyClientIp) ? req.verifyClientIp : "unknown";
   }
   const h = (req && req.headers) || {};
-  const value = onVercel(env)
-    ? h["x-vercel-forwarded-for"]
-    : req && req.socket && req.socket.remoteAddress;
+  const value = vercel ? h["x-vercel-forwarded-for"] : req && req.socket && req.socket.remoteAddress;
   if (typeof value !== "string") return "unknown";
-  const ip = value.trim();
+  const ip = vercel ? value.split(",")[0].trim() : value.trim();
   return isIP(ip) ? ip : "unknown";
+}
+
+function limitFor(req, env) {
+  return clientIpForVerifyLimit(req, env) === "unknown" ? VERIFY_FAIL_LIMIT_UNKNOWN : VERIFY_FAIL_LIMIT;
 }
 
 function ipHash(req, env) {
@@ -93,8 +98,9 @@ async function bounded(fn) {
 
 export async function verifyFailLimitReached(req, { env = process.env, fetch: fetchImpl = fetch } = {}) {
   if (!req) return false;
+  const limit = limitFor(req, env);
   const hash = ipHash(req, env);
-  if (memoryCount(hash) >= VERIFY_FAIL_LIMIT) return true;
+  if (memoryCount(hash) >= limit) return true;
   const creds = kvCreds(env);
   if (!creds) return false;
   try {
@@ -103,9 +109,9 @@ export async function verifyFailLimitReached(req, { env = process.env, fetch: fe
     const n = data.result == null ? 0 : Number(data.result);
     if (!Number.isFinite(n)) throw new Error("kv_invalid_response");
     if (n > 0) rememberKv(hash, n);
-    return Math.max(n, memoryCount(hash)) >= VERIFY_FAIL_LIMIT;
+    return Math.max(n, memoryCount(hash)) >= limit;
   } catch {
-    return memoryCount(hash) >= VERIFY_FAIL_LIMIT;
+    return memoryCount(hash) >= limit;
   }
 }
 
