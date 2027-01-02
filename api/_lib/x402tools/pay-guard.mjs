@@ -44,7 +44,7 @@ export const payGuardTool = {
   serviceName: "Sipiteno Pay Guard",
   tags: ["payments", "x402", "trust", "preflight", "agents", "bundle"],
   description:
-    "pay-guard: one safe-to-pay decision before your agent sends money to a paid API. Runs preflight (reads the live unpaid 402 challenge, never pays), trust-check (public signals: domain age, facilitator, directory presence) and a security.txt audit of the host internally, then returns one merged JSON with safe_to_pay true/false, the payment challenge terms and the part results. Your agent pays a stranger's API only after the guard says yes. Fail closed: if a part cannot answer you get an error and are not charged. $1.99 USDC on Base. Preview: /api/x402/pay-guard-preview (preflight part only).",
+    "pay-guard: one safe-to-pay decision before your agent sends money to a paid API. Runs preflight (reads the live unpaid 402 challenge, never pays), trust-check (domain age, facilitator, directory presence) and a security.txt audit internally, then returns one merged JSON with safe_to_pay true/false and the part results. Fail closed: if a part cannot answer you are not charged. $1.99 USDC on Base. Preview: /api/x402/pay-guard-preview (preflight part only).",
   params: {
     url: { description: "Paid endpoint URL to guard, e.g. https://seller.example/api/v1/tool" },
     max_usd: { description: "Optional price ceiling in USD; flags endpoints above it" },

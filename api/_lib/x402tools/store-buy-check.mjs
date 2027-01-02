@@ -46,7 +46,7 @@ export const storeBuyCheckTool = {
   serviceName: "Sipiteno Store Buy Check",
   tags: ["shopping", "checkout", "trust", "fraud", "agents", "bundle"],
   description:
-    "store-buy-check: one safe-to-buy verdict before your shopping agent pays a store. Runs six checkout policy answers from the store's own data (shipping, returns, contact), a checkout trust audit, a social-proof audit and domain trust internally, then returns one merged JSON with safe_to_buy true/false, the reasons that matter and the part results. A missing returns policy or fresh domain with no reviews shows up before the card is charged, not after. Fail closed: if a part cannot answer you get an error and are not charged. $2.99 USDC on Base. Preview: /api/x402/store-buy-check-preview (store policy answers only).",
+    "store-buy-check: one safe-to-buy verdict before your shopping agent pays a store. Runs six checkout policy answers from the store's own data (shipping, returns, contact), a checkout trust audit, a social-proof audit and domain trust internally, then returns one merged JSON with safe_to_buy true/false and the part results. Fail closed: if a part cannot answer you are not charged. $2.99 USDC on Base. Preview: /api/x402/store-buy-check-preview.",
   params: {
     url: { description: "Store URL, e.g. https://mudwtr.com/" },
   },

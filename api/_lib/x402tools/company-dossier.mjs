@@ -246,6 +246,19 @@ export const companyDossierTool = {
   },
   required: ["domain"],
   exampleQuery: { domain: "stripe.com" },
+  outputExample: {
+    domain: "stripe.com",
+    company_identity: { name: "Stripe", legal_name: "Stripe, Inc.", country: "US" },
+    legal_entity: null,
+    email_dns_infrastructure: { mx: true, spf: true, dmarc: "reject", provider: "google" },
+    domain_registration: { registrar: "MarkMonitor Inc.", created: "2010-01-25" },
+    tech_stack: ["cloudflare", "google-workspace", "react"],
+    agentic_readiness: { robots_txt: true, llms_txt: false, api_public_docs: true },
+    completeness_score: 0.82,
+    signal_groups_verified: 4,
+    gdpr_pii_excluded: true,
+    fetched_at: "2027-01-02T09:00:00.000Z",
+  },
   outputSchema: {
     type: "object",
     properties: {
