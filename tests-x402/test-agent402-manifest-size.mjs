@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Agent402 manifest size and consistency guard.
-// Checks the deployed discovery documents (dist/ by default with --dist, else public/):
+// Checks the deployed discovery documents. With --dist, checks dist/. Without arguments,
+// generates the same documents from public/ into a temporary directory and checks those.
 //  1. /.well-known/x402 and /openapi.json are valid JSON under 512 KiB (524288 bytes).
 //  2. The compact manifest keeps the x402 manifest format and lists exactly the routes of the
 //     full manifest (/.well-known/x402.json), with the same method and Base accepts amount,
@@ -10,10 +11,23 @@
 //     and keeps x-payment-info price for every paid operation.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { generate } from '../scripts/gen-agent402-discovery.mjs';
 
 const LIMIT = 512 * 1024;
 const PAY_TO = '0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2';
-const dir = process.argv.includes('--dist') ? 'dist' : (process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'public');
+function sourceOutput() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'agent402-discovery-'));
+  process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(tmp, '.well-known'), { recursive: true });
+  const repo = fileURLToPath(new URL('..', import.meta.url));
+  fs.copyFileSync(path.join(repo, 'public/.well-known/x402'), path.join(tmp, '.well-known/x402'));
+  fs.copyFileSync(path.join(repo, 'public/openapi.json'), path.join(tmp, 'openapi.json'));
+  generate(tmp);
+  return tmp;
+}
+const dir = process.argv.includes('--dist') ? 'dist' : (process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : sourceOutput());
 let failures = 0;
 const fail = (m) => { failures++; console.error('FAIL ' + m); };
 const ok = (m) => console.log('ok   ' + m);
