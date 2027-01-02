@@ -106,4 +106,24 @@ assert.ok(!routes.some(r => /^\/store-check(?:\/|\/index(?:\.html)?)?\/?$/.test(
 const middleware = read("../middleware.js");
 assert.ok(!/["']\/store-check/.test(middleware), "/store-check is not payment middleware");
 
+const fullName = "Store Check: what breaks first";
+assert.equal(body.split("<h1").length - 1, 1, "one H1");
+assert.equal(text(hero.match(/<h1 id="hero-title">([\s\S]*?)<\/h1>/)?.[1] ?? ""), fullName);
+assert.ok(visible.includes("<title>" + fullName + " | Sipiteno</title>"));
+assert.ok(visible.includes('<meta property="og:title" content="' + fullName + ' | Sipiteno">'));
+assert.ok(hero.includes('<p class="hero-question">Could parts of your store go silent without you noticing?</p>'));
+const shortDescription = "$19 hand-done check of one Shopify or WooCommerce store, report within 24 hours. If we find no material issue specific to your store, we refund your $19.";
+for (const [kind, value] of [
+  ["meta", visible.match(/<meta name="description" content="([^"]*)">/)?.[1]],
+  ["og", visible.match(/<meta property="og:description" content="([^"]*)">/)?.[1]],
+]) {
+  assert.ok(value, kind + " description");
+  assert.ok([...value].length <= 160, kind + " description length");
+  assert.equal(value, shortDescription, kind + " description text");
+  assert.ok(value.includes(refund), kind + " description keeps refund");
+}
+const aiReadLink = '<p class="small">Not a store? See <a class="free" href="/ai-read-check">AI Read Check</a></p>';
+assert.ok(final.includes(aiReadLink), "AI Read Check link in final section");
+assert.equal([...body.matchAll(/\/ai-read-check/g)].length, 1, "one AI Read Check link");
+
 console.log("Store Check page (" + root + "): all checks passed");

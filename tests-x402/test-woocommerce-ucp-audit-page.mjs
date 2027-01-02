@@ -84,6 +84,13 @@ assert.ok(!ctas.some(tag => /mailto:/i.test(tag)));
 assert.doesNotMatch(visible, /Email us to book the audit/);
 assert.doesNotMatch(visible, /Online checkout for the WooCommerce audit is not open yet/);
 assert.ok(visible.includes("Guarantee: if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions."));
+// Store Check cross-link directly above the EUR 149 audit CTA in the price card.
+{
+  const crossLink = "<p id=\"audit-guarantee\"><b class=\"g\">Guarantee: if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions.</b></p>\n<p class=\"small\">Not sure yet? Start with the <a class=\"free\" href=\"/store-check\">$19 Store Check</a></p>\n<a class=\"cta\" href=\"https://buy.stripe.com/4gM3cuax52d248e2fC0x22N\">Order the audit - EUR 149</a>";
+  assert.ok(html.includes(crossLink), "Store Check link must be directly above the unchanged EUR 149 audit CTA");
+  assert.equal(html.split('href="/store-check"').length - 1, 1, "one Store Check cross-link");
+}
+
 const sitemap = readFileSync(new URL(`../${root}/sitemap.xml`, import.meta.url), "utf8");
 assert.equal([...sitemap.matchAll(/<loc>https:\/\/sipiteno\.com\/woocommerce-agent-ready<\/loc>/g)].length, 1);
 console.log(`WooCommerce UCP audit page (${root}): all checks passed`);
