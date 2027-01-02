@@ -9,12 +9,19 @@
 // Preview at /api/x402/x402-ssl-expiry-verdict-preview.
 
 import tls from "node:tls";
+import dns from "node:dns";
+import net from "node:net";
+// SSRF guard (2 Jan 2027 API quality sweep): never open TLS to loopback/private/link-local addresses.
+import { isPrivateIp } from "../ssrf-guard.mjs";
 
 const WARN_DAYS = 14;
+export const TLS_PORTS = new Set([443, 8443, 465, 587, 993, 995, 636, 989, 990, 5061]);
 
-function probeTls(host, port, timeoutMs) {
+// address = the IP validated by DNS just before; the socket connects to it directly so the
+// name is never resolved a second time (DNS rebinding, QA #181 P1). SNI keeps the hostname.
+function probeTls(host, port, timeoutMs, address = host) {
   return new Promise((resolve) => {
-    const socket = tls.connect({ host, port, servername: host,
+    const socket = tls.connect({ host: address, port, servername: host,
       // Verification intentionally off: this tool's JOB is to report an expired,
       // self-signed or mis-issued certificate, which a verifying handshake would
       // abort before we can read. We never tunnel traffic through this socket -
@@ -89,14 +96,28 @@ export const sslExpiryVerdictTool = {
   validate(q) {
     const host = String(q?.host || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/:\d+$/, "");
     if (!host) return { ok: false, error: "HOST_REQUIRED", hint: "?host=api.example.com" };
-    if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$|^localhost$/.test(host)) return { ok: false, error: "HOST_INVALID", hint: "bare hostname, e.g. api.example.com" };
+    if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host)) return { ok: false, error: "HOST_INVALID", hint: "bare hostname, e.g. api.example.com" };
+    if (net.isIP(host) && isPrivateIp(host)) return { ok: false, error: "HOST_NOT_ALLOWED", hint: "public hosts only" };
+    if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".internal") || host.endsWith(".local")) return { ok: false, error: "HOST_NOT_ALLOWED", hint: "public hosts only" };
     const port = parseInt(q?.port, 10) || 443;
     if (port < 1 || port > 65535) return { ok: false, error: "PORT_INVALID" };
+    // Only well-known TLS ports (QA #181 P2): no arbitrary-port probing of public hosts.
+    if (!TLS_PORTS.has(port)) return { ok: false, error: "PORT_NOT_ALLOWED", hint: `TLS ports only: ${[...TLS_PORTS].join(", ")}` };
     return { ok: true, value: { host, port } };
   },
   async run(v) {
     const now = Date.now();
-    const res = await probeTls(v.host, v.port, 10000);
+    let pinnedAddress = v.host;
+    try {
+      const addrs = net.isIP(v.host) ? [{ address: v.host }] : await dns.promises.lookup(v.host, { all: true, verbatim: true });
+      pinnedAddress = String(addrs[0] && addrs[0].address || "");
+      if (!addrs.length || addrs.some((a) => isPrivateIp(a.address))) {
+        return { ok: false, status: 400, error: "host_not_allowed", note: "no payment was taken", hint: "public hosts only" };
+      }
+    } catch {
+      return { ok: false, status: 502, error: "dns_failure", note: "no payment was taken", hint: "host did not resolve" };
+    }
+    const res = await probeTls(v.host, v.port, 10000, pinnedAddress);
     if (!res.ok) {
       return { ok: false, status: 502, error: res.error, note: "no payment was taken", hint: "handshake failed - host down, no TLS on that port, or timeout" };
     }

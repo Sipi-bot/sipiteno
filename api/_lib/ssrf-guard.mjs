@@ -3,6 +3,9 @@
 // every resolved IP (initial + each redirect hop, IPv4+IPv6) must be public.
 import net from "node:net";
 import dns from "node:dns";
+import http from "node:http";
+import https from "node:https";
+import { Readable } from "node:stream";
 
 // Bound DNS resolution so a hanging resolver cannot hold a paid request (or an
 // MCP batch that already settled an earlier item) past the function limit.
@@ -110,6 +113,9 @@ function isPrivateIpv6(ip) {
   }
   // NAT64 local-use 64:ff9b:1::/48
   if (a === 0x64 && b === 0xff9b && c === 1) return true;
+  // 6to4 2002::/16 and Teredo 2001:0::/32 can embed private IPv4 (QA #181 P2, 2 Jan 2027).
+  if (a === 0x2002) return true;
+  if (a === 0x2001 && b === 0) return true;
   return false;
 }
 
@@ -168,9 +174,93 @@ function isTimeoutError(e) {
 }
 
 // fetch with per-hop validation; redirect: "manual" so a 302 to localhost cannot slip through.
+// DNS pinning (QA #181 P1, 2 Jan 2027): the hostname is resolved ONCE per hop, every answer is
+// validated, and the socket connects only to that validated address (custom lookup), so a
+// rebinding name cannot answer public for the check and private for the connection.
+// Host header, TLS SNI and certificate checks keep the original hostname.
+const NATIVE_FETCH = globalThis.fetch;
+let guardTestTransport = null;
+// Test hook: replaces the pinned socket transport (never DNS/URL validation). Unset in production.
+export function setGuardedFetchTransportForTests(fn) { guardTestTransport = typeof fn === "function" ? fn : null; }
+function pinnedLookupFor(address) {
+  const family = net.isIP(address) || 4;
+  return function lookup(_hostname, options, callback) {
+    if (typeof options === "function") { callback = options; options = {}; }
+    if (options && options.all) callback(null, [{ address, family }]);
+    else callback(null, address, family);
+  };
+}
+function headersToObject(h) {
+  const out = {};
+  if (!h) return out;
+  if (typeof h.forEach === "function" && typeof h.append === "function") h.forEach((v, k) => { out[k] = v; });
+  else if (Array.isArray(h)) for (const [k, v] of h) out[k] = v;
+  else Object.assign(out, h);
+  return out;
+}
+async function bodyToBuffer(body) {
+  if (body == null) return null;
+  if (typeof body === "string") return Buffer.from(body);
+  if (Buffer.isBuffer(body)) return body;
+  if (body instanceof Uint8Array) return Buffer.from(body);
+  if (body instanceof ArrayBuffer) return Buffer.from(body);
+  if (typeof body === "object" && typeof body.getReader !== "function" && typeof body.toString === "function" && body.constructor && body.constructor.name === "URLSearchParams") return Buffer.from(body.toString());
+  return Buffer.from(await new Response(body).arrayBuffer());
+}
+async function resolvePinnedAddress(clean, lookup) {
+  const u = new URL(clean);
+  const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (net.isIP(host)) return host;
+  let addrs;
+  try {
+    const found = await withDnsTimeout(Promise.resolve().then(() => lookup(host, { all: true, verbatim: true })), DNS_TIMEOUT_MS);
+    addrs = (found || []).map((x) => x.address || x);
+  } catch {
+    throw new Error("dns_failure");
+  }
+  if (!addrs.length) throw new Error("dns_failure");
+  if (addrs.some(isPrivateIp)) throw hostNotAllowedError("host_not_allowed");
+  return String(addrs[0]);
+}
+async function pinnedRequest(clean, init, address) {
+  const u = new URL(clean);
+  const lib = u.protocol === "http:" ? http : https;
+  const hostname = u.hostname.replace(/^\[|\]$/g, "");
+  const method = String(init.method || "GET").toUpperCase();
+  const payload = await bodyToBuffer(init.body);
+  return new Promise((resolve, reject) => {
+    const req = lib.request({
+      protocol: u.protocol,
+      hostname,
+      port: u.port || (u.protocol === "http:" ? 80 : 443),
+      path: u.pathname + u.search,
+      method,
+      headers: headersToObject(init.headers),
+      lookup: pinnedLookupFor(address),
+      agent: false,
+      ...(net.isIP(hostname) ? {} : { servername: hostname }),
+      signal: init.signal,
+    }, (res) => {
+      const status = res.statusCode || 502;
+      const noBody = method === "HEAD" || status === 204 || status === 205 || status === 304;
+      if (noBody) res.resume();
+      const headers = new Headers();
+      for (const [k, v] of Object.entries(res.headers || {})) {
+        if (v == null) continue;
+        if (Array.isArray(v)) for (const x of v) headers.append(k, String(x));
+        else headers.set(k, String(v));
+      }
+      try { resolve(new Response(noBody ? null : Readable.toWeb(res), { status, statusText: res.statusMessage || "", headers })); }
+      catch (e) { reject(e); }
+    });
+    req.on("error", reject);
+    if (payload) req.end(payload); else req.end();
+  });
+}
 export async function guardedFetch(rawUrl, init = {}, { maxRedirects = 4, deadlineMs = UPSTREAM_DEADLINE_MS, lookup } = {}) {
   deadlineMs = Math.min(Number(deadlineMs) || UPSTREAM_DEADLINE_MS, UPSTREAM_DEADLINE_MS);
   const started = Date.now();
+  const lk = lookup || dns.promises.lookup;
   let current = String(rawUrl);
   for (let hop = 0; hop <= maxRedirects; hop++) {
     const remaining = deadlineMs - (Date.now() - started);
@@ -179,10 +269,15 @@ export async function guardedFetch(rawUrl, init = {}, { maxRedirects = 4, deadli
       err.status = 424;
       throw err;
     }
-    const clean = await assertPublicHttpUrl(current, lookup || dns.promises.lookup);
+    const clean = await assertPublicHttpUrl(current, lk);
+    // Pin to the address validated for this hop (second resolution, same validator, mixed answers refused).
+    const address = await resolvePinnedAddress(clean, lk);
     let res;
     try {
-      res = await fetch(clean, { ...withDeadline(init, remaining), redirect: "manual" });
+      const opts = { ...withDeadline(init, remaining), redirect: "manual" };
+      if (guardTestTransport) res = await guardTestTransport(clean, opts, address);
+      else if (globalThis.fetch !== NATIVE_FETCH) res = await fetch(clean, opts); // test double replaced fetch
+      else res = await pinnedRequest(clean, opts, address);
     } catch (e) {
       if (isTimeoutError(e)) {
         const err = new Error("upstream_timeout");
