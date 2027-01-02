@@ -199,6 +199,9 @@ function lastmodFor(urlPath) {
 
   // Unmapped clusters (vs/, for/, alternatives-to/, glossary/{term}, learn/,
   // dream100, expansion-system, free, affiliates, etc.)
+  if (path === '/woocommerce-agent-ready') {
+    return gitDate('public/woocommerce-agent-ready/index.html') || gitDate(FALLBACK_FILE);
+  }
   return gitDate(FALLBACK_FILE);
 }
 
