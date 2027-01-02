@@ -18,7 +18,7 @@
 <script src="/utm.js"></script>
 <script src="/posthog-static.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Agent Store Checker","url":"https://sipiteno.com/free/ai-agent-store-checker","description":"Free instant check of what AI shopping agents hear when they ask your Shopify store pre-purchase questions.","isPartOf":{"@type":"WebSite","name":"Sipiteno","url":"https://sipiteno.com"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this checker really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No signup, no credit card. It runs two live questions against your store's public agent endpoint, the same one ChatGPT, Gemini and Copilot query."}},{"@type":"Question","name":"What happens if my store is not ready?","acceptedAnswer":{"@type":"Answer","text":"You get the exact questions agents cannot answer. Most stores fix this in 20 minutes by publishing facts in Shopify's Knowledge Base (Sales channels > Agentic > Knowledge base). For the full 12-point picture, Sipiteno offers a written EUR 149 audit with a 5 business day report."}},{"@type":"Question","name":"Where do the answers come from?","acceptedAnswer":{"@type":"Answer","text":"Directly from your store's public Storefront MCP endpoint (store-domain/api/mcp) - the same source AI shopping assistants query. Nothing is invented; you see the raw answers."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this checker really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No signup, no credit card. It runs two live questions against your store's public agent endpoint, the same one ChatGPT, Gemini and Copilot query."}},{"@type":"Question","name":"What happens if my store is not ready?","acceptedAnswer":{"@type":"Answer","text":"You get the exact questions agents cannot answer. Most stores fix this in 20 minutes by publishing facts in Shopify's Knowledge Base (Sales channels > Agentic > Knowledge base). For the full 14-point picture, Sipiteno offers a written EUR 149 audit with a 5 business day report."}},{"@type":"Question","name":"Where do the answers come from?","acceptedAnswer":{"@type":"Answer","text":"Directly from your store's public Storefront MCP endpoint (store-domain/api/mcp) - the same source AI shopping assistants query. Nothing is invented; you see the raw answers."}}]}</script>
 <style>
 :root{color-scheme:dark}
 body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0a1220;color:#e2e8f0;line-height:1.6}
@@ -74,7 +74,7 @@ details summary{cursor:pointer;color:#38bdf8}
 <div class="card faq">
 <h2>What if answers are missing?</h2>
 <p>The fix is free: in Shopify admin, open <strong>Sales channels → Agentic → Knowledge base</strong>, add your shipping cutoff, processing time, and return window as explicit facts, review them and publish. Facts that Shopify generates from your storefront stay unpublished until you publish them (Shopify Help Center).</p>
-<p>For the full 12-point picture (pricing facts, gift services, shipping zones, agent-ready titles and more, with a written report in 5 business days), see the <a href="https://sipiteno.com/shopify-agent-ready" style="color:#38bdf8">Shopify AI Agent-Readiness Audit</a>. To have the fixes implemented on production, see the <a href="/sprint" style="color:#38bdf8">$1,500 pay-on-proof sprint</a>.</p>
+<p>For the full 14-point picture (pricing facts, gift services, shipping zones, agent-ready titles and more, with a written report in 5 business days), see the <a href="https://sipiteno.com/shopify-agent-ready" style="color:#38bdf8">Shopify AI Agent-Readiness Audit</a>. To have the fixes implemented on production, see the <a href="/sprint" style="color:#38bdf8">$1,500 pay-on-proof sprint</a>.</p>
 </div>
 
 <div class="card" id="checklist">
@@ -133,9 +133,9 @@ btn.addEventListener('click',async()=>{
       // added below is constant strings - user data above is already esc()'d
       const st='AI shopping agents asked my store the pre-purchase questions. Score: '+j.score+'/2 ('+j.verdict_label+'). Test your store free: sipiteno.com/free/ai-agent-store-checker';
       if(j.score<2)html+='<div class="row" style="margin-top:18px">'+
-        '<a class="cta" style="margin:0 8px 8px 0" href="https://buy.stripe.com/7sYdR8cFd4ladIO9I40x21c">Express Scan all 12 points - EUR 49</a>'+
+        '<a class="cta" style="margin:0 8px 8px 0" href="https://buy.stripe.com/7sYdR8cFd4ladIO9I40x21c">Express Scan - EUR 49</a>'+
         '<a class="cta" style="margin:0;background:none;border:1px solid #334155;color:#e2e8f0" href="https://buy.stripe.com/00w7sKcFdaJy8ou2fC0x21b">$29 checklist</a>'+
-        '</div><p class="muted">Full written report EUR 149: <a href="https://sipiteno.com/shopify-agent-ready" style="color:#38bdf8">details</a>.</p>';
+        '</div><p class="muted">Express Scan: the checks from the audit, pass/fail per check, in 24h, without the rewrites or fix list. PayPal Store Sync eligibility and ChatGPT Business Hub are included only in the EUR 149 audit.</p><p class="muted">Full written report EUR 149: <a href="https://sipiteno.com/shopify-agent-ready" style="color:#38bdf8">details</a>.</p>';
       html+='<p style="margin-top:18px"><button type="button" id="sharecopy" style="background:none;border:1px solid #334155;color:#e2e8f0;padding:10px 18px;font-size:.9rem;border-radius:10px;cursor:pointer">Copy share text</button> <span class="muted" id="sharehint">one click, then paste it on X</span></p>';
       out.innerHTML=html;
       const sbtn=document.getElementById('sharecopy');
