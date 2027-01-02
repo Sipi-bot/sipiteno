@@ -1,6 +1,6 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
 import { configuredPayTo } from "./pay-to.mjs";
-import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered, retainBillingEvent, isQueryNotAllowedError, logReservationFallback } from "./billing-store.mjs";
+import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered, retainBillingEvent, isQueryNotAllowedError, logReservationFallback, clearFallbackMarkers } from "./billing-store.mjs";
 import { verifyFailLimitReached, recordVerifyFail, VERIFY_FAIL_WINDOW_SECONDS } from "./verify-fail-limit.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 import { recoverTypedDataAddress } from "viem";
@@ -363,6 +363,9 @@ export async function reserveReplaySlot({ payload, requirements, env = process.e
     console.error("[replay-store] reserve failed: " + code);
     // The insert may have committed even though the response was lost. Delete it.
     // A failed cleanup query means this request observed another reservation.
+    if (progress.fallbackMarkers && progress.fallbackMarkers.length) {
+      try { await within(() => clearFallbackMarkers(env, progress, fetchImpl), RELEASE_TIMEOUT_MS); } catch {}
+    }
     if (billingStoreKind(env) !== "postgres" || progress.mayHaveInserted) {
       await releaseReplaySlot({ state: "reserved", key }, env, fetchImpl);
     }
@@ -373,16 +376,20 @@ export async function reserveReplaySlot({ payload, requirements, env = process.e
 // Mark the reservation as settling before any charge can occur.
 export async function beginReplaySettlement(reservation, env = process.env, fetchImpl = fetch) {
   if (!reservation || reservation.state !== "reserved" || !reservation.key) return true;
+  const previouslyOwned = reservation.retentionOwned === true;
   reservation.retentionAttempted = true;
   try {
     const retained = await within((signal) => retainBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
     if (!retained) throw new Error("replay_retention_failed");
+    reservation.retentionOwned = true;
     reservation.persistenceReady = true;
     return true;
   } catch (error) {
     // If the retained write is itself an unregistered query, keep
     // uncertain-settle safety another way: the existing pending row stays and
     // release is refused once settlement starts. Generic errors still fail closed.
+    // Without a confirmed insert, the retained marker may belong to another request.
+    if (!previouslyOwned) reservation.preserveRetained = true;
     if (isQueryNotAllowedError(error)) {
       logReservationFallback();
       // The pending row remains; release is refused once settlement starts.
@@ -406,7 +413,7 @@ export async function releaseReplaySlot(reservation, env = process.env, fetchImp
   if (reservation.settlementStarted && !reservation.definiteFailure) return;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      await within((signal) => releaseBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal, Boolean(reservation.retentionAttempted)), RELEASE_TIMEOUT_MS);
+      await within((signal) => releaseBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal, reservation.preserveRetained ? "preserve" : Boolean(reservation.retentionAttempted)), RELEASE_TIMEOUT_MS);
       reservation.state = "released";
       return;
     } catch {

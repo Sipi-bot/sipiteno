@@ -503,6 +503,51 @@ export function logReservationFallback() {
   console.error("[replay-store] reservation queries unregistered (42501 query_not_allowed); using legacy reservation fallback");
 }
 
+// The base registration has no SELECT on billing_events. The registered
+// INSERT ... ON CONFLICT DO NOTHING RETURNING tells whether a marker exists.
+// A marker created by this probe is temporary and is the only marker removed.
+async function fallbackReservationAvailable(sql, pending, delivered, retained, progress) {
+  const owned = progress.fallbackMarkers = [];
+  const remove = async (marker) => {
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${marker}`;
+    const i = owned.indexOf(marker);
+    if (i >= 0) owned.splice(i, 1);
+  };
+  const exists = async (marker) => {
+    const rows = await sql`INSERT INTO public.billing_events (event_id) VALUES (${marker}) ON CONFLICT (event_id) DO NOTHING RETURNING event_id`;
+    if (!Array.isArray(rows)) throw new Error("supabase_sql_invalid_response");
+    if (rows.length === 0) return true;
+    if (rows.length !== 1 || !rows[0] || rows[0].event_id !== marker) throw new Error("supabase_sql_invalid_response");
+    owned.push(marker);
+    return false;
+  };
+  const probes = await Promise.allSettled([exists(delivered), exists(retained)]);
+  const cleanup = await Promise.allSettled([...owned].map(remove));
+  const failure = [...probes, ...cleanup].find((r) => r.status === "rejected");
+  if (failure) throw failure.reason;
+  if (probes.some((r) => r.value === true)) {
+    // Only this request's pending row is removed. Existing markers stay.
+    progress.mayHaveInserted = false;
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${pending}`;
+    return false;
+  }
+  return true;
+}
+
+// After a reservation timeout, remove only temporary markers this request created.
+export async function clearFallbackMarkers(env, progress, fetchImpl) {
+  const owned = progress && progress.fallbackMarkers;
+  if (!owned || !owned.length) return;
+  const sql = getSql(env, fetchImpl);
+  if (!sql) return;
+  const results = await Promise.allSettled([...owned].map(async (marker) => {
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${marker}`;
+    const i = owned.indexOf(marker);
+    if (i >= 0) owned.splice(i, 1);
+  }));
+  if (results.some((r) => r.status === "rejected")) console.error("[replay-store] fallback marker cleanup failed");
+}
+
 export async function reserveBillingEvent(env, event_id, fetchImpl, signal, progress = {}) {
   const sql = getSql(env, fetchImpl);
   if (sql) {
@@ -534,9 +579,8 @@ export async function reserveBillingEvent(env, event_id, fetchImpl, signal, prog
     } catch (e) {
       if (!isQueryNotAllowedError(e)) throw e;
       logReservationFallback();
-      // Fallback skips only the delivered/retained check and the stale cleanup.
       inserted = await legacyInsert();
-      if (inserted) return true;
+      if (inserted) return await fallbackReservationAvailable(sql, pending, delivered, retained, progress);
       progress.mayHaveInserted = false;
       return false;
     }
@@ -584,11 +628,13 @@ export async function releaseBillingEvent(env, event_id, fetchImpl, signal, reta
   const sql = getSql(env, fetchImpl);
   if (sql) {
     await sql`DELETE FROM public.billing_events WHERE event_id = ${"pending:" + event_id}`;
-    if (retained) await sql`DELETE FROM public.billing_events WHERE event_id = ${"retained:" + event_id}`;
+    if (retained && retained !== "preserve") await sql`DELETE FROM public.billing_events WHERE event_id = ${"retained:" + event_id}`;
     return;
   }
   const creds = kvCreds(env);
   if (!creds) return;
+  // KV stores the reservation and its settlement state in the same key.
+  if (retained === "preserve") return;
   await kvCall(creds, fetchImpl || fetch, ["DEL", "sipi:bill:evt:" + event_id], signal);
 }
 

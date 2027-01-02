@@ -2,6 +2,7 @@
 // ECDSA recovery cannot verify. KV is shared across instances; memory is a
 // bounded best-effort fallback when KV is unavailable or not configured.
 import crypto from "node:crypto";
+import { isIP } from "node:net";
 import { kvCreds } from "./billing-store.mjs";
 
 export const VERIFY_FAIL_LIMIT = 10;
@@ -9,15 +10,32 @@ export const VERIFY_FAIL_WINDOW_SECONDS = 600;
 
 const memory = new Map();
 
-export function clientIpForVerifyLimit(req) {
-  if (req && typeof req.verifyClientIp === "string" && req.verifyClientIp) return req.verifyClientIp;
-  const h = (req && req.headers) || {};
-  const value = h["x-vercel-forwarded-for"] || h["x-forwarded-for"] || h["x-real-ip"] || (req && req.socket && req.socket.remoteAddress) || "";
-  return String(value).split(",")[0].trim().slice(0, 100) || "unknown";
+function onVercel(env) {
+  return [process.env, env].some((e) => Boolean(e && (
+    e.VERCEL === "1" || e.VERCEL === 1 || e.VERCEL === true || e.VERCEL_ENV
+  )));
 }
 
-function ipHash(req) {
-  return crypto.createHash("sha256").update("verify-fail:" + clientIpForVerifyLimit(req)).digest("hex");
+// Only platform-provided addresses are trusted. On Vercel this is
+// x-vercel-forwarded-for, which Vercel sets and overwrites. Outside Vercel it
+// is the direct socket address. Client-controlled forwarding headers are ignored.
+// If no trusted IP is available, all such requests share the "unknown" bucket.
+export function clientIpForVerifyLimit(req, env = process.env) {
+  if (req && typeof req.verifyClientIp === "string" && req.verifyClientIp) {
+    // Internal value forwarded by an MCP handler from its outer request.
+    return isIP(req.verifyClientIp) ? req.verifyClientIp : "unknown";
+  }
+  const h = (req && req.headers) || {};
+  const value = onVercel(env)
+    ? h["x-vercel-forwarded-for"]
+    : req && req.socket && req.socket.remoteAddress;
+  if (typeof value !== "string") return "unknown";
+  const ip = value.trim();
+  return isIP(ip) ? ip : "unknown";
+}
+
+function ipHash(req, env) {
+  return crypto.createHash("sha256").update("verify-fail:" + clientIpForVerifyLimit(req, env)).digest("hex");
 }
 
 function memoryCount(hash) {
@@ -30,14 +48,23 @@ function memoryCount(hash) {
   return entry.count;
 }
 
-function recordMemory(hash) {
-  const count = memoryCount(hash);
-  if (count > 0) {
-    memory.get(hash).count++;
+function setMemory(hash, count) {
+  const entry = memory.get(hash);
+  if (entry && entry.expires > Date.now()) {
+    entry.count = count;
     return;
   }
-  memory.set(hash, { count: 1, expires: Date.now() + VERIFY_FAIL_WINDOW_SECONDS * 1000 });
+  memory.set(hash, { count, expires: Date.now() + VERIFY_FAIL_WINDOW_SECONDS * 1000 });
   while (memory.size > 5000) memory.delete(memory.keys().next().value);
+}
+
+function recordMemory(hash) {
+  setMemory(hash, memoryCount(hash) + 1);
+}
+
+// Keep local knowledge of successful KV counts so a later failed write adds to it.
+function rememberKv(hash, count) {
+  setMemory(hash, Math.max(memoryCount(hash), count));
 }
 
 async function kvFetch(creds, fetchImpl, body, pipeline = false) {
@@ -66,7 +93,7 @@ async function bounded(fn) {
 
 export async function verifyFailLimitReached(req, { env = process.env, fetch: fetchImpl = fetch } = {}) {
   if (!req) return false;
-  const hash = ipHash(req);
+  const hash = ipHash(req, env);
   if (memoryCount(hash) >= VERIFY_FAIL_LIMIT) return true;
   const creds = kvCreds(env);
   if (!creds) return false;
@@ -75,7 +102,8 @@ export async function verifyFailLimitReached(req, { env = process.env, fetch: fe
     if (!data || data.error) throw new Error("kv_unavailable");
     const n = data.result == null ? 0 : Number(data.result);
     if (!Number.isFinite(n)) throw new Error("kv_invalid_response");
-    return n >= VERIFY_FAIL_LIMIT;
+    if (n > 0) rememberKv(hash, n);
+    return Math.max(n, memoryCount(hash)) >= VERIFY_FAIL_LIMIT;
   } catch {
     return memoryCount(hash) >= VERIFY_FAIL_LIMIT;
   }
@@ -83,7 +111,7 @@ export async function verifyFailLimitReached(req, { env = process.env, fetch: fe
 
 export async function recordVerifyFail(req, { env = process.env, fetch: fetchImpl = fetch } = {}) {
   if (!req) return;
-  const hash = ipHash(req);
+  const hash = ipHash(req, env);
   const creds = kvCreds(env);
   if (creds) {
     try {
@@ -95,6 +123,7 @@ export async function recordVerifyFail(req, { env = process.env, fetch: fetchImp
       ], true));
       if (!Array.isArray(data) || data.length !== 2 || data.some((d) => !d || d.error)
           || !Number.isInteger(data[1].result)) throw new Error("kv_unavailable");
+      rememberKv(hash, data[1].result);
       return;
     } catch {
       // Use the in-memory counter below.
