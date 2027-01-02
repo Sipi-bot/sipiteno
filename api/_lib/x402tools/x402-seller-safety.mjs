@@ -8,7 +8,7 @@ import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // safe (no red flags), acceptable (one minor signal, cap exposure),
 // risky (hard flag: payTo swap, high risk_level, deep price escalation, or
 // listing near the 30-day offline delist wall), not_listed, source_unavailable.
-// $0.002 on Base. Preview at /api/x402/x402-seller-safety-preview.
+// $0.05 on Base. Preview at /api/x402/x402-seller-safety-preview.
 
 const API = "https://x402-list.com/api/v1";
 const UA = "sipiteno-seller-safety/1.0 (attribution: x402-list.com, CC BY 4.0)";
@@ -83,12 +83,12 @@ export const sellerSafetyTool = {
   slug: "x402-seller-safety",
   path: "/api/x402/x402-seller-safety",
   method: "GET",
-  priceAtomic: 2000,
-  priceLabel: "0.002",
+  priceAtomic: 50000,
+  priceLabel: "0.05",
   serviceName: "Sipiteno Seller Safety",
   tags: ["security", "trust", "ai-agents"],
   description:
-    "x402-seller-safety: one-call composite verdict before your agent pays a new x402 seller. Combines payTo-change history (rug signal), delist-risk clock (30-day offline wall) and price-drift record into safe / acceptable / risky with the exact red flags. Send url or slug, optional days_back 7-90. $0.002 on Base.",
+    "x402-seller-safety: one-call composite verdict before your agent pays a new x402 seller. Combines payTo-change history (rug signal), delist-risk clock (30-day offline wall) and price-drift record into safe / acceptable / risky with the exact red flags. Send url or slug, optional days_back 7-90. $0.05 on Base.",
   params: {
     url: { description: "seller origin or endpoint URL, e.g. https://seller.example.com - or use slug" },
     slug: { description: "x402-list.com service slug, e.g. sipiteno-agent-pre-checks" },
