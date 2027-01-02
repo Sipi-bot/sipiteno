@@ -242,12 +242,17 @@ function createPostgresStore(env, fetchImpl) {
   };
 }
 
-async function kvCall(creds, fetchImpl, command) {
+function combineSignals(a, b) {
+  if (a && b) return typeof AbortSignal.any === "function" ? AbortSignal.any([a, b]) : a;
+  return a || b || undefined;
+}
+
+async function kvCall(creds, fetchImpl, command, signal) {
   const res = await fetchImpl(creds.url, {
     method: "POST",
     headers: { Authorization: "Bearer " + creds.token, "Content-Type": "application/json" },
     body: JSON.stringify(command),
-    signal: AbortSignal.timeout(4000),
+    signal: combineSignals(signal, AbortSignal.timeout(4000)),
   });
   if (!res || res.ok === false) throw new Error("kv_http_" + (res && res.status || "unavailable"));
   const json = await res.json();
@@ -473,4 +478,204 @@ export function getBillingStore(env = process.env, deps = {}) {
   if (getSql(env)) return createPostgresStore(env, deps.postgresFetch);
   if (kvCreds(env)) return createKvStore(env, deps.fetch || fetch);
   return null;
+}
+
+// Replay reservation uses the existing billing_events table; only query registrations are new.
+// KV: "pending" has a short expiry; before settlement it becomes "settling" without expiry.
+// Postgres: pending:<key> is the reservation, retained:<key> is written before settlement,
+// and delivered:<key> is written on delivery.
+export const PENDING_TTL_SECONDS = 120;
+export const DELIVERED_TTL_SECONDS = 604800;
+
+// The RPC raises 'query_not_allowed' (unregistered query) and 'forbidden' (bad
+// key) with the SAME errcode 42501. Only query_not_allowed means the
+// 20270102 query registration has not been applied yet; it must never be
+// confused with a generic outage (which fails closed) or a forbidden key.
+export function isQueryNotAllowedError(e) {
+  return Boolean(e && typeof e === "object" && e.queryNotAllowed === true);
+}
+
+let loggedReservationFallback = false;
+
+export function logReservationFallback() {
+  if (loggedReservationFallback) return;
+  loggedReservationFallback = true;
+  console.error("[replay-store] reservation queries unregistered (42501 query_not_allowed); using legacy reservation fallback");
+}
+
+// The base registration has no SELECT on billing_events. The registered
+// INSERT ... ON CONFLICT DO NOTHING RETURNING tells whether a marker exists.
+// A marker created by this probe is temporary and is the only marker removed.
+async function fallbackReservationAvailable(sql, pending, delivered, retained, progress) {
+  const owned = progress.fallbackMarkers = [];
+  const remove = async (marker) => {
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${marker}`;
+    const i = owned.indexOf(marker);
+    if (i >= 0) owned.splice(i, 1);
+  };
+  const exists = async (marker) => {
+    const rows = await sql`INSERT INTO public.billing_events (event_id) VALUES (${marker}) ON CONFLICT (event_id) DO NOTHING RETURNING event_id`;
+    if (!Array.isArray(rows)) throw new Error("supabase_sql_invalid_response");
+    if (rows.length === 0) return true;
+    if (rows.length !== 1 || !rows[0] || rows[0].event_id !== marker) throw new Error("supabase_sql_invalid_response");
+    owned.push(marker);
+    return false;
+  };
+  const probes = await Promise.allSettled([exists(delivered), exists(retained)]);
+  const probeMarkers = [...owned];
+  const cleanup = await Promise.allSettled([...owned].map(remove));
+  const cleanupFailed = probeMarkers.filter((m, i) => cleanup[i] && cleanup[i].status === "rejected");
+  if (cleanupFailed.length) {
+    console.error("[replay-store] fallback probe cleanup failed for reconciliation: " + cleanupFailed.join(", "));
+  }
+  const failure = [...probes, ...cleanup].find((r) => r.status === "rejected");
+  if (failure) throw failure.reason;
+  if (probes.some((r) => r.value === true)) {
+    // Only this request's pending row is removed. Existing markers stay.
+    progress.mayHaveInserted = false;
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${pending}`;
+    return false;
+  }
+  return true;
+}
+
+// After a reservation timeout, remove only temporary markers this request created.
+export async function clearFallbackMarkers(env, progress, fetchImpl) {
+  const owned = progress && progress.fallbackMarkers;
+  if (!owned || !owned.length) return;
+  const sql = getSql(env, fetchImpl);
+  if (!sql) return;
+  const markers = [...owned];
+  const results = await Promise.allSettled(markers.map(async (marker) => {
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${marker}`;
+    const i = owned.indexOf(marker);
+    if (i >= 0) owned.splice(i, 1);
+  }));
+  const failed = markers.filter((m, i) => results[i] && results[i].status === "rejected");
+  if (failed.length) {
+    console.error("[replay-store] fallback marker cleanup failed for reconciliation: " + failed.join(", "));
+  }
+}
+
+export async function reserveBillingEvent(env, event_id, fetchImpl, signal, progress = {}) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const pending = "pending:" + event_id;
+    const delivered = "delivered:" + event_id;
+    const retained = "retained:" + event_id;
+    const insert = async () => {
+      try {
+        const rows = await sql`INSERT INTO public.billing_events (event_id) SELECT ${pending} WHERE NOT EXISTS (SELECT 1 FROM public.billing_events WHERE event_id IN (${delivered}, ${retained})) ON CONFLICT (event_id) DO NOTHING RETURNING event_id`;
+        if (!Array.isArray(rows)) throw new Error("supabase_sql_invalid_response");
+        return Boolean(rows[0]);
+      } catch (e) {
+        if (e && typeof e === "object") e.replayInsertUncertain = true;
+        throw e;
+      }
+    };
+    // Legacy insert: the only billing_events write registered by the base
+    // migration. If the 20270102 registration is missing, the new INSERT..SELECT
+    // raises query_not_allowed and this plain insert keeps paid calls alive.
+    const legacyInsert = async () => {
+      const rows = await sql`INSERT INTO public.billing_events (event_id) VALUES (${pending}) ON CONFLICT (event_id) DO NOTHING RETURNING event_id`;
+      if (!Array.isArray(rows)) throw new Error("supabase_sql_invalid_response");
+      return Boolean(rows[0]);
+    };
+    progress.mayHaveInserted = true;
+    let inserted;
+    try {
+      inserted = await insert();
+    } catch (e) {
+      if (!isQueryNotAllowedError(e)) throw e;
+      logReservationFallback();
+      inserted = await legacyInsert();
+      if (inserted) return await fallbackReservationAvailable(sql, pending, delivered, retained, progress);
+      progress.mayHaveInserted = false;
+      return false;
+    }
+    if (inserted) return true;
+    progress.mayHaveInserted = false;
+    let removed;
+    try {
+      removed = await sql`DELETE FROM public.billing_events WHERE event_id = ${pending} AND processed_at < now() - interval '5 minutes' AND NOT EXISTS (SELECT 1 FROM public.billing_events WHERE event_id IN (${delivered}, ${retained})) RETURNING event_id`;
+    } catch (e) {
+      if (!isQueryNotAllowedError(e)) throw e;
+      // The existing pending row still blocks this payment.
+      logReservationFallback();
+      return false;
+    }
+    if (!Array.isArray(removed)) throw new Error("supabase_sql_invalid_response");
+    if (!removed.length) return false;
+    progress.mayHaveInserted = true;
+    return await insert();
+  }
+  const creds = kvCreds(env);
+  if (!creds) throw new Error("replay_store_unavailable");
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "pending", "NX", "EX", PENDING_TTL_SECONDS], signal);
+  if (r == null) return false;
+  if (r !== "OK") throw new Error("kv_invalid_set_response");
+  return true;
+}
+
+// Persist before calling settle, so a crash or an unknown outcome cannot expire the reservation.
+export async function retainBillingEvent(env, event_id, fetchImpl, signal) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const rows = await sql`
+        INSERT INTO public.billing_events (event_id) VALUES (${"retained:" + event_id})
+        ON CONFLICT (event_id) DO NOTHING
+        RETURNING event_id`;
+    return Boolean(Array.isArray(rows) && rows[0]);
+  }
+  const creds = kvCreds(env);
+  if (!creds) throw new Error("replay_store_unavailable");
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "settling", "XX"], signal);
+  return r === "OK";
+}
+
+export async function releaseBillingEvent(env, event_id, fetchImpl, signal, retained = false) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    await sql`DELETE FROM public.billing_events WHERE event_id = ${"pending:" + event_id}`;
+    if (retained && retained !== "preserve") await sql`DELETE FROM public.billing_events WHERE event_id = ${"retained:" + event_id}`;
+    return;
+  }
+  const creds = kvCreds(env);
+  if (!creds) return;
+  // KV stores the reservation and its settlement state in the same key.
+  if (retained === "preserve") return;
+  await kvCall(creds, fetchImpl || fetch, ["DEL", "sipi:bill:evt:" + event_id], signal);
+}
+
+export async function markBillingEventDelivered(env, event_id, fetchImpl, signal) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const rows = await sql`
+        INSERT INTO public.billing_events (event_id) VALUES (${"delivered:" + event_id})
+        ON CONFLICT (event_id) DO NOTHING
+        RETURNING event_id`;
+    return Array.isArray(rows);
+  }
+  const creds = kvCreds(env);
+  if (!creds) return true;
+  // XX: only promote a reservation that still exists. If the pending TTL already
+  // expired, recreate the delivered marker so the replay stays blocked.
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "delivered", "XX", "EX", DELIVERED_TTL_SECONDS], signal);
+  if (r === "OK") return true;
+  const again = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "delivered", "NX", "EX", DELIVERED_TTL_SECONDS], signal);
+  return again === "OK" || again == null;
+}
+
+// Read-only reachability check before a buyer can be charged.
+// SELECT 1 AS ok is registered in supabase/migrations/20261231_sipiteno_app.sql.
+export async function pingBillingStore(env = process.env, fetchImpl, signal) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const rows = await sql`SELECT 1 AS ok`;
+    return Array.isArray(rows) && rows.length === 1 && rows[0] && rows[0].ok === 1;
+  }
+  const creds = kvCreds(env);
+  if (!creds) return false;
+  const result = await kvCall(creds, fetchImpl || fetch, ["PING"], signal);
+  return result === "PONG";
 }

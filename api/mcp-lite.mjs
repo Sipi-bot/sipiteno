@@ -1,3 +1,4 @@
+import { clientIpForVerifyLimit } from "./_lib/verify-fail-limit.mjs";
 // Claude-directory lite MCP surface: same stateless streamable-HTTP JSON-RPC as
 // /mcp, but tools/list and tools/call restricted to the LITE flagship subset so
 // the whole listing stays under Anthropic's 250 KB directory cap.
@@ -6,6 +7,7 @@ import { handleRpc } from "./mcp-x402.mjs";
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export default async function handler(req, res, deps = {}) {
+  deps = { ...deps, verifyClientIp: clientIpForVerifyLimit(req) };
   const requestStartedAt = deps.requestStartedAt ?? Date.now();
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");

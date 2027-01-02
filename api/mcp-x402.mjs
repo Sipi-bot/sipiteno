@@ -1,3 +1,4 @@
+import { clientIpForVerifyLimit } from "./_lib/verify-fail-limit.mjs";
 // Sipiteno remote MCP server (streamable HTTP, stateless JSON responses) at https://sipiteno.com/mcp
 // Every paid tool is the SAME x402 v2 resource as its HTTP route under /api/x402/*: same price, same payTo
 // (SIPI_X402_PAY_TO_WALLET), same verify -> run -> settle-only-on-a-real-answer flow. The MCP layer calls the
@@ -172,6 +173,7 @@ export async function callPaidTool(name, args, meta, deps = {}) {
   const req = p.method === "POST"
     ? { method: "POST", headers: { ...headers, "content-type": "application/json" }, query: { tool: p.slug }, body: args }
     : { method: "GET", headers, query: p.slug === "store-check" ? { ...stringify(args) } : { ...stringify(args), tool: p.slug } };
+  if (deps.verifyClientIp) req.verifyClientIp = deps.verifyClientIp;
   const res = fakeRes();
   if (p.slug === "store-check") await storeCheckHandler(req, res, deps);
   else await toolHandler(req, res, deps);
@@ -257,6 +259,7 @@ export async function handleRpc(msg, deps = {}, lite = false) {
 }
 
 export default async function handler(req, res, deps = {}) {
+  deps = { ...deps, verifyClientIp: clientIpForVerifyLimit(req) };
   const requestStartedAt = deps.requestStartedAt ?? Date.now();
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
