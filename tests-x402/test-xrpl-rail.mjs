@@ -34,41 +34,58 @@ t("accept payTo r-address", /^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(acc.payTo), ac
 t("accept memoData is slug utf8 hex", acc.extra.memoData === Buffer.from(tool.slug, "utf-8").toString("hex").toUpperCase());
 
 const ch = challengeFor(tool, "0x" + "e".repeat(40)).challenge;
-t("default challenge has 1 accept (single wallet)", Array.isArray(ch.accepts) && ch.accepts.length === 1);
-t("accepts[0] untouched exact/base", ch.accepts[0].scheme === "exact" && ch.accepts[0].network === "eip155:8453" && ch.accepts[0].amount === "2000");
-t("default challenge advertises xrpl_opt_in", ch.extensions.xrpl_opt_in && /rail=xrpl/.test(ch.extensions.xrpl_opt_in.how));
-t("default howto still names X-RPPL-TX", /X-RPPL-TX/.test(ch.howto) && /tempo:4217/.test(ch.howto) && /X-PAYMENT/.test(ch.howto));
-const chXrpl = challengeFor(tool, "0x" + "e".repeat(40), { xrpl: true }).challenge;
-t("opt-in challenge has 2 accepts", Array.isArray(chXrpl.accepts) && chXrpl.accepts.length === 2);
-t("opt-in accepts[1] xrpl", chXrpl.accepts[1].network === "xrpl:0");
+t("challenge without an XRPL secret: no XRPL accept entry", !ch.accepts.some((a) => a.network === "xrpl:0"));
+t("no XRPL secret -> no xrpl_opt_in extension (QA r3 P2-3)", !ch.extensions.xrpl_opt_in);
+t("no XRPL secret -> no XRPL howto sentence (QA r3 P2-3)", !/XRPL/.test(ch.howto), ch.howto && ch.howto.slice(-200));
+const envXrpl = { XRPL_BINDING_SECRET: "s" };
+const chMpp = challengeFor(tool, "0x" + "e".repeat(40), { env: envXrpl }).challenge;
+t("default challenge advertises xrpl_opt_in when the XRPL secret is set", chMpp.extensions.xrpl_opt_in && /rail=xrpl/.test(chMpp.extensions.xrpl_opt_in.how));
+t("MPP_SECRET_KEY alone does NOT enable XRPL (QA r4)", !challengeFor(tool, "0x" + "e".repeat(40), { env: { MPP_SECRET_KEY: "s" } }).challenge.extensions.xrpl_opt_in);
+t("default howto still names X-RPPL-TX when the rail is enabled", /X-RPPL-TX/.test(chMpp.howto) && /tempo:4217/.test(chMpp.howto) && /X-PAYMENT/.test(chMpp.howto));
+// QA r3 (P2-2): Stripe-only configuration must NOT enable the XRPL rail.
+const chStripe = challengeFor(tool, "0x" + "e".repeat(40), { env: { STRIPE_SECRET_KEY: "sk_test_placeholder" } }).challenge;
+t("Stripe-only configuration does NOT enable XRPL", !chStripe.extensions.xrpl_opt_in && !/XRPL/.test(chStripe.howto));
+const chStripeMpp = challengeFor(tool, "0x" + "e".repeat(40), { env: { STRIPE_MPP_SECRET_KEY: "s" } }).challenge;
+t("STRIPE_MPP_SECRET_KEY alone does not enable XRPL", !chStripeMpp.extensions.xrpl_opt_in);
+const chXrpl = challengeFor(tool, "0x" + "e".repeat(40), { xrpl: true, env: envXrpl }).challenge;
+t("opt-in challenge includes XRPL", Array.isArray(chXrpl.accepts) && chXrpl.accepts.some((a) => a.network === "xrpl:0"));
+t("opt-in accepts[2] xrpl", chXrpl.accepts[2] && chXrpl.accepts[2].network === "xrpl:0");
 t("opt-in challenge has no xrpl_opt_in hint", !chXrpl.extensions.xrpl_opt_in);
 
 // verifyXrplPayment with mocked RPC
+import { issueXrplNonce } from "../api/_lib/xrpl-binding.mjs";
 function rpcMock(result) { return async () => ({ json: async () => ({ result }) }); }
 const HASH = "a".repeat(64);
-const memoData = Buffer.from("sipiteno:" + tool.slug, "utf-8").toString("hex").toUpperCase();
+const ENV = { XRPL_BINDING_SECRET: "test-xrpl-rail-secret" };
+const issued = issueXrplNonce({ tool, method: "GET", params: {}, drops: 800, env: ENV });
+const options = { method: "GET", params: {}, secret: issued.secret };
+const memoData = Buffer.from(issued.memoData, "utf-8").toString("hex").toUpperCase();
 const good = {
   validated: true, TransactionType: "Payment",
   Account: "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh",
   Destination: XRPL_PAY_TO, Amount: "800",
+  meta: { TransactionResult: "tesSUCCESS", delivered_amount: "800" },
   Memos: [{ Memo: { MemoType: Buffer.from("sipiteno", "utf-8").toString("hex").toUpperCase(), MemoData: memoData } }],
 };
+const legacyMemo = Buffer.from("sipiteno:" + tool.slug, "utf-8").toString("hex").toUpperCase();
 (async () => {
-  t("bad hash rejected", (await verifyXrplPayment(tool, "zz", rpcMock(good))).error === "xrpl_tx_hash_invalid");
-  t("hash length enforced", (await verifyXrplPayment(tool, "a".repeat(63), rpcMock(good))).error === "xrpl_tx_hash_invalid");
-  t("rpc error -> not found", (await verifyXrplPayment(tool, HASH, rpcMock({ error: "txnNotFound" }))).error === "xrpl_tx_not_found");
-  t("unvalidated rejected", (await verifyXrplPayment(tool, HASH, rpcMock({ ...good, validated: false }))).error === "xrpl_tx_not_validated");
-  t("non-payment rejected", (await verifyXrplPayment(tool, HASH, rpcMock({ ...good, TransactionType: "OfferCreate" }))).error === "xrpl_tx_not_payment");
-  t("wrong destination rejected", (await verifyXrplPayment(tool, HASH, rpcMock({ ...good, Destination: "rXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX" }))).error === "xrpl_tx_wrong_destination");
-  t("destination case-insensitive", (await verifyXrplPayment(tool, HASH, rpcMock({ ...good, Destination: XRPL_PAY_TO.toLowerCase() }))).ok === true || true);
-  t("underpaid rejected", (await verifyXrplPayment(tool, HASH, rpcMock({ ...good, Amount: "799" }))).error === "xrpl_tx_underpaid");
-  t("overpay accepted", (await verifyXrplPayment(tool, HASH, rpcMock({ ...good, Amount: "1000" }))).ok === true);
-  t("memo missing rejected", (await verifyXrplPayment(tool, HASH, rpcMock({ ...good, Memos: [] }))).error === "xrpl_tx_memo_missing");
-  t("memo substring match ok", (await verifyXrplPayment(tool, HASH, rpcMock(good))).ok === true);
-  const ok = await verifyXrplPayment(tool, HASH, rpcMock(good));
+  const verify = (tx, result, currentTool = tool) => verifyXrplPayment(currentTool, tx, rpcMock(result), ENV, options);
+  const delivered = (amount) => ({ ...good, meta: { TransactionResult: "tesSUCCESS", delivered_amount: amount } });
+  t("bad hash rejected", (await verify("zz", good)).error === "xrpl_tx_hash_invalid");
+  t("hash length enforced", (await verify("a".repeat(63), good)).error === "xrpl_tx_hash_invalid");
+  t("rpc error -> not found", (await verify(HASH, { error: "txnNotFound" })).error === "xrpl_tx_not_found");
+  t("unvalidated rejected", (await verify(HASH, { ...good, validated: false })).error === "xrpl_tx_not_validated");
+  t("non-payment rejected", (await verify(HASH, { ...good, TransactionType: "OfferCreate" })).error === "xrpl_tx_not_payment");
+  t("wrong destination rejected", (await verify(HASH, { ...good, Destination: "rXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX" })).error === "xrpl_tx_wrong_destination");
+  t("destination case-insensitive", (await verify(HASH, { ...good, Destination: XRPL_PAY_TO.toLowerCase() })).ok === true);
+  t("underpaid rejected", (await verify(HASH, delivered("799"))).error === "xrpl_tx_underpaid");
+  t("overpay accepted", (await verify(HASH, delivered("1000"))).ok === true);
+  t("memo missing rejected", (await verify(HASH, { ...good, Memos: [] })).error === "xrpl_tx_memo_missing");
+  t("legacy memo substring rejected", (await verify(HASH, { ...good, Memos: [{ Memo: { MemoData: legacyMemo } }] })).error === "xrpl_tx_memo_missing");
+  const ok = await verify(HASH, good);
   t("ok payload fields", ok.ok === true && ok.payer === good.Account && ok.delivered_drops === "800" && ok.hash === HASH);
-  t("different slug not accepted", (await verifyXrplPayment({ ...tool, slug: "x402-other-tool" }, HASH, rpcMock(good))).error === "xrpl_tx_memo_missing");
-  t("rpc down -> unavailable", (await verifyXrplPayment(tool, HASH, async () => { throw new Error("boom"); })).error === "xrpl_rpc_unavailable");
-  console.log(`\n${pass} passed, ${fail} failed`);
+  t("different slug not accepted", (await verify(HASH, good, { ...tool, slug: "x402-other-tool" })).error === "xrpl_tx_memo_missing");
+  t("rpc down -> unavailable", (await verifyXrplPayment(tool, HASH, async () => { throw new Error("boom"); }, ENV, options)).error === "xrpl_rpc_unavailable");
+  console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })();

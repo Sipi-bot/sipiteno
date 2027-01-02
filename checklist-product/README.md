@@ -1,7 +1,5 @@
 # Shopify AI Agent-Readiness Checklist
-**The exact 12-point checklist from the Sipiteno audit. Self-serve edition.**
-
-Thank you for buying. This is the working document our auditors fill in for the EUR 149 audit - you get the framework, you fill in the facts.
+A 12-point self-check checklist based on the Sipiteno audit. You fill in the facts.
 
 ---
 
@@ -63,7 +61,7 @@ Rewrite titles of your 20 best sellers so an agent can quote material, size, use
 
 ## Where this comes from
 
-This checklist is the framework from the Sipiteno **AI Agent-Readiness Audit** (EUR 149): we run the full 12 points across your store, competitor view included, and deliver a written prioritized report in 5 business days.
+This checklist is the framework from the Sipiteno **AI Agent-Readiness Audit** (EUR 149): we run the full 14 points across your store, competitor view included, and deliver a written prioritized report in 5 business days.
 
 - Audit: https://sipiteno.com/shopify-agent-ready
 - Free checker: https://sipiteno.com/free/ai-agent-store-checker

@@ -79,7 +79,7 @@ export const webSearchTool = {
             url: /^https?:\/\//.test(String(it.url || "")) ? it.url : null,
             snippet: String(it.description || "").replace(/<[^>]+>/g, "").trim().slice(0, 280) || null,
           })).filter((it) => it.url);
-          return { ok: true, result: { q, total: results.length, results, searched_at: new Date().toISOString(), backend: "brave" } };
+          if (results.length) return { ok: true, result: { q, total: results.length, results, searched_at: new Date().toISOString(), backend: "brave" } };
         }
       } catch { /* fall through to DuckDuckGo */ }
     }
@@ -99,6 +99,7 @@ export const webSearchTool = {
     }
     if (!html) return { ok: false, status: 502, error: "search_backend_unreachable", details: lastErr, note: "no payment was taken; please retry" };
     const results = parseResults(html, max);
+    if (!results.length) return { ok: false, status: 404, error: "no_search_results", note: "no usable search results were found, so no payment was taken" };
     return { ok: true, result: { q, total: results.length, results, searched_at: new Date().toISOString(), backend: "duckduckgo" } };
   },
 };

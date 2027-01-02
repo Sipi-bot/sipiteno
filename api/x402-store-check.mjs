@@ -6,11 +6,11 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreMissing, sendReplayStoreUnavailable } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, sendVerifyRateLimited, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement, markReplaySettlementStarted } from "./_lib/settlement-transfer-proof.mjs";
 import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
-import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
+import { tempoChallengeFor, verifyTempoPayment, precheckTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
 import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
@@ -380,6 +380,14 @@ export default async function handler(req, res, deps = {}) {
   // settle the MPP credential only on a real answer. A backend failure never
   // charges - the credential is left unsettled and the agent can retry.
   if (tempoCred && !paymentHeader) {
+    // QA P1-1: precheck the Tempo credential BEFORE loadChecks() and fail
+    // closed (same semantics as servePaid): an invalid credential - or a rail
+    // that cannot precheck - gets a 402 with zero upstream fetches.
+    const tempoPre = await precheckTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
+    if (!tempoPre || !tempoPre.ok) {
+      await record(402, { billed: "tempo-invalid", payer: null });
+      return paymentRequired((tempoPre && tempoPre.error) || "tempo_payment_invalid", tempoPre && tempoPre.detail ? { detail: tempoPre.detail } : {});
+    }
     const { backend, backendStatus, health: agentic, backendAnswered } = await loadChecks(fetchImpl, domain, deps);
     const backendShaped = backend && typeof backend === "object" && Array.isArray(backend.questions);
     if (!backendShaped && !(agentic && agentic.reachable)) {
@@ -459,6 +467,7 @@ export default async function handler(req, res, deps = {}) {
   }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs = payRequirements) {
+    if (endpoint === "settle" && typeof reservation !== "undefined") markReplaySettlementStarted(reservation);
     const railReqs = reqs;
     const isBscRail = railReqs.network === BSC_CHAIN;
     const isCeloRail = railReqs.network === CELO_CHAIN;
@@ -497,14 +506,27 @@ export default async function handler(req, res, deps = {}) {
     }
   }
 
-  // Refuse a Base payment before verify/settle when this deployment needs a replay store and none is complete.
-  if ((payRequirements.network === BASE_CHAIN || payRequirements.network === "base") && replayStoreMissing(env)) {
+  // Reserve the signed payment before verify/settle on every facilitator rail.
+  const reservation = await reserveReplaySlot({ payload, requirements: payRequirements, env, fetch: fetchImpl, verify: () => facilitator("verify", payRequirements), req });
+  if (reservation.state === "unavailable") {
     await record(503, { billed: "replay_store_unavailable", payer: null });
     return sendReplayStoreUnavailable(res);
   }
+  if (reservation.state === "rate_limited") {
+    await record(429, { billed: "verify_rate_limited", payer: null });
+    return sendVerifyRateLimited(res);
+  }
+  if (reservation.state === "already_used") {
+    await record(503, { billed: "transaction_already_used", payer: null });
+    return sendReplayAlreadyUsed(res);
+  }
+  if (reservation.state === "invalid_signature") {
+    return paymentRequired("invalid_payment_signature", { detail: "local signature check failed" });
+  }
 
-  const verified = await facilitator("verify", payRequirements);
+  const verified = reservation.verified || await facilitator("verify", payRequirements);
   if (!verified.isValid) {
+    await releaseReplaySlot(reservation, env, fetchImpl);
     return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {
       detail: verified.invalidMessage || verified.detail || undefined,
     });
@@ -516,17 +538,22 @@ export default async function handler(req, res, deps = {}) {
   const { backend, backendStatus, health: agentic, backendAnswered } = await loadChecks(fetchImpl, domain, deps);
   const backendShaped = backend && typeof backend === "object" && Array.isArray(backend.questions);
   if (!backendShaped && !(agentic && agentic.reachable)) {
+    await releaseReplaySlot(reservation, env, fetchImpl);
     await record(502, { billed: "paid", payer: verified.payer });
     return res.status(502).json({ error: "store_check_unavailable", charged: false, note: "no payment was taken; please retry", backend_status: backendStatus || null });
   }
   if (!storeCheckWouldCharge(backend, agentic)) {
+    await releaseReplaySlot(reservation, env, fetchImpl);
     await record(424, { billed: "paid", payer: verified.payer });
     return res.status(424).json(unreachableBody(backend, domain));
   }
   const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 
+  if (!(await beginReplaySettlement(reservation, env, fetchImpl))) return sendReplayStoreUnavailable(res);
   let settled = await facilitator("settle", payRequirements);
   if (settled.success !== true) {
+    if (settleOutcomeUncertain(settled)) keepReservationForReconciliation(reservation, settled, settled.payer || verified.payer);
+    else { reservation.definiteFailure = true; await releaseReplaySlot(reservation, env, fetchImpl); }
     // Settlement already started: a facilitator fault/timeout here means the
     // outcome is uncertain. Never invite a re-sign (single-use nonce would be
     // burned); report charged:"unknown" and let the buyer retry later.
@@ -549,7 +576,7 @@ export default async function handler(req, res, deps = {}) {
     }, { billed: "paid", payer: settled.payer || verified.payer });
   }
 
-  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl, env, startedAt: requestStartedAt });
+  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl, env, startedAt: requestStartedAt, reservation });
   if (!proof.ok) {
     await recordSettlementProofFailure(() => record(503, { billed: "settlement_unverified", payer: verified.payer || null, network: payRequirements.network, tx_hash: settlementTransaction(settled) || null }), requestStartedAt);
     return sendSettlementProofError(res, proof, settled);
@@ -577,5 +604,6 @@ export default async function handler(req, res, deps = {}) {
     endpoint: "/api/x402-store-check", network: settledNetwork, billed: "paid",
     amountUsd: "0.05", txHash: settled.transaction || null,
   });
+  await markReplayDelivered(reservation, env, fetchImpl);
   return res.status(200).json(paidBody);
 }

@@ -1,3 +1,4 @@
+import { clientIpForVerifyLimit } from "./_lib/verify-fail-limit.mjs";
 // Sipiteno remote MCP server (streamable HTTP, stateless JSON responses) at https://sipiteno.com/mcp
 // Every paid tool is the SAME x402 v2 resource as its HTTP route under /api/x402/*: same price, same payTo
 // (SIPI_X402_PAY_TO_WALLET), same verify -> run -> settle-only-on-a-real-answer flow. The MCP layer calls the
@@ -172,7 +173,9 @@ export async function callPaidTool(name, args, meta, deps = {}) {
   const req = p.method === "POST"
     ? { method: "POST", headers: { ...headers, "content-type": "application/json" }, query: { tool: p.slug }, body: args }
     : { method: "GET", headers, query: p.slug === "store-check" ? { ...stringify(args) } : { ...stringify(args), tool: p.slug } };
+  if (deps.verifyClientIp) req.verifyClientIp = deps.verifyClientIp;
   const res = fakeRes();
+  if (deps.mppClientIp) req.mppClientIp = deps.mppClientIp;
   if (p.slug === "store-check") await storeCheckHandler(req, res, deps);
   else await toolHandler(req, res, deps);
   const body = res.body;
@@ -200,6 +203,10 @@ function stringify(o) {
   return out;
 }
 
+// MCP batches: cap the number of items and stop starting new items once too
+// little of the 30 s function budget remains for verify + run + settle + receipt.
+export const MCP_BATCH_MAX_ITEMS = 10;
+export const MCP_BATCH_STOP_STARTING_MS = 12000;
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export async function handleRpc(msg, deps = {}, lite = false) {
@@ -257,7 +264,10 @@ export async function handleRpc(msg, deps = {}, lite = false) {
 }
 
 export default async function handler(req, res, deps = {}) {
+  deps = { ...deps, verifyClientIp: clientIpForVerifyLimit(req) };
   const requestStartedAt = deps.requestStartedAt ?? Date.now();
+  const { clientIpOf } = await import("./_lib/mpp-guard.mjs");
+  deps = { ...deps, mppClientIp: clientIpOf(req) };
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID");
@@ -317,7 +327,17 @@ export default async function handler(req, res, deps = {}) {
   }
   const out = [];
   const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
-  for (const m of msgs) { const r = await handleRpc(m, rpcDeps); if (r) out.push(r); }
+  for (let i = 0; i < msgs.length; i++) {
+    const m = msgs[i];
+    if (batch && i >= MCP_BATCH_MAX_ITEMS) { if (m && m.id !== undefined) out.push(rpcError(m.id, -32000, "Batch item skipped: batch is limited to " + MCP_BATCH_MAX_ITEMS + " items; no payment was taken for this item")); continue; }
+    // Leave enough time for this item to verify, run, settle and prove the
+    // receipt, so items that already settled are always returned.
+    if (batch && i > 0 && Date.now() - requestStartedAt > MCP_BATCH_STOP_STARTING_MS) {
+      if (m && m.id !== undefined) out.push(rpcError(m.id, -32000, "Batch item skipped: too little time remained in this request; no payment was taken for this item"));
+      continue;
+    }
+    const r = await handleRpc(m, rpcDeps); if (r) out.push(r);
+  }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   return res.status(200).json(batch ? out : out[0]);

@@ -4,6 +4,15 @@
 import net from "node:net";
 import dns from "node:dns";
 
+// Bound DNS resolution so a hanging resolver cannot hold a paid request (or an
+// MCP batch that already settled an earlier item) past the function limit.
+export const DNS_TIMEOUT_MS = 3000;
+function withDnsTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("dns_timeout")), ms); });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 const BLOCKED_HOSTNAMES = new Set(["localhost", "metadata.google.internal"]);
 export const UPSTREAM_DEADLINE_MS = 5000;
 
@@ -133,7 +142,7 @@ export async function assertPublicHttpUrl(raw, lookup = dns.promises.lookup) {
   if (net.isIP(host)) addrs = [host];
   else {
     try {
-      const found = await lookup(host, { all: true, verbatim: true });
+      const found = await withDnsTimeout(Promise.resolve().then(() => lookup(host, { all: true, verbatim: true })), DNS_TIMEOUT_MS);
       addrs = (found || []).map((x) => x.address || x);
     } catch {
       throw new Error("dns_failure");
