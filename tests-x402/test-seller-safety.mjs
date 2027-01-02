@@ -65,7 +65,7 @@ g = gradeSafety({ payto_changes: 2, price_moves: 3, last_move_pct: 70, risk_leve
 ok(g.verdict === "risky" && g.red_flags.length === 5, "everything wrong -> risky with all reds");
 
 // module shape
-ok(sellerSafetyTool.slug === "x402-seller-safety" && sellerSafetyTool.priceAtomic === 2000, "slug + price");
+ok(sellerSafetyTool.slug === "x402-seller-safety" && sellerSafetyTool.priceAtomic === 50000, "slug + price");
 ok(sellerSafetyTool.description.includes("x402-seller-safety"), "slug in description");
 ok(sellerSafetyTool.description.length <= 500, `desc ${sellerSafetyTool.description.length} <= 500`);
 ok(sellerSafetyTool.required.length === 0, "url/slug either");

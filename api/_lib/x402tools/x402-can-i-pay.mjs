@@ -7,7 +7,7 @@ import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // well-formed, sane price, MPP dialect detection), and third-party corroboration
 // (Ontario Protocol directory, the402.dev verified listing, agent-tools.cloud).
 // Verdicts: pay / pay_with_limits / do_not_pay / no_market / uncertain.
-// $0.003 on Base. Preview at /api/x402/x402-can-i-pay-preview.
+// $0.05 on Base. Preview at /api/x402/x402-can-i-pay-preview.
 
 const API = "https://x402-list.com/api/v1";
 const ONTARIO = "https://ontarioprotocol.com/api/listings";
@@ -141,12 +141,12 @@ export const canIPayTool = {
   slug: "x402-can-i-pay",
   path: "/api/x402/x402-can-i-pay",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 50000,
+  priceLabel: "0.05",
   serviceName: "Sipiteno Can I Pay",
   tags: ["buyer", "trust", "decision"],
   description:
-    "x402-can-i-pay: one word before your agent pays a new seller - pay, pay_with_limits, or do_not_pay. Composes probe history, payTo/price change log, a fresh live 402 conformance check and third-party catalog corroboration into a single buyer verdict with named spend conditions. Built for agents that must decide fast and pay safely. $0.003 on Base.",
+    "x402-can-i-pay: one word before your agent pays a new seller - pay, pay_with_limits, or do_not_pay. Composes probe history, payTo/price change log, a fresh live 402 conformance check and third-party catalog corroboration into a single buyer verdict with named spend conditions. Built for agents that must decide fast and pay safely. $0.05 on Base.",
   params: {
     url: { description: "the seller's PAID endpoint or origin you are about to pay, e.g. https://seller.example.com/api/tool" },
   },

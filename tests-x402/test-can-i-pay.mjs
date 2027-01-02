@@ -21,7 +21,7 @@ const okChallenge = { accepts: [{ scheme: "exact", network: "eip155:8453", amoun
 
 // ---- module shape
 check("shape: slug", () => assert.equal(t.slug, "x402-can-i-pay"));
-check("shape: price 3000", () => assert.equal(t.priceAtomic, 3000));
+check("shape: price 50000", () => assert.equal(t.priceAtomic, 50000));
 check("shape: description has slug <=500", () => {
   assert.ok(t.description.includes("x402-can-i-pay"));
   assert.ok(t.description.length <= 500, `len ${t.description.length}`);
