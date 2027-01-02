@@ -1165,6 +1165,8 @@ const corePages = [
         <p>Call-log rows older than 90 days are deleted automatically by a daily job. Health-check pings of key routes are written to the same log with a health flag so they are not counted as customer usage, and they are deleted on the same 90-day schedule.</p>
         <h3>Sign-or-Stop free-tier counters and usage events</h3>
         <p>For the Sign-or-Stop free allowance we also store a keyed hash of the wallet, the UTC day, and a nonce hash. Separate Sign-or-Stop usage events record time, mode (free or paid), verdict, whether a payment settled, latency, and an error code if any — again with a keyed hash of the wallet, never the raw address. These two records do not yet have automatic deletion.</p>
+        <h3>Email relay (email-send)</h3>
+        <p>Our email provider, Resend, retains sent messages for 30 days. In our application logs we record the recipient's domain (not the full address), along with delivery and payment metadata. GET request parameters for email-send (recipient, subject, body and Reply-To) can appear in Vercel's request logs.</p>
         <h3>Hosting and on-chain payments</h3>
         <p>The APIs run on Vercel. Vercel may keep its own platform request logs under Vercel's retention policy; we do not copy those logs into our database.</p>
         <p>Payments settle on the Base blockchain. The payer address, amount, and transaction hash are public on-chain by design and are outside our control.</p>
