@@ -107,6 +107,8 @@ jobs:
         run: node tests-x402/test-pr151-154-qa-fixes.mjs
       - name: x402 API check ownership-gated bypass probe tests
         run: node tests-x402/test-x402-api-check-bypass-probes.mjs
+      - name: WooCommerce UCP audit page tests
+        run: node tests-x402/test-woocommerce-ucp-audit-page.mjs
       - name: Retired wallet guard tests
         run: node tests-x402/test-guard-old-payto.mjs
       - run: npm run build
