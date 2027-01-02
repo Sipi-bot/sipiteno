@@ -31,6 +31,29 @@ items.forEach((item, i) => {
 assert.ok(section[1].includes("The next UCP release is planned for 7 January 2027 (the date can move)."));
 assert.doesNotMatch(visible, /14-point read-only audit/);
 
+const payments = visible.match(/<div class="card" id="woopayments-security">([\s\S]*?)<\/div>/);
+assert.ok(payments, "WooPayments security section");
+assert.match(payments[1], /<h2>WooPayments security<\/h2>/);
+assert.match(payments[1], /<ol start="7">/);
+assert.match(payments[1], /only with the store owner's permission/);
+assert.match(payments[1], /WP admin access/);
+assert.match(payments[1], /screenshots/);
+const paymentItems = [...payments[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+assert.equal(paymentItems.length, 3);
+const paymentExpected = [
+  ["1.2.0 to 11.3.1", "11.3.2", "11.2.2", "11.1.2", "11.0.3", "10.9.2", "updating WooCommerce to 11.4.2 does not update WooPayments"],
+  ["Users → All Users", "Administrator"],
+  ["Plugins → Installed Plugins"],
+];
+paymentItems.forEach((item, i) => {
+  assert.match(item, /we check/i);
+  for (const text of paymentExpected[i]) assert.ok(item.includes(text), `check ${i + 7}: ${text}`);
+});
+assert.ok(payments[1].includes('href="https://developer.woocommerce.com/2026/12/31/security-update-for-woopayments-2/"'));
+assert.ok(payments[1].includes("unauthorized access may leave no visible signs"));
+assert.ok(payments[1].includes("the fix is to update WooPayments"));
+assert.doesNotMatch(payments[1], /your store is safe|was hacked/i);
+
 assert.match(visible, /<meta name="robots" content="noindex,nofollow">/);
 const ld = [...visible.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 const product = ld.find(x => x["@type"] === "Product");
