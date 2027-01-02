@@ -97,4 +97,9 @@ for (const p of fortuneParagraphs) {
 assert.ok(html.includes("It does not review your product feed."));
 assert.ok(html.includes('<p id="audit-guarantee"><b class="g">Guarantee: if we find no fixable blockers in your store\'s AI-agent answers, you get a full refund. No questions. This guarantee covers both the EUR 149 audit and the EUR 49 Express Scan.</b></p>'));
 
+// Match the existing CTA markup: a CTA inside <p> gets an underline from ux-polish.css.
+for (const label of ["Get my audit for €149", "Order my Shopify audit for €149"]) {
+  assert.ok(html.includes('<div><a class="cta" href="' + auditStripe + '">' + label + '</a></div>'), "CTA wrapper: " + label);
+}
+
 console.log('OK: all shopify-agent-ready copy regression checks passed');
