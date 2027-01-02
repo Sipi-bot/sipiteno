@@ -72,6 +72,18 @@ b.g{color:#2deec0}
 <p>The report lists the fixes your team can work through, in order of priority.</p>
 </div>
 
+<div class="card" id="shopify-ucp-jan15">
+<h2>What if your store goes quiet when an AI agent asks?</h2>
+<p>A shopper asks ChatGPT or Gemini which store to trust, when the order will arrive, and what happens if it doesn't fit. If your store has no clear answer, the agent has little to say for you. The shopper may never open your pages. Another store gets named instead.</p>
+<p>The outcome worth having is simpler: when an agent asks about your store, it can answer from the facts you published, and you can see what it said.</p>
+<ul>
+<li><b class="g">UCP answers at <code>/api/ucp/mcp</code>.</b> Shopify's Ask MCP serves the <code>ask_business</code> tool at <code>https://{shop-domain}/api/ucp/mcp</code>. It answers a buyer's question about the store's policies and services from the store's knowledge base and policies. (<a class="free" href="https://shopify.dev/docs/agents/ask">Shopify Ask MCP</a>)</li>
+<li><b class="g">15 January 2027.</b> The older Storefront MCP tool <code>search_shop_policies_and_faqs</code> is deprecated and will be removed on January 15, 2027. Shopify says to migrate to the UCP Ask tool by that date. Separately, the standalone Knowledge Base app will no longer be available after January 15, 2027. Knowledge base now lives in Shopify admin at Sales channels &gt; Agentic &gt; Knowledge base. <a class="free" href="/deadline/shopify-knowledge-base-jan-15-2027">Read the 15 January 2027 Knowledge Base deadline</a>.</li>
+<li><b class="g">Stripe's Dashboard view of agentic transactions.</b> Stripe says that if you already process payments with Stripe, you can see which purchases come from agents in your Dashboard. Its agentic commerce page shows that Dashboard view labeled "Agentic transactions", with an Agent column.</li>
+</ul>
+<p class="small">Sources: <a class="free" href="https://shopify.dev/changelog/posts/storefront-mcp-policies-and-faqs-tool-is-being-deprecated-in-favor-of-ucp-mcp-ask-tool">Shopify developer changelog, 11 November 2026</a>; <a class="free" href="https://shopify.dev/docs/agents/catalog/policy-and-faqs-tool">Shopify Policy and FAQs tool</a>; <a class="free" href="https://changelog.shopify.com/posts/knowledge-base-is-now-available-in-your-admin">Shopify changelog, 26 October 2026</a>; <a class="free" href="https://stripe.com/guides/agentic-commerce-primer">Stripe agentic commerce guide</a>; <a class="free" href="https://stripe.com/use-cases/agentic-commerce">Stripe agentic commerce</a>.</p>
+</div>
+
 <div class="card">
 <h2>A first marathon. One text message.</h2>
 <p>Since 21 Dec 2026, Amazon has let the Instinct agent recommend Amazon products by text. A runner training for a first marathon can text Instinct for shoes and get options that fit their budget and training schedule. Instinct sends a link, and the runner finishes the purchase on Amazon (<a class="free" href="https://jbiznews.com/walmart-embraced-metas-muse-amazon-blocked-it-but-let-in-instinct-an-ai-agent-that-recommends-products/">Fortune, 1 Jan 2027</a>).</p>

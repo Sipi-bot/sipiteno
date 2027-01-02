@@ -103,4 +103,22 @@ for (const label of ["Get my audit for €149", "Order my Shopify audit for €1
   assert.ok(html.includes('<div><a class="cta" href="' + auditStripe + '">' + label + '</a></div>'), "CTA wrapper: " + label);
 }
 
+
+// UCP / 15 Jan 2027 / Stripe agentic transactions section
+const ucpStart = html.indexOf('<div class="card" id="shopify-ucp-jan15">');
+assert.ok(ucpStart >= 0, 'UCP section missing');
+const ucpEnd = html.indexOf('<div class="card">', ucpStart + 1);
+const ucp = html.slice(ucpStart, ucpEnd);
+assert.ok(ucp.includes('/api/ucp/mcp'), 'UCP section must name /api/ucp/mcp');
+assert.ok(ucp.includes('ask_business'), 'UCP section must name ask_business');
+assert.ok(ucp.includes('search_shop_policies_and_faqs'), 'UCP section must name the legacy Storefront MCP tool');
+assert.ok(ucp.includes('January 15, 2027'), 'UCP section must state January 15, 2027');
+assert.ok(ucp.includes('href="/deadline/shopify-knowledge-base-jan-15-2027"'), 'UCP section must link the deadline page');
+assert.ok(ucp.includes('Agentic transactions'), 'UCP section must mention Stripe Agentic transactions');
+assert.ok(ucp.includes('https://shopify.dev/changelog/posts/storefront-mcp-policies-and-faqs-tool-is-being-deprecated-in-favor-of-ucp-mcp-ask-tool'), 'Shopify deprecation changelog source missing');
+assert.ok(ucp.includes('https://changelog.shopify.com/posts/knowledge-base-is-now-available-in-your-admin'), 'Shopify Knowledge Base changelog source missing');
+assert.ok(ucp.includes('https://stripe.com/guides/agentic-commerce-primer'), 'Stripe guide source missing');
+assert.ok(!/is_agent_transaction/i.test(html), 'unconfirmed dashboard filter URL must not appear');
+assert.ok(!/0xe30f/i.test(html), 'retired wallet must not appear');
+
 console.log('OK: all shopify-agent-ready copy regression checks passed');
