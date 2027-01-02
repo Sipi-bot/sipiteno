@@ -15,6 +15,7 @@ import { spawnSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { generate, compactManifest, TARGET } from '../scripts/gen-agent402-discovery.mjs';
+import { compactManifest as pathsOnlyManifest, LIMIT as PATHS_ONLY_LIMIT } from '../scripts/gen-x402-compact.mjs';
 
 const LIMIT = 512 * 1024;
 const PAY_TO = '0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2';
@@ -164,6 +165,56 @@ try {
   simulated = [allText, text];
 } catch (e) {
   fail('all-networks check: ' + e.message);
+}
+
+// Other discovery documents must point to the full multi-network manifest too.
+function checkPathsOnly(label, text) {
+  let d = null;
+  try { d = JSON.parse(text); } catch { fail(label + ' is not valid JSON'); return; }
+  check(d.full_manifest === FULL_URL && Buffer.byteLength(text) <= PATHS_ONLY_LIMIT,
+    label + ' links the full multi-network manifest and fits in 64 KiB',
+    label + ' full_manifest is ' + d.full_manifest + ' (' + Buffer.byteLength(text) + ' bytes), expected ' + FULL_URL + ' within 64 KiB');
+}
+function checkLlms(label, file) {
+  const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const lines = text.split(/\r?\n/);
+  const fullLine = lines.find((l) => l.includes(FULL_URL) && /full multi-network x402 manifest/i.test(l));
+  const baseLine = lines.find((l) => /^- x402 manifest: https:\/\/sipiteno\.com\/\.well-known\/x402 \(/.test(l));
+  check(Boolean(fullLine && baseLine),
+    label + ' names both the compact manifest and the full multi-network manifest',
+    label + ' must name ' + FULL_URL + ' as the full multi-network x402 manifest');
+}
+if (full?.doc) {
+  const generated = pathsOnlyManifest(full.doc);
+  checkPathsOnly('generated /x402-compact.json', generated);
+  checkPathsOnly('public/x402-compact.json', fs.readFileSync(path.join(repo, 'public/x402-compact.json'), 'utf8'));
+  if (process.argv[2]) {
+    const legacy = load('x402-compact.json');
+    if (legacy) checkPathsOnly(path.join(dir, 'x402-compact.json'), legacy.text);
+  }
+
+  // Generate llms.txt in a temporary directory so the repository is not modified.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'agent402-llms-'));
+  try {
+    fs.mkdirSync(path.join(tmp, 'public'));
+    const run = spawnSync(process.execPath, [path.join(repo, 'scripts/gen-llms-short.mjs')], {
+      cwd: tmp,
+      env: { PATH: process.env.PATH, SIPI_X402_PAY_TO_WALLET: PAY_TO },
+      encoding: 'utf8', timeout: 120000,
+    });
+    if (run.status !== 0) fail('gen-llms-short failed: ' + (run.stderr || run.error || run.status));
+    else {
+      checkLlms('generated llms.txt', path.join(tmp, 'llms.txt'));
+      checkLlms('generated public/llms.txt', path.join(tmp, 'public/llms.txt'));
+    }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  if (process.argv[2]) checkLlms(path.join(dir, 'llms.txt'), path.join(dir, 'llms.txt'));
+  else {
+    checkLlms('llms.txt', path.join(repo, 'llms.txt'));
+    checkLlms('public/llms.txt', path.join(repo, 'public/llms.txt'));
+  }
 }
 
 if (oa?.doc) {
