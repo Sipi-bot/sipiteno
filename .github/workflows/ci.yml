@@ -139,3 +139,4 @@ jobs:
           bash scripts/predeploy-check.sh
           node tests-x402/test-woocommerce-ucp-audit-page.mjs --dist
           node tests-x402/test-homepage-fixpack-link.mjs --dist
+          node tests-x402/test-agent402-manifest-size.mjs --dist
