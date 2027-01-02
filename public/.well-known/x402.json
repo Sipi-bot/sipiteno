@@ -1173,7 +1173,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/email-send",
-      "description": "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Built-in daily limit per payer, spam blast screening and an audit copy to the sender, so it stays off blocklists. Charged only when the relay accepts the message. $0.01 USDC on Base.",
+      "description": "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: plain text to one recipient, reply_to supported. No copy is kept in the relay owner's mailbox. Our application logs hold only content-free delivery and payment metadata, but GET request parameters (recipient, subject, body) can appear in our hosting provider's request logs. Daily limit per payer wallet; spam is screened. Charged only when the relay accepts the message. $0.01 USDC on Base.",
       "methods": [
         "GET"
       ],
@@ -52896,7 +52896,7 @@
       "id": "sipiteno.email-send",
       "name": "email-send",
       "serviceName": "Sipiteno Email Send",
-      "description": "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Built-in daily limit per payer, spam blast screening and an audit copy to the sender, so it stays off blocklists. Charged only when the relay accepts the message. $0.01 USDC on Base.",
+      "description": "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: plain text to one recipient, reply_to supported. No copy is kept in the relay owner's mailbox. Our application logs hold only content-free delivery and payment metadata, but GET request parameters (recipient, subject, body) can appear in our hosting provider's request logs. Daily limit per payer wallet; spam is screened. Charged only when the relay accepts the message. $0.01 USDC on Base.",
       "endpoint": "https://sipiteno.com/api/x402/email-send",
       "method": "GET",
       "price_atomic": 10000,
