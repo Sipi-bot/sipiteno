@@ -35,7 +35,7 @@ export const sellerLaunchCheckTool = {
   serviceName: "Sipiteno Seller Launch Check",
   tags: ["x402", "selling", "launch", "pricing", "agents", "bundle"],
   description:
-    "seller-launch-check: one go / no-go before you list a paid x402 endpoint. Runs compat-check (live unpaid 402 challenge structure and fields), listing-quality (name, description, price, example, tags scoring) and price-rank (your price vs the category median and p90) internally, then returns one merged JSON with ready_to_launch true/false and the top fixes ranked first. Find the reasons buyers bounce before they do. Fail closed: if a part cannot answer you get an error and are not charged. $2.49 USDC on Base. Preview: /api/x402/seller-launch-check-preview (compat-check part only).",
+    "seller-launch-check: one go / no-go before you list a paid x402 endpoint. Runs compat-check (live unpaid 402 challenge structure), listing-quality (name, description, price, example, tags scoring) and price-rank (your price vs the category median and p90) internally, then returns one merged JSON with ready_to_launch true/false and top fixes ranked first. Fail closed: if a part cannot answer you are not charged. $2.49 USDC on Base. Preview: /api/x402/seller-launch-check-preview.",
   params: {
     endpoint: { description: "Your live endpoint URL, e.g. https://you.example/api/tool" },
     name: { description: "Listing name as you plan to publish it" },

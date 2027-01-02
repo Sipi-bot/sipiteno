@@ -121,6 +121,20 @@ export const agentPayGuardTool = {
   },
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com/api/x402/vat-check", max_usd: "0.05" },
+  outputExample: {
+    verdict: "allow",
+    risk_score: 12,
+    target_url: "https://sipiteno.com/api/x402/vat-check",
+    requested_price_usd: 0.002,
+    max_usd: 0.05,
+    within_max_usd: true,
+    pay_to: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+    pay_to_matches_well_known: true,
+    checks: { trust: "pass", domain_trust: "pass", tls: "pass", x402_headers: "pass" },
+    reasons: { summary: "All checks passed; quoted payTo matches /.well-known/x402." },
+    checked_at: "2027-01-02T09:00:00.000Z",
+    receipt: { id: "0x", network: "eip155:8453" },
+  },
   outputSchema: {
     type: "object",
     properties: {
