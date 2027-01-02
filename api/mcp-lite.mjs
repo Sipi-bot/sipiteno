@@ -2,7 +2,7 @@ import { clientIpForVerifyLimit } from "./_lib/verify-fail-limit.mjs";
 // Claude-directory lite MCP surface: same stateless streamable-HTTP JSON-RPC as
 // /mcp, but tools/list and tools/call restricted to the LITE flagship subset so
 // the whole listing stays under Anthropic's 250 KB directory cap.
-import { handleRpc } from "./mcp-x402.mjs";
+import { handleRpc, MCP_BATCH_MAX_ITEMS, MCP_BATCH_STOP_STARTING_MS } from "./mcp-x402.mjs";
 
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
@@ -44,7 +44,15 @@ export default async function handler(req, res, deps = {}) {
   }
   const out = [];
   const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
-  for (const m of msgs) { const r = await handleRpc(m, rpcDeps, true); if (r) out.push(r); }
+  for (let i = 0; i < msgs.length; i++) {
+    const m = msgs[i];
+    if (batch && i >= MCP_BATCH_MAX_ITEMS) { if (m && m.id !== undefined) out.push(rpcError(m.id, -32000, "Batch item skipped: batch is limited to " + MCP_BATCH_MAX_ITEMS + " items; no payment was taken for this item")); continue; }
+    if (batch && i > 0 && Date.now() - requestStartedAt > MCP_BATCH_STOP_STARTING_MS) {
+      if (m && m.id !== undefined) out.push(rpcError(m.id, -32000, "Batch item skipped: too little time remained in this request; no payment was taken for this item"));
+      continue;
+    }
+    const r = await handleRpc(m, rpcDeps, true); if (r) out.push(r);
+  }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json");
   return res.status(200).json(batch ? out : out[0]);

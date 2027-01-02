@@ -1,3 +1,4 @@
+import { receiptPollContext } from "./receipt-poll-context.mjs";
 // Shared x402 v2 paid-route flow for sipiteno tools (same flow as api/x402-store-check.mjs):
 // 402 challenge (with Bazaar v2 metadata) -> facilitator verify -> run the tool -> settle ONLY when the
 // tool produced a real answer -> return the answer with PAYMENT-RESPONSE.
@@ -588,6 +589,17 @@ function setCommonHeaders(res) {
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./x402-tempo.mjs";
 import { stripeMppChallengeFor, verifyStripeMppPayment, hasStripeMppCredential } from "./x402-stripe-mpp.mjs";
 
+// Delivery-checked tools share one request deadline (see servePaid).
+const DEADLINE_TOOL_SLUGS = new Set(["web-search", "page-read", "web-page-markdown"]);
+const REQUEST_DEADLINE_MS = 28000;
+const MIN_SETTLE_BUDGET_MS = 3000;
+// Base settlement is followed by receipt polling (up to 7 s, ending by 27 s from
+// request start) and the replay claim/log. Start settle only while all of that
+// still fits: no later than 17 s from request start. Base settles normally take
+// 2-5 s, so the settle call may use the rest of the budget up to 25 s.
+const BASE_SETTLE_START_CUTOFF_MS = 17000;
+const SETTLE_CALL_END_MS = 25000;
+
 // B1 17 Dec: the PAYMENT-REQUIRED header must stay under 1.8 KB (large base64
 // blobs trip HEADERS_OVERFLOW in Node/edge proxies before the client signs).
 // Compact bazaar info and a compact valid schema are included when the base64
@@ -898,6 +910,13 @@ export function unpaidChallengePayload(tool, env = process.env, req = null) {
 }
 
 export async function servePaid(tool, req, res, deps = {}) {
+  if (tool && DEADLINE_TOOL_SLUGS.has(tool.slug)) {
+    return receiptPollContext.run(true, () => servePaidInner(tool, req, res, deps));
+  }
+  return servePaidInner(tool, req, res, deps);
+}
+
+async function servePaidInner(tool, req, res, deps = {}) {
   const requestStartedAt = deps.requestStartedAt ?? Date.now();
   const fetchImpl = deps.fetch || fetch;
   const toolFetch = wrapFetch(capFetchTimeout(fetchImpl));
@@ -1317,6 +1336,32 @@ export async function servePaid(tool, req, res, deps = {}) {
     return out;
   }
   let lastExtensionResponses = null;
+  // Overall request deadline for the three delivery-checked tools: keep verify,
+  // the tool run and settle inside the 30 s function limit (maxDuration 30).
+  const deadlineApplies = DEADLINE_TOOL_SLUGS.has(tool.slug);
+  const requestDeadlineAt = requestStartedAt + REQUEST_DEADLINE_MS;
+  function deadlineTimeoutMs() {
+    if (!deadlineApplies) return 25000;
+    return Math.max(1000, Math.min(25000, requestDeadlineAt - Date.now()));
+  }
+  function settleCallTimeoutMs(endpoint) {
+    if (!deadlineApplies || endpoint !== "settle") return deadlineTimeoutMs();
+    return Math.max(1, requestStartedAt + SETTLE_CALL_END_MS - Date.now());
+  }
+  // Release a pre-verification replay reservation (release branches reserve
+  // before verify) before any refusal that happens before settlement, so the
+  // buyer can retry with the same payment. On main there is no reservation.
+  let settlementStarted = false;
+  async function releaseReservationIfHeld() {
+    if (typeof reservation === "undefined" || !reservation) return;
+    // Only pre-settle refusals release here. After settlement starts, only a
+    // definite buyer-side failure may release the reservation.
+    if (settlementStarted) return;
+    try {
+      const mod = await import("./settlement-transfer-proof.mjs");
+      if (typeof mod.releaseReplaySlot === "function") await mod.releaseReplaySlot(reservation, env, fetchImpl);
+    } catch { /* nothing to release */ }
+  }
   async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
     if (endpoint === "settle" && typeof reservation !== "undefined") markReplaySettlementStarted(reservation);
     const railReqs = reqs || requirements;
@@ -1349,7 +1394,7 @@ export async function servePaid(tool, req, res, deps = {}) {
           paymentPayload: facilitatorPayload(),
           paymentRequirements: railReqs,
         }),
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(settleCallTimeoutMs(endpoint)),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
       if (ext) lastExtensionResponses = ext;
@@ -1418,6 +1463,15 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   if (!(await beginReplaySettlement(reservation, env, fetchImpl))) return sendReplayStoreUnavailable(res);
 
+  const baseReceiptChecked = payRequirements.network === BASE_CHAIN || payRequirements.network === "base";
+  const settleTooLate = deadlineApplies && (requestDeadlineAt - Date.now() < MIN_SETTLE_BUDGET_MS
+    || (baseReceiptChecked && Date.now() - requestStartedAt > BASE_SETTLE_START_CUTOFF_MS));
+  if (settleTooLate) {
+    await releaseReservationIfHeld();
+    await record(504, { billed: "deadline_before_settle", payer: verified.payer || null });
+    return res.status(504).json({ error: "deadline_exceeded_before_settlement", charged: false, note: "too little time remained to settle safely, so no payment was taken; please retry" });
+  }
+  settlementStarted = true;
   let settled = await facilitator("settle", payRequirements);
   // ---- Settle-failure classifier + ONE fallback settle attempt --------------
   // (spec v2 s.9; Dec 2026 outage where the public facilitator ran out of gas
@@ -1442,7 +1496,13 @@ export async function servePaid(tool, req, res, deps = {}) {
     /pending|processing|in[_ -]?progress/i.test(String(settled.errorReason || settled.invalidReason || settled.status || ""))
     || Boolean(settlementTransaction(settled))
   );
-  const primaryNeedsFallback = !primaryAlreadySubmitted && (settleNeedsFacilitatorFallback(settled)
+  // A settle call that timed out has an unknown outcome; aborting the request
+  // does not stop the facilitator, so do not submit the payment again.
+  const primarySettleTimedOut = deadlineApplies && Boolean(primarySettled && primarySettled.transportError)
+    && /timeout|abort/i.test(String(primarySettled.transportError) + " " + String(primarySettled.detail || ""));
+  const deadlineBlocksFallback = primarySettleTimedOut || deadlineApplies && (requestDeadlineAt - Date.now() < MIN_SETTLE_BUDGET_MS
+    || (baseReceiptChecked && Date.now() - requestStartedAt > BASE_SETTLE_START_CUTOFF_MS));
+  const primaryNeedsFallback = !deadlineBlocksFallback && !primaryAlreadySubmitted && (settleNeedsFacilitatorFallback(settled)
     || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled)));
   if (primaryNeedsFallback && payloadAgnostic) {
     const fallbackId = nextFallbackFacilitator(primaryFacilitatorId, env);
@@ -1453,6 +1513,19 @@ export async function servePaid(tool, req, res, deps = {}) {
       if (fallback && (fallback.success || fallback.errorReason || fallback.transportError)) settled = fallback;
     }
   }
+  // The facilitator may report a pending or lost settlement while giving the
+  // transaction hash. Verify that hash on chain through the same receipt path;
+  // content is delivered only if the receipt proves the matching transfer.
+  if (deadlineApplies && baseReceiptChecked && settled.success !== true) {
+    const known = [settled, primarySettled].find((x) => {
+      const tx = settlementTransaction(x);
+      return typeof tx === "string" && /^0x[0-9a-fA-F]{64}$/.test(tx);
+    });
+    if (known) {
+      settled = { success: true, transaction: settlementTransaction(known), network: known.network, payer: known.payer || verified.payer || null };
+    }
+  }
+
   if (settled.success === true) {
     const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl, env, startedAt: requestStartedAt, reservation });
     if (!proof.ok) {
