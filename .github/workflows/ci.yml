@@ -127,6 +127,8 @@ jobs:
         run: node tests-x402/test-mpp-replay-guard.mjs
       - name: XRPL binding and delivered amount tests
         run: node tests-x402/test-xrpl-binding-r3.mjs
+      - name: Store Check $19 page tests
+        run: node tests-x402/test-store-check-page.mjs
       - name: Retired wallet guard tests
         run: node tests-x402/test-guard-old-payto.mjs
       - name: Shopify agent-ready copy tests
@@ -138,6 +140,7 @@ jobs:
       - run: npm run build
       - name: Smoke-check build output
         run: |
+          node tests-x402/test-store-check-page.mjs --dist
           bash scripts/predeploy-check.sh
           node tests-x402/test-woocommerce-ucp-audit-page.mjs --dist
           node tests-x402/test-homepage-fixpack-link.mjs --dist

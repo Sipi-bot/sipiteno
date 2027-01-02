@@ -98,6 +98,13 @@ assert.ok(html.includes("It does not review your product feed."));
 assert.ok(!/product[- ]feed gaps/i.test(html), 'page must not promise to check product-feed gaps');
 assert.ok(html.includes('<p id="audit-guarantee"><b class="g">Guarantee: if we find no fixable blockers in your store\'s AI-agent answers, you get a full refund. No questions. This guarantee covers both the EUR 149 audit and the EUR 49 Express Scan.</b></p>'));
 
+// Store Check cross-link directly below the EUR 149 audit CTA in the price card.
+{
+  const crossLink = "<p id=\"audit-guarantee\"><b class=\"g\">Guarantee: if we find no fixable blockers in your store's AI-agent answers, you get a full refund. No questions. This guarantee covers both the EUR 149 audit and the EUR 49 Express Scan.</b></p>\n<a class=\"cta\" href=\"https://buy.stripe.com/bJebJ0cFd6tibAG3jG0x20W\">Order the audit</a>\n<p class=\"small\">Not sure yet? Start with the <a class=\"free\" href=\"/store-check\"><span style=\"white-space:nowrap\">$19 Store Check</span></a></p>";
+  assert.ok(html.includes(crossLink), "Store Check link must be directly below the unchanged EUR 149 audit CTA");
+  assert.equal(html.split('href="/store-check"').length - 1, 1, "one Store Check cross-link");
+}
+
 // Match the existing CTA markup: a CTA inside <p> gets an underline from ux-polish.css.
 for (const label of ["Get my audit for €149", "Order my Shopify audit for €149"]) {
   assert.ok(html.includes('<div><a class="cta" href="' + auditStripe + '">' + label + '</a></div>'), "CTA wrapper: " + label);
