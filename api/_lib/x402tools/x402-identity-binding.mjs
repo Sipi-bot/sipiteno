@@ -42,7 +42,15 @@ export function normalizeDomain(input) {
   if (!d || !d.includes(".") || /\s/.test(d)) return null;
   // IP literals (v4/v6) are never seller domains; reject before any fetch.
   if (net.isIP(d.replace(/^\[|\]$/g, "")) || /^\d+$/.test(d) || /^0x[0-9a-f]+$/i.test(d)) return null;
-  return d;
+  // Normalize the way the URL parser does (QA #181, 2 Jan 2027): octal 0177.0.0.1 and short
+  // 127.1 become 127.0.0.1, IDN becomes punycode; a trailing dot is stripped.
+  let host;
+  try { host = new URL("http://" + d).hostname; } catch { return null; }
+  host = host.replace(/\.+$/, "");
+  if (!host || !host.includes(".")) return null;
+  if (net.isIP(host.replace(/^\[|\]$/g, ""))) return null;
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".internal") || host.endsWith(".local")) return null;
+  return host;
 }
 
 export function sameAddr(a, b) {
@@ -175,7 +183,20 @@ async function fetchJson(url, timeoutMs = 5000) {
     if (!res.ok) return null;
     const text = await res.text();
     try { return JSON.parse(text); } catch { return { _raw: text }; }
-  } catch { return null; } finally { clearTimeout(t); }
+  } catch (e) {
+    // A guard block is not "no discovery": surface it so the paid call fails closed (no settle).
+    if (isGuardBlock(e)) { const err = new Error("host_not_allowed"); err.guardBlocked = true; throw err; }
+    return null;
+  } finally { clearTimeout(t); }
+}
+
+const GUARD_BLOCK_CODES = new Set(["host_not_allowed", "blocked_url_scheme", "blocked_url_port", "blocked_url_credentials", "invalid_url"]);
+function isGuardBlock(e) {
+  return Boolean(e && (e.code === "host_not_allowed" || GUARD_BLOCK_CODES.has(String(e.message || ""))));
+}
+
+function guardBlockedResult(domain) {
+  return { ok: false, status: 400, error: "host_not_allowed", domain, note: "no payment was taken", hint: "the domain or its on-chain metadata URL points at a private, loopback or internal host" };
 }
 
 async function rpcCall(rpcs, method, params) {
@@ -197,7 +218,13 @@ export async function runBindingCheck({ domain, expected_payto } = {}) {
   const dom = normalizeDomain(domain);
   if (!dom) return { ok: false, error: "DOMAIN_INVALID" };
 
-  const discovery = (await fetchJson(`https://${dom}/.well-known/x402`)) || (await fetchJson(`https://${dom}/.well-known/x402.json`));
+  let discovery;
+  try {
+    discovery = (await fetchJson(`https://${dom}/.well-known/x402`)) || (await fetchJson(`https://${dom}/.well-known/x402.json`));
+  } catch (e) {
+    if (e && e.guardBlocked) return guardBlockedResult(dom);
+    throw e;
+  }
   const discoveryPayTos = discovery ? collectPayTos(discovery) : [];
   const registrations = discovery ? collectErc8004Registrations(discovery) : [];
 
@@ -222,7 +249,7 @@ export async function runBindingCheck({ domain, expected_payto } = {}) {
       let uri = "";
       for (let i = 0; i < uriHex.length; i += 2) uri += String.fromCharCode(parseInt(uriHex.slice(i, i + 2), 16));
       const url = resolveMetadataUri(uri);
-      if (url) { metadata = await fetchJson(url); if (metadata) break; }
+      if (url) { try { metadata = await fetchJson(url); } catch (e) { if (e && e.guardBlocked) return guardBlockedResult(dom); throw e; } if (metadata) break; }
     } catch { chain_ok = false; }
   }
 
