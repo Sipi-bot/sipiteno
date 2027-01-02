@@ -9,6 +9,8 @@ const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error
 export default async function handler(req, res, deps = {}) {
   deps = { ...deps, verifyClientIp: clientIpForVerifyLimit(req) };
   const requestStartedAt = deps.requestStartedAt ?? Date.now();
+  const { clientIpOf } = await import("./_lib/mpp-guard.mjs");
+  deps = { ...deps, mppClientIp: clientIpOf(req) };
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID");
