@@ -5,13 +5,16 @@
 //  - one recipient per call, no CC/BCC API, reply_to optional
 //  - per-wallet daily cap (env EMAIL_SEND_DAILY_CAP, default 10) and a cool-down
 //    between sends from the same wallet; counters are in-memory per instance
-//  - fixed From (agent@sipiteno.com), every send BCCs sales@sipiteno.com for audit
+//  - fixed From (agent@sipiteno.com), sent only to the caller-specified recipient
 //  - plain text only, size limits, no HTML, no attachments, no unsubscribe flows
 //  - basic spam-blast heuristics: mass-mailer vocabulary and link spam rejected
 //  - charged only when Resend accepts the send (202 with an id)
 
+import { recordEmailDelivery } from "../email-relay-log.mjs";
+
+const NOTE =
+  "One recipient per call, plain text only. No copy is kept in the relay owner's mailbox; only content-free delivery and payment metadata is logged. Daily limit applies per payer wallet.";
 const FROM = "Sipi Agent Relay <agent@sipiteno.com>";
-const AUDIT_BCC = "sales@sipiteno.com";
 const MAX_TEXT = 10000;
 const MAX_SUBJECT = 200;
 const COOLDOWN_MS = 60_000;
@@ -47,7 +50,7 @@ export const emailSendTool = {
   serviceName: "Sipiteno Email Send",
   tags: ["email", "send", "transactional", "smtp-relay", "notifications", "agents"],
   description:
-    "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Built-in daily limit per payer, spam blast screening and an audit copy to the sender, so it stays off blocklists. Charged only when the relay accepts the message. $0.01 USDC on Base.",
+    "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. No copy is kept in the relay owner's mailbox; only content-free delivery and payment metadata is logged. Daily limit applies per payer wallet; spam is screened. Charged only when the relay accepts the message. $0.01 USDC on Base.",
   params: {
     to: { description: "One recipient e-mail address" },
     subject: { description: "Subject line, 1-200 chars" },
@@ -66,7 +69,7 @@ export const emailSendTool = {
     email_id: "4ef9a417-02e9-4d39-ad75-9611e0fcc33c",
     to: "jane@example.com",
     from: "Sipi Agent Relay <agent@sipiteno.com>",
-    note: "One recipient per call, plain text only, audit copy to the relay owner. Daily limit applies per payer wallet.",
+    note: NOTE,
   },
   validate(q) {
     const to = String(q.to ?? "").trim();
@@ -96,7 +99,6 @@ export const emailSendTool = {
     const payload = {
       from: FROM,
       to: [to],
-      bcc: [AUDIT_BCC],
       subject,
       text,
     };
@@ -110,11 +112,11 @@ export const emailSendTool = {
         signal: AbortSignal.timeout(5000),
       });
     } catch (e) {
-      return { ok: false, status: 502, error: "relay_unreachable", note: "the mail relay could not be reached, so no payment was taken", details: String(e.message || e).slice(0, 100) };
+      return { ok: false, status: 502, error: "relay_unreachable", note: "the mail relay could not be reached, so no payment was taken", details: "relay_unreachable" };
     }
     const body = await res.json().catch(() => ({}));
     if (res.status !== 200 && res.status !== 202) {
-      return { ok: false, status: 502, error: "relay_rejected", note: "the relay refused the message, so no payment was taken", details: String(body.message || res.status).slice(0, 150) };
+      return { ok: false, status: 502, error: "relay_rejected", note: "the relay refused the message, so no payment was taken", details: "relay_rejected" };
     }
     st.count += 1;
     st.lastSend = Date.now();
@@ -126,11 +128,24 @@ export const emailSendTool = {
         to,
         reply_to: replyTo || null,
         from: FROM,
-        audit_bcc: AUDIT_BCC,
         wallet_daily_count: st.count,
         wallet_daily_cap: cap,
-        note: "One recipient per call, plain text only, audit copy to the relay owner. Daily limit applies per payer wallet.",
+        note: NOTE,
       },
     };
   },
+};
+
+// Log only content-free metadata for every invocation, including failures.
+const runEmailSend = emailSendTool.run;
+emailSendTool.run = async function (input, deps) {
+  let out;
+  try {
+    out = await runEmailSend.call(this, input, deps);
+  } catch {
+    recordEmailDelivery(input && input.to, "email_send_error");
+    throw new Error("email_send_error");
+  }
+  recordEmailDelivery(input && input.to, out && out.ok ? "accepted" : out && out.error);
+  return out;
 };

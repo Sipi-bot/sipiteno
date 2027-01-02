@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, sendVerifyRateLimited, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement, markReplaySettlementStarted } from "./settlement-transfer-proof.mjs";
 export { settlementTransaction } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
+import { withEmailRelayLog, recordEmailPayment } from "./email-relay-log.mjs";
 import { discoveryFor, shortServiceName } from "./x402-discovery-meta.mjs";
 import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
 import { advertiseCardOnChallenge, tryCardRail } from "./billing-paid.mjs";
@@ -1071,6 +1072,10 @@ export function unpaidChallengePayload(tool, env = process.env, req = null) {
 }
 
 export async function servePaid(tool, req, res, deps = {}) {
+  return withEmailRelayLog(tool, deps, () => servePaidWithContext(tool, req, res, deps));
+}
+
+async function servePaidWithContext(tool, req, res, deps = {}) {
   if (tool && DEADLINE_TOOL_SLUGS.has(tool.slug)) {
     return receiptPollContext.run(true, () => servePaidInner(tool, req, res, deps));
   }
@@ -1181,6 +1186,7 @@ async function servePaidInner(tool, req, res, deps = {}) {
   const bazaar = built.bazaar;
   const challenge = advertiseCardOnChallenge(tool, env, built.challenge);
   async function record(status, ev = {}) {
+    recordEmailPayment(ev, status);
     await logCall({
       route: tool.path,
       http_status: status,
@@ -1506,6 +1512,7 @@ async function servePaidInner(tool, req, res, deps = {}) {
         env, deps, txHash: xrplPaid.hash, tool, reason: "tool_execution_failed", status: 502,
         payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
       });
+      if (tool.slug === "email-send") recordEmailPayment({ billed: "xrpl-paid", tx_hash: xrplPaid.hash }, 200);
       await record(502, { billed: "xrpl-paid", payer: xrplPaid.payer });
       return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200), charged: true, rail: "xrpl", tx_hash: xrplPaid.hash, reconciliation: { logged: rec.logged, reference: rec.reference }, note: "the XRPL payment was already received on-chain before this run and the run threw; the tx hash is consumed and cannot be reused. Contact support at sales@sipiteno.com with the tx hash." });
     }
@@ -1528,6 +1535,7 @@ async function servePaidInner(tool, req, res, deps = {}) {
       env, deps, txHash: xrplPaid.hash, tool, reason: (out && out.error) || "xrpl_tool_error", status: failStatus,
       payer: xrplPaid.payer, deliveredDrops: xrplPaid.delivered_drops, nonce: xrplPaid.nonce,
     });
+    if (tool.slug === "email-send") recordEmailPayment({ billed: "xrpl-paid", tx_hash: xrplPaid.hash }, 200);
     await record(failStatus, { billed: "xrpl-paid", payer: xrplPaid.payer });
     // B6 honesty: XRPL is an agent-initiated on-chain transfer, so the payment
     // already exists before the run and the tx hash claim is consumed. Say so
@@ -1696,6 +1704,7 @@ async function servePaidInner(tool, req, res, deps = {}) {
     if (receiptB64) res.setHeader("RECEIPT-PROOF", receiptB64);
     res.setHeader("X-TEMPO-SETTLED", `tempo:${4217}`);
     await emit({ mode: "paid", payer: tempoPaid.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "tempo" });
+    if (tool.slug === "email-send") recordEmailPayment({ billed: "tempo-paid", tx_hash: (tempoPaid.receipt && (tempoPaid.receipt.tx || tempoPaid.receipt.transaction)) || null }, 200);
     await record(200, { billed: "tempo-paid", payer: tempoPaid.payer });
     const tempoBody = await attachPaidReceipt({
       req, res, env, fetch: fetchImpl,
